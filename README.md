@@ -16,3 +16,7 @@
 - `godot-project/`：Godot 原始專案，用 Godot 4.7 開啟 `project.godot`
 
 字型：GNU Unifont（說明見 `godot-project/fonts/字型說明.txt`）
+
+## 新版：麥鬧啊！拯救麥田大作戰（網頁版）
+放在 `maimao/` 資料夾，網址：https://13093010-netizen.github.io/award-ysed/maimao/
+手機請橫放遊玩。美術換圖說明見 `maimao/README_美術換圖說明.md`。

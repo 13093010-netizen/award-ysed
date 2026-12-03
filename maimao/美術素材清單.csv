@@ -1,0 +1,154 @@
+﻿編號,分類,素材名稱,檔案路徑（交稿請用同檔名）,出現在哪裡,遊戲中顯示尺寸(px),目前檔案尺寸,注意事項,目前來源,優先度,美術狀態
+1,角色,小幫手（一般）,assets/characters/mascot.svg,田地右下、危機解除、工廠結尾、說明板,依容器縮放，約 190×220,190×220,SVG 內含眨眼動畫；換 PNG 會失去眨眼，畫面另有呼吸動畫,Figma 稿（你的）,高,未開始
+2,角色,小幫手（哭臉）,assets/characters/mascot_cry.svg,危機警告畫面右下,約 230×270,230×270,,Claude 畫的暫代圖,高,未開始
+3,角色,幫手：稻草人,assets/characters/helper_scarecrow.png,秋天選角色、PK、危機解除,最大 250×300,189×298,腳底置中對齊；PK 會壓扁伸展，畫面留一點邊,Figma 稿截圖後切圖,高,未開始
+4,角色,幫手：閃亮廢棄光碟,assets/characters/helper_cd.png,秋天選角色、PK、危機解除,最大 250×300,261×229,同上,Figma 稿截圖後切圖,高,未開始
+5,角色,幫手：驅鳥鞭炮,assets/characters/helper_firecracker.png,秋天選角色、PK、危機解除,最大 250×300,180×312,同上,Figma 稿截圖後切圖,高,未開始
+6,角色,幫手：瓢蟲,assets/characters/helper_ladybug.svg,春天選角色、PK、危機解除,最大 250×300,190×200,你的 Figma 有原圖，但 Figma 額度用完沒抓到，暫用重畫版,Claude 畫的暫代圖,高,未開始
+7,角色,幫手：苦茶油,assets/characters/helper_teaoil.svg,春天選角色、PK、危機解除,最大 250×300,160×230,同上,Claude 畫的暫代圖,高,未開始
+8,角色,幫手：小蘇打水,assets/characters/helper_soda.svg,春天選角色、PK、危機解除,最大 250×300,140×250,同上,Claude 畫的暫代圖,高,未開始
+9,角色,敵人：惡鳥,assets/characters/enemy_bird.png,秋天 PK（3 隻）、PK 右上頭像,最大 100×90,87×78,面向左；頭像會裁成圓形,Figma 稿截圖後切圖,高,未開始
+10,角色,敵人：蚜蟲,assets/characters/enemy_aphid.svg,春天 PK,最大 100×90,100×90,面向左,Claude 畫的暫代圖,高,未開始
+11,角色,敵人：白粉病怪,assets/characters/enemy_mildew.svg,春天 PK、PK 右上頭像,最大 100×90,120×120,,Claude 畫的暫代圖,高,未開始
+12,魔王,寒流怪,assets/boss/boss_coldwave.png,冬天消消樂左側,約 240×210,233×208,會晃動、被打到閃白,Figma 稿截圖後切圖,高,未開始
+13,魔王,結冰麥田,assets/boss/hazard_ice.png,冬天消消樂左下,約 320×112,298×102,,Figma 稿截圖後切圖,中,未開始
+14,魔王,大太陽,assets/boss/boss_sun.png,夏天消消樂左側,約 240×210,150×149,,Figma 稿截圖後切圖,高,未開始
+15,魔王,燒起來的麥田,assets/boss/hazard_fire.png,夏天消消樂左下,約 320×112,315×109,,Figma 稿截圖後切圖,中,未開始
+16,消消樂方塊,冬：防寒網（綠）,assets/tiles/winter_net.png,冬天消消樂,58×58,60×60,正方形、四角圓角約 6px；會有反光掃過,Figma 稿截圖後切圖,高,未開始
+17,消消樂方塊,冬：稻草覆蓋（黃）,assets/tiles/winter_straw.png,冬天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+18,消消樂方塊,冬：不織布保暖（白）,assets/tiles/winter_fleece.png,冬天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+19,消消樂方塊,夏：清晨灌溉（水滴）,assets/tiles/summer_water.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+20,消消樂方塊,夏：蚯蚓鬆土保水,assets/tiles/summer_worm.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+21,消消樂方塊,夏：遮陰（小雨傘）,assets/tiles/summer_shade.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+22,消消樂方塊,夏：稻草敷蓋（黃）,assets/tiles/summer_straw.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+23,田地,田：草地（未翻土）,assets/field/plot_0_grass.svg,四季田地 6 格,158×114,158×114,會被拉伸填滿格子，請照 158×114 比例畫,Claude 畫的暫代圖,高,未開始
+24,田地,田：翻好的土,assets/field/plot_1_soil.svg,田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+25,田地,田：撒了種子,assets/field/plot_2_seeded.svg,田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+26,田地,田：澆過水,assets/field/plot_3_watered.svg,田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+27,田地,田：發芽,assets/field/plot_4_sprout.svg,冬天田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+28,田地,田：長葉,assets/field/plot_5_leaf.svg,春天田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+29,田地,田：抽穗,assets/field/plot_6_heading.svg,春天施肥後,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+30,田地,田：金黃麥穗,assets/field/plot_7_golden.svg,夏天田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+31,田地,田：收割完（麥束）,assets/field/plot_8_harvested.svg,夏天收割後,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
+32,田地,雜草（疊在田上）,assets/field/weed.svg,冬天拔草,158×114,158×114,透明背景，疊在任何田的上面,Claude 畫的暫代圖,高,未開始
+33,工具,鋤頭,assets/tools/tool_hoe.svg,田地下方工具盤,40×40,64×64,透明背景,Claude 畫的暫代圖,高,未開始
+34,工具,麥種,assets/tools/tool_seed.svg,工具盤,40×40,64×64,同上,Claude 畫的暫代圖,高,未開始
+35,工具,澆水壺,assets/tools/tool_water.svg,工具盤,40×40,64×64,同上,Claude 畫的暫代圖,高,未開始
+36,工具,手套（拔草）,assets/tools/tool_glove.svg,工具盤,40×40,64×64,同上,Claude 畫的暫代圖,高,未開始
+37,工具,有機肥,assets/tools/tool_fertilizer.svg,工具盤,40×40,64×64,同上,Claude 畫的暫代圖,高,未開始
+38,工具,鐮刀,assets/tools/tool_sickle.svg,工具盤,40×40,64×64,同上,Claude 畫的暫代圖,高,未開始
+39,季節,季節圓盤：秋,assets/season/dial_autumn.svg,田地左下,180×178,180×178,只畫扇形底圖；箭頭、季節字、秒數是程式畫的,Claude 畫的暫代圖,中,未開始
+40,季節,季節圓盤：冬,assets/season/dial_winter.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
+41,季節,季節圓盤：春,assets/season/dial_spring.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
+42,季節,季節圓盤：夏,assets/season/dial_summer.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
+43,開場動畫,開場第 1 頁：阿麥伯的麥田,assets/opening/scene_1.svg,開場動畫,956×440,956×440,滿版；下方約 90px 會被字幕框蓋住；會慢慢放大 5%,Claude 畫的暫代圖,中,未開始
+44,開場動畫,開場第 2 頁：阿麥伯住院,assets/opening/scene_2.svg,開場動畫,956×440,956×440,同上,Claude 畫的暫代圖,中,未開始
+45,開場動畫,開場第 3 頁：阿麥伯的信,assets/opening/scene_3.svg,開場動畫,956×440,956×440,同上,Claude 畫的暫代圖,中,未開始
+46,開場動畫,開場第 4 頁：小麥回到田裡,assets/opening/scene_4.svg,開場動畫,956×440,956×440,同上,Claude 畫的暫代圖,中,未開始
+47,危機警告,警報燈,assets/warn/siren.svg,危機警告畫面,128×104,128×104,會閃爍,Figma 稿（你的）,中,未開始
+48,危機警告,WARNING 封鎖膠帶,assets/warn/tape_warning.svg,危機警告畫面,640×58,700×58,斜放，左邊對齊裁切,Figma 稿（你的）,中,未開始
+49,危機警告,DANGER 封鎖膠帶,assets/warn/tape_danger.svg,危機警告畫面（用 2 次）,700×58、300×44,700×58,斜放；短的那條從左邊裁切,Figma 稿（你的）,中,未開始
+50,工廠,工廠第 1 站背景（下麥・篩選）,assets/factory/station1_bg.svg,第二關,956×440,956×440,只畫不會動的部分；漏斗、滾輪、柱子、放大鏡是另外的圖,Figma 稿（你的）,中,未開始
+51,工廠,工廠第 2 站背景（潤麥）,assets/factory/station2_bg.svg,第二關,956×440,956×440,水位是程式畫的,Figma 稿（你的）,中,未開始
+52,工廠,工廠第 3 站背景（研磨）,assets/factory/station3_bg.svg,第二關,956×440,956×440,,Figma 稿（你的）,中,未開始
+53,工廠,工廠第 4 站背景（麥篩）,assets/factory/station4_bg.svg,第二關,956×440,956×440,,Figma 稿（你的）,中,未開始
+54,工廠,工廠第 5 站背景（調配）,assets/factory/station5_bg.svg,第二關,956×440,956×440,,Figma 稿（你的）,中,未開始
+55,工廠,工廠第 6 站背景（分裝）,assets/factory/station6_bg.svg,第二關,956×440,956×440,管線照新版畫面；綠色虛線是程式畫的,Figma 稿（你的）,中,未開始
+56,工廠,進料漏斗,assets/factory/hopper.svg,第 1 站左上,302×280,302×280,啟動時會抖動,Figma 稿（你的）,中,未開始
+57,工廠,輸送帶滾輪,assets/factory/roller.svg,第 1、2 站（10 顆）,46×46,46×46,會繞中心旋轉，請畫有方向感的記號,Figma 稿（你的）,中,未開始
+58,工廠,管線活塞方塊,assets/factory/piston_block.svg,第 2～5 站管線上,74×70（也會拉成 72×60、74×58）,74×70,會一壓一壓；會被拉伸,Figma 稿（你的）,低,未開始
+59,工廠,輸送帶柱子,assets/factory/post.svg,第 1 站，麥子從後面經過,45×220,45×220,在麥子前面,Figma 稿（你的）,低,未開始
+60,工廠,篩選放大鏡,assets/factory/magnifier.svg,第 1 站,110×134,110×134,檢查時會變色發光,Figma 稿（你的）,中,未開始
+61,工廠,研磨機（含儀表）,assets/factory/grinder.svg,第 3 站,395×401,395×401,運轉時抖動；指針另外一張,Figma 稿（你的）,中,未開始
+62,工廠,研磨機指針,assets/factory/needle.svg,第 3 站儀表,12×70,12×70,繞底部往上 10px 的點旋轉,Figma 稿（你的）,中,未開始
+63,工廠,篩麥器板子,assets/factory/sieve_plate.svg,第 4 站,247×30,247×30,會左右搖晃；會被拉伸,Figma 稿（你的）,低,未開始
+64,工廠互動,開關（OFF）,assets/factory/switch_off.svg,第 1 站圓圈內,160×160,160×160,透明背景，圓圈外框是程式畫的,Figma 稿（你的）,中,未開始
+65,工廠互動,開關（ON）,assets/factory/switch_on.svg,第 1 站圓圈內,160×160,160×160,同上,Figma 稿（你的）,中,未開始
+66,工廠互動,紅色水龍頭開關,assets/factory/valve.svg,第 2 站圓圈內,160×160,160×160,繞中心旋轉；外圈進度條是程式畫的,Figma 稿（你的）,中,未開始
+67,工廠互動,搖桿底座,assets/factory/joystick_base.svg,第 4 站圓圈內,74×74,74×74,,Figma 稿（你的）,低,未開始
+68,工廠互動,紅色搖桿,assets/factory/joystick_knob.svg,第 4 站圓圈內,36×50,36×50,會左右移動 ±26px,Figma 稿（你的）,中,未開始
+69,工廠互動,麥堆（挑石頭用）,assets/factory/stone_pile.svg,第 1 站圓圈內,156×156,156×156,,Figma 稿（你的）,中,未開始
+70,工廠互動,小石頭,assets/factory/stone.svg,第 1 站圓圈內（4 顆）,22×22,22×22,⚠ 用 CSS 背景載入，請維持 .svg 檔名，要換 PNG 請告訴工程,Figma 稿（你的）,中,未開始
+71,工廠,一坨麥子,assets/factory/wheat_lump.svg,第二關全程跟著鏡頭跑,140×40,140×40,⚠ 同上（CSS 背景）；潤麥後程式會自動調深,Figma 稿（你的）,高,未開始
+72,工廠,一坨麵粉,assets/factory/flour_lump.svg,研磨後,140×40（也會壓成 140×30）,140×40,⚠ 同上（CSS 背景）,Figma 稿（你的）,高,未開始
+73,工廠,空麵粉袋,assets/factory/flour_bag_empty.svg,第 6 站分裝,206×180,206×180,⚠ 同時當作「裝麵粉」的遮罩形狀，請維持 .svg 檔名,Figma 稿（你的）,中,未開始
+74,工廠,裝好的麵粉袋,assets/factory/flour_bag_full.svg,第二關結尾,206×180,206×180,,Figma 稿（你的）,中,未開始
+75,工廠,水滴,assets/factory/water_drop.png,第 2 站轉水龍頭時落下,16×26,24×39,,Figma 稿（你的）,低,未開始
+76,地圖,小貨車,assets/map/truck.svg,關卡地圖,52×34,104×68,沿路開時會轉向、出發後仰、煞車點頭,Claude 畫的暫代圖,中,未開始
+77,介面圖示,返回上頁,assets/ui/icon_back.svg,各畫面左上,28×28,48×48,,Figma 稿（你的）,低,未開始
+78,介面圖示,暫停遊戲,assets/ui/icon_pause.svg,各畫面右上,28×28,48×48,,Figma 稿（你的）,低,未開始
+79,介面圖示,返回主頁,assets/ui/icon_home.svg,存檔、開場、地圖,28×28,48×48,,Figma 稿（你的）,低,未開始
+80,介面圖示,設定,assets/ui/icon_gear.svg,開始頁、開場,28×28,48×48,,Figma 稿（你的）,低,未開始
+81,介面圖示,離開,assets/ui/icon_exit.svg,開始頁,28×28,48×48,,Figma 稿（你的）,低,未開始
+82,介面圖示,喇叭（靜音）,assets/ui/icon_speaker.svg,音效設置,44×44,88×88,,Figma 稿（你的）,低,未開始
+83,介面圖示,鎖頭,assets/ui/icon_lock.svg,地圖上還沒解鎖的關卡,20×20,48×48,⚠ CSS 背景載入，請維持 .svg 檔名,Claude 畫的暫代圖,低,未開始
+84,特效,星星,assets/ui/star.svg,消消樂消除後飛向魔王,30×30,60×60,,Claude 畫的暫代圖,中,未開始
+85,介面圖示,點擊提示手指,assets/ui/hand_pointer.png,工廠提示、翻書提示,56×79,106×149,,Figma 稿（你的）,低,未開始
+86,麥食實驗所,烤箱,assets/lab/oven.svg,第三關中間,450×285,450×285,點烤箱開烤；烤的時候門會發橘光（程式畫的光）、整台抖動,Figma 原稿,高,未開始
+87,麥食實驗所,麥食圖鑑（書本）,assets/lab/book.svg,第三關左側,130×160,130×160,「麥食圖鑑」字是程式加的；有新食譜時右上會出紅點,Figma 原稿,中,未開始
+88,麥食,食物：蛋糕,assets/lab/food_cake.svg,結果畫面、圖鑑卡片,200×200,64×64,低筋麵粉,Figma 原稿,高,未開始
+89,麥食,食物：餅乾,assets/lab/food_cookie.svg,結果畫面、圖鑑卡片,200×200,64×64,低筋麵粉,Claude 畫的暫代圖,高,未開始
+90,麥食,食物：饅頭,assets/lab/food_mantou.svg,結果畫面、圖鑑卡片,200×200,64×64,中筋麵粉,Claude 畫的暫代圖,高,未開始
+91,麥食,食物：麵條,assets/lab/food_noodles.svg,結果畫面、圖鑑卡片,200×200,64×64,中筋麵粉,Claude 畫的暫代圖,高,未開始
+92,麥食,食物：吐司,assets/lab/food_toast.svg,結果畫面、圖鑑卡片,200×200,64×64,高筋麵粉,Claude 畫的暫代圖,高,未開始
+93,麥食,食物：披薩,assets/lab/food_pizza.svg,結果畫面、圖鑑卡片,200×200,64×64,高筋麵粉,Claude 畫的暫代圖,高,未開始
+94,麥食,失敗：黑炭,assets/lab/food_burnt.svg,材料配錯時的結果,200×200,64×64,搞笑一點,Claude 畫的暫代圖,中,未開始
+95,食材,低筋麵粉,assets/lab/ing_flour_low.svg,下方材料卡、對話框、圖鑑,46×46,64×64,三種麵粉請用顏色區分（目前粉紅／黃／綠，對應調配滑桿）,Claude 畫的暫代圖,高,未開始
+96,食材,中筋麵粉,assets/lab/ing_flour_mid.svg,同上,46×46,64×64,同上,Claude 畫的暫代圖,高,未開始
+97,食材,高筋麵粉,assets/lab/ing_flour_high.svg,同上,46×46,64×64,同上,Claude 畫的暫代圖,高,未開始
+98,食材,雞蛋,assets/lab/ing_egg.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+99,食材,牛奶,assets/lab/ing_milk.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+100,食材,糖,assets/lab/ing_sugar.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+101,食材,奶油,assets/lab/ing_butter.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+102,食材,酵母,assets/lab/ing_yeast.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+103,食材,水,assets/lab/ing_water.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+104,食材,鹽,assets/lab/ing_salt.svg,同上,46×46,64×64,,Claude 畫的暫代圖,高,未開始
+105,麥食,食物：雞蛋糕,assets/lab/food_eggcake.svg,結果畫面、圖鑑卡片,200×200,64×64,低筋麵粉／第 1 階段,Claude 畫的暫代圖,高,未開始
+106,麥食,食物：蔥油餅,assets/lab/food_scallion.svg,結果畫面、圖鑑卡片,200×200,64×64,中筋麵粉／第 1 階段,Claude 畫的暫代圖,高,未開始
+107,麥食,食物：法國麵包,assets/lab/food_baguette.svg,結果畫面、圖鑑卡片,200×200,64×64,高筋麵粉／第 2 階段,Claude 畫的暫代圖,高,未開始
+108,麥食,食物：紅豆餅,assets/lab/food_redbean.svg,結果畫面、圖鑑卡片,200×200,64×64,低筋麵粉／第 3 階段（金卡）,Claude 畫的暫代圖,高,未開始
+109,麥食,食物：肉包,assets/lab/food_bun.svg,結果畫面、圖鑑卡片,200×200,64×64,中筋麵粉／第 3 階段（金卡）,Claude 畫的暫代圖,高,未開始
+110,麥食,食物：水餃,assets/lab/food_dumpling.svg,結果畫面、圖鑑卡片,200×200,64×64,中筋麵粉／第 3 階段（金卡）,Claude 畫的暫代圖,高,未開始
+111,食材,蔥,assets/lab/ing_scallion.svg,同上,46×46,64×64,第 1 階段就有,Claude 畫的暫代圖,高,未開始
+112,食材,起司,assets/lab/ing_cheese.svg,同上,46×46,64×64,第 3 階段解鎖,Claude 畫的暫代圖,高,未開始
+113,食材,番茄,assets/lab/ing_tomato.svg,同上,46×46,64×64,第 3 階段解鎖,Claude 畫的暫代圖,高,未開始
+114,食材,紅豆,assets/lab/ing_redbean.svg,同上,46×46,64×64,第 3 階段解鎖,Claude 畫的暫代圖,高,未開始
+115,食材,豬肉,assets/lab/ing_meat.svg,同上,46×46,64×64,第 3 階段解鎖,Claude 畫的暫代圖,高,未開始
+116,立體書,阿勇伯（麵粉坊老闆）,assets/popup/yong.svg,立體書對話左側,132×186,162×224,站立紙卡；說話時會跳一下。外圍白邊是程式濾鏡做的，美術可以直接畫進去,Claude 畫的暫代圖,高,未開始
+117,立體書,小麥（主角）,assets/popup/mai.svg,立體書對話左側,104×158,142×210,剛從都市回鄉；同上,Claude 畫的暫代圖,高,未開始
+118,立體書,開場（阿勇麵粉坊）：後景,assets/popup/bg_intro_back.svg,立體書最後面那張立起來的卡,760×210,772×222,底邊是折線，要保持平的；可以畫成拱門形,Claude 畫的暫代圖,高,未開始
+119,立體書,開場（阿勇麵粉坊）：中景,assets/popup/bg_intro_mid.svg,後景前面那排,760×120,772×132,中間要留空（角色和對話框會擋住），東西放左右兩邊,Claude 畫的暫代圖,中,未開始
+120,立體書,秋：後景,assets/popup/bg_autumn_back.svg,立體書最後面那張立起來的卡,760×210,772×222,底邊是折線，要保持平的；可以畫成拱門形,Claude 畫的暫代圖,高,未開始
+121,立體書,秋：中景,assets/popup/bg_autumn_mid.svg,後景前面那排,760×120,772×132,中間要留空（角色和對話框會擋住），東西放左右兩邊,Claude 畫的暫代圖,中,未開始
+122,立體書,冬：後景,assets/popup/bg_winter_back.svg,立體書最後面那張立起來的卡,760×210,772×222,底邊是折線，要保持平的；可以畫成拱門形,Claude 畫的暫代圖,高,未開始
+123,立體書,冬：中景,assets/popup/bg_winter_mid.svg,後景前面那排,760×120,772×132,中間要留空（角色和對話框會擋住），東西放左右兩邊,Claude 畫的暫代圖,中,未開始
+124,立體書,春：後景,assets/popup/bg_spring_back.svg,立體書最後面那張立起來的卡,760×210,772×222,底邊是折線，要保持平的；可以畫成拱門形,Claude 畫的暫代圖,高,未開始
+125,立體書,春：中景,assets/popup/bg_spring_mid.svg,後景前面那排,760×120,772×132,中間要留空（角色和對話框會擋住），東西放左右兩邊,Claude 畫的暫代圖,中,未開始
+126,立體書,夏：後景,assets/popup/bg_summer_back.svg,立體書最後面那張立起來的卡,760×210,772×222,底邊是折線，要保持平的；可以畫成拱門形,Claude 畫的暫代圖,高,未開始
+127,立體書,夏：中景,assets/popup/bg_summer_mid.svg,後景前面那排,760×120,772×132,中間要留空（角色和對話框會擋住），東西放左右兩邊,Claude 畫的暫代圖,中,未開始
+128,生育期,播種期,assets/popup/stage_01_sowing.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+129,生育期,出苗期,assets/popup/stage_02_emergence.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+130,生育期,三葉期,assets/popup/stage_03_threeleaf.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+131,生育期,分蘗期,assets/popup/stage_04_tillering.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+132,生育期,越冬期,assets/popup/stage_05_overwinter.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+133,生育期,返青期,assets/popup/stage_06_regreen.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+134,生育期,起身期,assets/popup/stage_07_erect.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+135,生育期,拔節期,assets/popup/stage_08_jointing.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+136,生育期,孕穗期,assets/popup/stage_09_booting.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+137,生育期,抽穗期,assets/popup/stage_10_heading.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+138,生育期,開花期,assets/popup/stage_11_flowering.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+139,生育期,灌漿成熟期,assets/popup/stage_12_ripening.svg,立體書中間的道具卡、下方導覽列小圖示,150×150,192×192,下方名稱標籤是程式加的；也會縮成 22×22 當導覽列圖示，要看得出來,Claude 畫的暫代圖,高,未開始
+140,立體書,道具：整株小麥,assets/popup/prop_plant.svg,阿勇伯開場介紹的道具卡,150×150,192×192,開場介紹,Claude 畫的暫代圖,中,未開始
+141,立體書,道具：麥粒構造,assets/popup/prop_grain.svg,阿勇伯開場介紹的道具卡,150×150,192×192,麩皮／胚乳／胚芽要分得清楚,Claude 畫的暫代圖,中,未開始
+142,立體書,道具：麵粉與麵食,assets/popup/prop_flour.svg,阿勇伯開場介紹的道具卡,150×150,192×192,開場介紹,Claude 畫的暫代圖,中,未開始
+143,立體書,道具：進口小麥（船）,assets/popup/prop_ship.svg,阿勇伯開場介紹的道具卡,150×150,192×192,99% 是重點數字,Claude 畫的暫代圖,中,未開始
+144,立體書,道具：台灣小麥產地,assets/popup/prop_taiwan.svg,阿勇伯開場介紹的道具卡,150×150,192×192,大雅、大城、金門三個點,Claude 畫的暫代圖,中,未開始
+
+,以下是程式畫的（不是圖檔）
+C1,程式繪製,開頭標題 Logo（麥鬧啊！＋緞帶＋太陽雲朵麥田）,—,開始頁,,,字是用字型＋程式動畫做的；要換成手繪字請提供每個字分開的透明 PNG/SVG，工程再接,程式,低,
+C2,程式繪製,換季轉場（橫帶置換／網點擴散）,—,進入每一季,,,可提供每季 2～3 個主色,程式,低,
+C3,程式繪製,按鈕、面板、對話框樣式,—,全部畫面,,,目前：奶油紙底 #fffaf0、深藍線 #2b2d42、金黃 #f5c94a；可提供新色票或按鈕圖,程式,低,
+C4,程式繪製,PK 時機條、血條、PK 頂部名牌,—,秋、春 PK,,,可提供配色或條狀圖,程式,低,
+C5,程式繪製,研磨上下箭頭條、調配低中高滑桿、水位、麵粉流,—,工廠,,,可提供配色,程式,低,
+C6,程式繪製,打擊光環、火花、COMBO 字,—,消消樂、PK,,,可提供特效序列圖（之後再接）,程式,低,
+C7,程式繪製,翻書頁角、完成印章、地圖關卡方塊與道路,—,開場、說明板、地圖,,,可提供圖,程式,低,

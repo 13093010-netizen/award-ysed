@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 142 210" width="142" height="210"><defs><filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#cut)" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 196 Q30 120 65 112 Q100 120 100 196Z" fill="#f5c94a"/>
+<path d="M40 120 l-8 60 M90 120 l8 60" stroke="#8a5a3c" stroke-width="5"/>
+<path d="M44 196 V168 H86 V196" fill="#5b7fc7"/>
+<path d="M30 140 q-12 18 -4 36" fill="#ffe0c4"/><path d="M100 140 q12 18 4 36" fill="#ffe0c4"/>
+<circle cx="65" cy="72" r="38" fill="#ffe0c4"/>
+<path d="M27 70 Q26 32 65 30 Q104 32 103 70 Q96 52 80 48 Q72 58 52 54 Q36 56 27 70Z" fill="#6b4630"/>
+<path d="M88 34 q14 -22 30 -24 q-6 20 -28 28z" fill="#8fcf5a"/><path d="M90 36 q12 -12 24 -22" stroke-width="2" fill="none"/>
+<circle cx="52" cy="76" r="4" fill="#2b2d42" stroke="none"/><circle cx="78" cy="76" r="4" fill="#2b2d42" stroke="none"/>
+<circle cx="53.5" cy="74.5" r="1.4" fill="#fff" stroke="none"/><circle cx="79.5" cy="74.5" r="1.4" fill="#fff" stroke="none"/>
+<circle cx="44" cy="88" r="5.5" fill="#f9b3b3" stroke="none"/><circle cx="86" cy="88" r="5.5" fill="#f9b3b3" stroke="none"/>
+<path d="M57 92 q8 7 16 0" fill="none" stroke-width="2.5"/></g></svg>
