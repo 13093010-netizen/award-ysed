@@ -71,6 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .cap{position:absolute;left:170px;right:170px;bottom:24px;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:var(--sh);padding:12px 20px;font-size:18px;font-weight:500;min-height:56px}
 
 /* 地圖 */
+.mn{position:absolute;background:none;border:0;padding:0;cursor:pointer;transition:filter .5s,transform .12s;filter:drop-shadow(0 4px 0 rgba(60,90,40,.18))}.mn img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.mn:hover{transform:translateY(-3px)}.mn:active{transform:scale(.95)}.mn.lock{filter:grayscale(.85) brightness(1.05) opacity(.8)}.mn.lock::after{content:'';position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fffaf0 url(assets/ui/icon_lock.svg) center/24px no-repeat;box-shadow:0 2px 0 rgba(0,0,0,.15)}.mlab{position:absolute;pointer-events:none;z-index:3}.mn.nudge{animation:mnN 1.4s ease-in-out infinite}@keyframes mnN{50%{transform:translateY(-6px)}}
 .mt{position:absolute;background:var(--btn);border-radius:20px;display:grid;place-items:center;font-size:22px;box-shadow:var(--sh);transition:filter .6s,transform .1s}
 .mt:active{transform:scale(.95)}
 .mt.lock{background:#efefef;color:#aaa;box-shadow:none;border:2px dashed #c4c4c4}
@@ -78,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .mstar{position:absolute;font-size:18px;letter-spacing:-2px;transform:translateX(-50%);color:#ccc}.mstar b.on{color:#f2c230}
 .stamp{position:absolute;width:62px;height:62px;border-radius:50%;border:4px solid #e04848;color:#e04848;background:rgba(255,255,255,.85);display:grid;place-items:center;font-weight:900;font-size:16px;transform:rotate(-14deg);pointer-events:none;animation:stin .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stin{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
-#truck{position:absolute;width:52px;height:34px;margin:-26px 0 0 -26px;pointer-events:none;z-index:4}
+#truck{position:absolute;width:118px;height:94px;margin:-84px 0 0 -59px;pointer-events:none;z-index:4}#truck img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}#truck.flip img{transform:scaleX(-1)}
 
 /* 季節標題 */
 .sTitle{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:500;letter-spacing:6px}
@@ -412,7 +413,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pbGutter{position:absolute;left:498px;top:0;width:4px;height:378px;background:#d8ccb2;transform:translateZ(.6px)}
 .pl{position:absolute;transform-origin:50% 100%;transform:translateZ(1px) rotateX(0deg);transition:transform .26s cubic-bezier(.5,0,.9,.4),opacity .2s;opacity:0;transform-style:preserve-3d}
 .pl.up{transform:translateZ(1px) rotateX(-58deg);opacity:1;transition:transform .62s cubic-bezier(.25,1.7,.45,1),opacity .15s}
-.pl img{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 2px rgba(60,30,10,.25))}
+.pl img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 2px rgba(60,30,10,.25))}
 .pl.spk img{animation:spkHop .5s ease-out}
 @keyframes spkHop{0%{transform:none}25%{transform:translateY(-14px) scale(.94,1.08)}55%{transform:scale(1.06,.93)}100%{transform:none}}
 .pl.dim img{filter:drop-shadow(0 4px 2px rgba(60,30,10,.25)) saturate(.6) brightness(.95)}
@@ -522,6 +523,50 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #rotate .ph{font-size:64px;display:inline-block;animation:rot 2s ease-in-out infinite}
 @keyframes rot{40%,70%{transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* ===== Frame_25 UI 元件樣式 ===== */
+:root{--uiR:#7d1e14;--uiT:#3aa596;--uiB:#5c2a22}
+.gloss{position:relative}
+/* 方形按鈕：+/−、圖示鈕 */
+.pm,.ib,.tib{background:linear-gradient(#fff3cf,#fbe3a6)!important;border:1.5px solid var(--uiB)!important;border-radius:8px!important;box-shadow:0 2px 0 var(--uiT),0 5px 0 var(--uiR),0 7px 6px rgba(0,0,0,.18)!important;color:#5a4a20!important}
+.ib,.tib{background:linear-gradient(#f2c25e,#dea43a)!important;color:#3a2a10!important}
+.pm:active,.ib:active,.tib:active{transform:translateY(3px)!important;box-shadow:0 1px 0 var(--uiT),0 2px 0 var(--uiR)!important}
+/* 圓形喇叭鈕 */
+.sp{background:radial-gradient(circle at 34% 28%,#fff 0 9%,#fff6da 22%,#f6dc96 70%,#e9c46e)!important;border:1.5px solid var(--uiB)!important;box-shadow:0 6px 8px rgba(0,0,0,.28)!important}
+/* 一般按鈕：橘色膠囊（繼續遊戲） */
+.btn{background:linear-gradient(100deg,#f7c04e,#ee8a4a 55%,#e5604a)!important;border:1.5px solid var(--uiB)!important;border-radius:999px!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 5px 0 var(--uiR),0 8px 8px rgba(0,0,0,.2)!important;color:#fff!important;text-shadow:0 1px 1px rgba(90,30,10,.45);overflow:hidden}
+.btn::before{content:'';position:absolute;left:8%;right:30%;top:7%;height:30%;border-radius:999px;background:rgba(255,255,255,.28);pointer-events:none}
+/* 主按鈕：綠色膠囊（進入遊戲） */
+.btn.cta,.tbtn.cta{background:linear-gradient(100deg,#d2e17a,#a9c95e 55%,#8fb55a)!important;color:#fff!important;-webkit-text-stroke:1.2px #2c2a20;paint-order:stroke fill;text-shadow:0 2px 0 #2c2a20}
+.btn.cta::before,.tbtn.cta::before{background:radial-gradient(circle at 10% 50%,rgba(255,255,255,.75) 0 5%,transparent 6%),radial-gradient(circle at 18% 40%,rgba(255,255,255,.6) 0 3%,transparent 4%),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0));left:4%;right:4%;top:6%;height:38%}
+.btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--uiR)!important}
+.btn:disabled{filter:grayscale(.6)}
+/* 滑桿 */
+.trk{height:22px!important;border:1.5px solid #6b6b6b!important;border-radius:999px!important;background:linear-gradient(#fdfdfd,#e8e8e8)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.trk i{border-radius:999px;background:linear-gradient(#a5ad3c,#6f7a1e)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.trk b{width:42px!important;height:42px!important;margin:-21px 0 0 -21px!important;background:radial-gradient(circle at 35% 30%,#fff9d0 0 12%,#f3dc7a 45%,#d9b33f)!important;border:1.5px solid var(--uiB)!important;box-shadow:0 4px 5px rgba(0,0,0,.3)}
+/* 卡牌／面板 */
+#setOv .bar{background:#fffaf0!important;border:1.5px solid var(--uiB)!important;box-shadow:0 3px 0 var(--uiR)!important}
+.tip .card,.ubox,.info,#resOv .panel,#quitOv .panel,#setOv .panel{background:repeating-linear-gradient(115deg,#fdeecb 0 70px,#fff6dc 70px 120px)!important;border:1.5px solid #b5655a!important;border-radius:16px!important;box-shadow:10px 10px 0 var(--uiR)!important;color:#3a2a20!important;outline:1.5px dashed #8c2a1e;outline-offset:-10px}
+
+/* 麥食變身特效 */
+.rfx{position:absolute;left:478px;top:210px;width:0;height:0;pointer-events:none}
+#resFxF{z-index:2}#resFood{z-index:1}
+.rfx .rays{position:absolute;left:-230px;top:-230px;width:460px;height:460px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,90,.55) 0 9deg,rgba(255,214,90,0) 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);opacity:0;animation:rfRays 2.5s linear forwards}
+@keyframes rfRays{0%{opacity:0;transform:rotate(0)}25%{opacity:.25}30%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:rotate(80deg)}}
+.rfx .halo{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,190,.95),rgba(255,200,70,.55) 40%,transparent 70%);opacity:0;animation:rfHalo 2.5s ease-out forwards}
+@keyframes rfHalo{0%{opacity:0;transform:scale(.3)}28%{opacity:1;transform:scale(1)}40%{opacity:.85;transform:scale(1.15)}100%{opacity:.35;transform:scale(1)}}
+.rfx .ring{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:6px solid #fff3b0;box-shadow:0 0 18px #ffd34d;opacity:0;animation:rfRing .9s ease-out .7s forwards}
+@keyframes rfRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(3.6);border-width:1px}}
+.rfx .st{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;background:#ffe27a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);opacity:0;animation:rfFly .9s cubic-bezier(.15,.7,.3,1) .7s forwards}
+@keyframes rfFly{0%{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(160deg)}}
+.rfx .tw{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;background:#fff6c8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 5px #ffd34d);opacity:0;animation:rfTw 1.3s ease-in-out infinite}
+@keyframes rfTw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+#resFlash{position:absolute;inset:0;background:#fffbe6;opacity:0;pointer-events:none;z-index:3}
+#resFlash.go{animation:rfFlash .5s ease-out .66s}
+@keyframes rfFlash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+#resFood.magic{animation:rfFood 1.15s cubic-bezier(.3,.6,.4,1) both}
+@keyframes rfFood{0%{transform:scale(.15) rotate(-260deg);filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff3a0)}60%{transform:scale(1.02) rotate(0);filter:brightness(0) invert(1) drop-shadow(0 0 22px #ffd34d)}62%{transform:scale(1.28);filter:brightness(1.6) drop-shadow(0 0 26px #fff)}76%{transform:scale(.9);filter:none}88%{transform:scale(1.05)}100%{transform:scale(1);filter:none}}
 </style>
 </head>
 <body>
@@ -557,10 +602,11 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 地圖 -->
 <section class="scr" id="map">
-  <svg class="a" style="inset:0" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M298 113 C420 120 560 120 701 216 C600 300 420 300 298 320" fill="none" stroke="#e6e6e6" stroke-width="18" stroke-linecap="round"/><path d="M298 113 C420 120 560 120 701 216 C600 300 420 300 298 320" fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-dasharray="10 10"/></svg>
-  <button class="ib" style="left:94px;top:48px" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
+  <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
+  <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M205 205 C185 275 200 360 270 396 C330 426 420 420 470 412 C560 400 640 432 700 414 C790 388 832 322 805 266 C792 240 778 226 760 214" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/><path d="M600 84 C540 28 440 20 372 64" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/></svg>
+  <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
   <div id="mapNodes"></div>
-  <div id="truck"><img src="assets/map/truck.svg" alt="" draggable="false" style="width:52px;height:34px;display:block"></div>
+  <div id="truck"><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
 </section>
 
 <!-- 季節標題 -->
@@ -585,7 +631,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="tools"></div>
   <div id="dial"><img id="dialImg" alt="" style="position:absolute;inset:0;width:180px;height:178px"><svg id="dialHand" viewBox="0 0 180 178" style="position:absolute;inset:0;width:180px;height:178px"></svg></div>
   <div id="hintBub">不懂的可以點我我會解答</div>
-  <button id="mascotBtn" data-act="tipOpen" aria-label="小幫手"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></button>
+  <button id="mascotBtn" data-act="tipOpen" aria-label="小幫手"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></button>
   <div class="tip" id="tip"><div class="card"><h3 id="tipT"></h3><div id="tipB"></div><div style="text-align:right;margin-top:12px"><button class="btn" style="position:static;display:inline-grid;width:120px;height:46px;font-size:18px" data-act="tipClose">知道了</button></div></div></div>
 </section>
 
@@ -594,7 +640,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <img class="tapeI" src="assets/warn/tape_warning.svg" alt="" style="left:-60px;top:250px;width:640px;transform:rotate(24deg)">
   <img class="tapeI" src="assets/warn/tape_danger.svg" alt="" style="left:360px;top:250px;width:700px;transform:rotate(-24deg)">
   <img class="tapeI" src="assets/warn/tape_danger.svg" alt="" style="left:220px;top:400px;width:300px;height:44px;transform:rotate(-12deg)">
-  <div class="a" style="left:690px;top:190px;width:230px;height:270px"><img class="mascot" src="assets/characters/mascot_cry.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:690px;top:190px;width:230px;height:270px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <div class="bubble" id="wBub">麥鬧啊</div>
   <img class="siren" src="assets/warn/siren.svg" alt="">
   <div class="wT" id="wT"></div><div class="wS" id="wS"></div>
@@ -654,7 +700,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="clrT">太好了危機解除<br>謝謝你們～</div>
   <button class="btn cta" style="left:400px;top:264px;width:182px;height:60px;font-size:20px" id="clrGo">迎接冬天</button>
   <div class="clrRow" id="clrRow"></div>
-  <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
 </section>
 
 <!-- 第二關：工廠 -->
@@ -667,18 +713,18 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 </section>
 <section class="scr" id="fDone">
   <div class="a" style="left:200px;top:128px;font-size:32px;line-height:1.45">完成了<br>阿勇伯好像有話想對我們說</div>
-  <div class="a" style="left:718px;top:208px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:718px;top:208px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <button class="btn" style="left:200px;top:300px;width:200px;height:56px;font-size:19px" data-act="fBoard">聽阿勇伯說 →</button>
 </section>
 <section class="scr" id="fBoard">
-  <div class="a" style="left:50px;top:220px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
-  <div class="a" style="left:718px;top:210px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:50px;top:220px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:718px;top:210px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <div class="board2" id="boardBody"></div>
   <button class="btn" style="left:560px;top:388px;width:158px;height:44px;font-size:17px;border-radius:14px" id="boardNext">下一頁 →</button>
 </section>
 <section class="scr" id="fBag">
   <img class="bagSvg" src="assets/factory/flour_bag_full.svg" alt="" style="width:206px;height:180px">
-  <div class="a" style="left:718px;top:208px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.svg" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:718px;top:208px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <button class="btn cta" style="left:306px;top:348px;width:312px;height:60px;font-size:19px" data-act="toLab">肚子餓了去麥食實驗所吧</button>
 </section>
 
@@ -705,7 +751,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="ray2" style="left:735px;top:40px;transform:rotate(-60deg)"></div><div class="ray2" style="left:765px;top:80px;transform:rotate(-20deg)"></div><div class="ray2" style="left:766px;top:122px;transform:rotate(8deg)"></div>
   <div class="ray2" style="left:168px;top:330px;transform:rotate(15deg)"></div><div class="ray2" style="left:182px;top:378px;transform:rotate(-30deg)"></div><div class="ray2" style="left:230px;top:410px;transform:rotate(-55deg)"></div>
   <div id="resTitleL"></div>
-  <img id="resFood" alt="" draggable="false">
+  <div id="resFxB" class="rfx"></div><img id="resFood" alt="" draggable="false"><div id="resFxF" class="rfx"></div><div id="resFlash"></div>
   <div id="resNote"></div>
   <button class="ib" style="left:74px;top:45px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button id="resBook" data-act="dex" aria-label="麥食圖鑑" style="position:absolute;left:782px;top:262px;width:124px;height:138px;border-radius:10px;background:#d9d9d9;box-shadow:-8px 6px 0 #a99;font-size:20px;color:var(--ink);font-weight:700;display:grid;place-items:center">麥食圖鑑<i class="newDot" id="resDot" style="left:12px;top:-6px"></i></button>
@@ -921,7 +967,7 @@ let opIdx=0,opTimer=null,opType=null;
 function playScene(i){
   clearTimeout(opTimer);clearInterval(opType);
   if(i>=scenes.length){endOpening();return}
-  opIdx=i;$('#scene').innerHTML=`<img src="${AS}opening/scene_${i+1}.svg" alt="" draggable="false">`;
+  opIdx=i;$('#scene').innerHTML=`<img src="${AS}opening/${['scene_1.jpg','scene_2.png','scene_3.svg','scene_4.png'][i]}" alt="" draggable="false">`;
   const txt=scenes[i].t;let n=0;$('#cap').textContent='';
   whenTurned(()=>{if(cur!=='opening'||opIdx!==i)return;opType=setInterval(()=>{n++;$('#cap').textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(opType);opTimer=setTimeout(()=>turnScene(i),900)}},45)});
 }
@@ -931,21 +977,23 @@ function turnScene(i){if(cur!=='opening'||opIdx!==i||TURN)return;clearTimeout(op
 $('#scene').onclick=()=>{const t=scenes[opIdx].t;clearTimeout(opTimer);if($('#cap').textContent.length<t.length){clearInterval(opType);$('#cap').textContent=t;opTimer=setTimeout(()=>turnScene(opIdx),500)}else turnScene(opIdx)};
 
 /* ===== 地圖 ===== */
-const nodes=[{x:243,y:61,w:110,h:104,n:'農田GO',full:'阿麥伯的田'},{x:646,y:164,w:110,h:104,n:'工廠GO',full:'阿勇伯的工廠'},{x:217,y:268,w:162,h:104,n:'麥食實驗所GO',full:'麥食實驗所'}];
+const nodes=[{x:323,y:175,w:235,h:219,img:'field',lab:[358,362,92],n:'小麥田',full:'阿麥伯的田'},{x:155,y:28,w:196,h:142,img:'factory',lab:[190,154,86],n:'加工廠',full:'阿勇伯的工廠'},{x:586,y:10,w:191,h:161,img:'lab',lab:[588,166,106],n:'麥食實驗所',full:'麥食實驗所'}];
 const roadEl=$('#road');let stops=[],driving=false;
-function buildStops(){const L=roadEl.getTotalLength();const pts=[[298,113],[701,216],[298,320]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
+function buildStops(){const L=roadEl.getTotalLength();const pts=[[600,404],[205,212],[772,228]];stops=pts.map(([x,y])=>{let b=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=roadEl.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=l}}return b})}
 const unlocked=i=>i===0||(i===1&&save.cleared)||(i===2&&!!(save.factory&&save.factory.cleared));
 const nodeStars=i=>i===0?save.stars:i===1&&save.factory?save.factory.stars:i===2&&save.lab?save.lab.stars:0;
 const nodeDone=i=>i===0?save.cleared:i===1?!!(save.factory&&save.factory.cleared):!!(save.lab&&save.lab.cleared);
 function renderMap(just){
-  $('#mapNodes').innerHTML=nodes.map((n,i)=>`<button class="mt ${unlocked(i)?'':'lock'}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" data-node="${i}">${n.n}</button>
-   <div class="mstar" style="left:${n.x+n.w/2}px;top:${n.y+n.h+4}px">${[1,2,3].map(k=>`<b class="${k<=nodeStars(i)?'on':''}">★</b>`).join('')}</div>
-   ${nodeDone(i)?`<div class="stamp" style="left:${n.x+n.w-34}px;top:${n.y-22}px">完成</div>`:''}`).join('');
+  const nx=save.cleared?(save.factory&&save.factory.cleared?2:1):0;
+  $('#mapNodes').innerHTML=nodes.map((n,i)=>`<button class="mn ${unlocked(i)?'':'lock'} ${unlocked(i)&&!nodeDone(i)&&i===nx?'nudge':''}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" data-node="${i}" aria-label="${n.full}${unlocked(i)?'':'（未解鎖）'}"><img src="assets/map/${n.img}.png" alt="" draggable="false"></button>
+   <img class="mlab" src="assets/map/label_${n.img}.png" alt="" draggable="false" style="left:${n.lab[0]}px;top:${n.lab[1]}px;width:${n.lab[2]}px">
+   <div class="mstar" style="left:${n.lab[0]+n.lab[2]/2}px;top:${n.lab[1]+n.lab[2]*.42}px;z-index:3">${[1,2,3].map(k=>`<b class="${k<=nodeStars(i)?'on':''}">★</b>`).join('')}</div>
+   ${nodeDone(i)?`<div class="stamp" style="left:${n.x+n.w-50}px;top:${n.y+4}px;z-index:3">完成</div>`:''}`).join('');
   if(!driving)parkTruck(save.truck);
   if(just)setTimeout(()=>{toast(typeof just==='string'?just:'「工廠」解鎖了！點它讓小貨車開過去',2600);beep(660,.1);setTimeout(()=>beep(990,.15),120)},500);
 }
-function parkTruck(i){const n=nodes[i],t=$('#truck');t.style.left=(n.x+n.w+30)+'px';t.style.top=(n.y+n.h-14)+'px';t.style.transform='none'}
-function placeTruck(len,dir){const p=roadEl.getPointAtLength(len),q=roadEl.getPointAtLength(Math.max(0,Math.min(roadEl.getTotalLength(),len+dir*2)));let a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;const t=$('#truck');t.style.left=p.x+'px';t.style.top=p.y+'px';t.style.transform=`rotate(${a}deg)${Math.abs(a)>90?' scaleY(-1)':''}`}
+function parkTruck(i){if(!stops.length)buildStops();const p=roadEl.getPointAtLength(stops[i]),t=$('#truck');t.style.left=p.x+'px';t.style.top=p.y+'px';t.style.transform='none'}
+function placeTruck(len,dir){const p=roadEl.getPointAtLength(len),t=$('#truck');t.style.left=p.x+'px';t.style.top=p.y+'px';t.classList.toggle('flip',dir>0)}
 function drive(to,then){
   if(driving)return;driving=true;const from=stops[save.truck],target=stops[to],dir=target>from?1:-1,dur=Math.max(300,Math.abs(target-from)*3.2);const tsv=$('#truck img');tsv.style.transformOrigin='50% 100%';tsv.animate([{transform:'none'},{transform:'rotate(-9deg) scale(1.06,.9)'},{transform:'none'}],{duration:240,easing:'ease-in-out'});const t0=performance.now()+200;beep(220,.25,'sawtooth',80);
   const step=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;placeTruck(from+(target-from)*e,dir);if(k<1)requestAnimationFrame(step);else{driving=false;save.truck=to;store();renderMap();$('#truck img').animate([{transform:'rotate(10deg) scale(1.05,.93)'},{transform:'rotate(-5deg)'},{transform:'rotate(2deg)'},{transform:'none'}],{duration:480,easing:'ease-out'});then&&setTimeout(then,300)}};
@@ -984,7 +1032,7 @@ function starTo(host,x,y,tx,ty,delay,onHit){
 const POP=AS+'popup/';
 const SPK={yong:'阿勇伯',mai:'小麥'};
 const PB_THEME={
- intro:{bg:'#eaf3ff',cover:'#3e6fb0',gr:'#b6d38a',title:'阿勇麵粉坊',sub:'小麥是什麼？',icon:POP+'yong.svg'},
+ intro:{bg:'#eaf3ff',cover:'#3e6fb0',gr:'#b6d38a',title:'阿勇麵粉坊',sub:'小麥是什麼？',icon:POP+'yong.png'},
  autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋',sub:'播種的季節',icon:AS+'season/dial_autumn.svg'},
  winter:{bg:'#e4f3f7',cover:'#4f93b8',gr:'#eef7fa',title:'冬',sub:'分蘗、過冬的季節',icon:AS+'season/dial_winter.svg'},
  spring:{bg:'#fde8ee',cover:'#e0708f',gr:'#a8d672',title:'春',sub:'拔節長高的季節',icon:AS+'season/dial_spring.svg'},
@@ -1065,16 +1113,16 @@ function popBook(theme,onEnd){
   PB.sc=[pbLayer('scTrees',0,238,1000,330,im(`scene_${theme}_trees.svg`)),
          pbLayer('scGround',0,250,1000,84,im(`scene_${theme}_ground.svg`)),
          pbLayer('scField',428,300,404,140,im(`scene_${theme}_field.svg`)),
-         pbLayer('scMai',196,330,150,228,im('mai.svg','小麥')),
+         pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','小麥')),
          pbLayer('scCrop',470,360,312,70,im(`scene_${theme}_crop.svg`))];
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
   PB.board=pbLayer('wbl',232,250,542,330,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
-  PB.yong=pbLayer('yong',38,430,262,228,im('talk_yong.svg','阿勇伯'));
-  PB.mai=pbLayer('mai',706,430,262,228,im('talk_mai.svg','小麥'));
+  PB.yong=pbLayer('yong',38,430,262,228,im('talk_yong.png','阿勇伯'));
+  PB.mai=pbLayer('mai',706,430,262,228,im('talk_mai.png','小麥'));
   PB.bub=pbLayer('bub',270,384,466,132,'');
   $('#pbCoverF').innerHTML=`<div><img src="${T.icon}" alt="" draggable="false"><b>${T.title}${theme==='intro'?'':'天'}</b><i>${T.sub}</i></div>`;
-  $('#pbDots').innerHTML=pages.map((p,i)=>{const ic=p.prop?POP+p.prop+'.svg':p.title?T.icon:POP+p.sp+'.svg';const lb=p.prop?STAGE_N[p.prop]:p.title?T.title+(theme==='intro'?'':'天'):SPK[p.sp];
+  $('#pbDots').innerHTML=pages.map((p,i)=>{const ic=p.prop?POP+p.prop+'.svg':p.title?T.icon:POP+p.sp+'.png';const lb=p.prop?STAGE_N[p.prop]:p.title?T.title+(theme==='intro'?'':'天'):SPK[p.sp];
     return `<button class="pbDot" data-pbdot="${i}" aria-label="第${i+1}頁 ${lb}" title="${lb}"></button>`}).join('');
   const cov=$('#pbCover');cov.style.display='block';cov.getAnimations().forEach(a=>a.cancel());
   const leaf=$('#pbLeaf');leaf.style.display='none';leaf.getAnimations().forEach(a=>a.cancel());
@@ -1115,7 +1163,7 @@ function pbGo(i){
   PB.bub.classList.remove('up');
   setTimeout(()=>{
     PB.i=i;PB.seen.add(i);pbBoard(p);
-    PB.bub.innerHTML=`<div class="pbBub"><div class="pbAva ${p.sp}"><img src="${POP}talk_${p.sp}_face.svg" alt="" draggable="false"></div><div class="pbName ${p.sp}">${SPK[p.sp]}</div><div class="pbTxt"></div><div class="pbMore" style="display:none">點一下繼續 ▶</div></div>`;
+    PB.bub.innerHTML=`<div class="pbBub"><div class="pbAva ${p.sp}"><img src="${POP}talk_${p.sp}_face.png" alt="" draggable="false"></div><div class="pbName ${p.sp}">${SPK[p.sp]}</div><div class="pbTxt"></div><div class="pbMore" style="display:none">點一下繼續 ▶</div></div>`;
     PB.bub.style.transitionDelay=first?'120ms':'40ms';PB.bub.classList.add('up');beep(660,.05,'square');
     [['yong',PB.yong],['mai',PB.mai]].forEach(([k,el])=>{el.classList.toggle('dim',k!==p.sp);if(k===p.sp){el.classList.remove('spk');void el.offsetWidth;el.classList.add('spk')}});
     pbNav();
@@ -1660,13 +1708,7 @@ function logoSVG(){
   <g class="sun" style="transform-origin:812px 108px"><circle cx="812" cy="108" r="58" fill="#f5c94a" stroke="${INK}" stroke-width="3"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M${812+72*Math.cos(a*Math.PI/180)} ${108+72*Math.sin(a*Math.PI/180)} L${812+88*Math.cos(a*Math.PI/180)} ${108+88*Math.sin(a*Math.PI/180)}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
   ${cloud(70,92,1.1,.2)}${cloud(640,40,.8,.4)}${cloud(150,250,.7,.55)}
   <g class="field"><path d="M0 330 Q240 300 478 322 T956 312 V440 H0Z" fill="#e8c862" stroke="${INK}" stroke-width="3"/>${wheatRow}</g>
-  ${chars.map(ch).join('')}
-  <g class="bob" style="--d:1.6s;--r:4deg"><g class="ch" style="--d:1.6s"><rect class="sh" x="${662+7}" y="${70+7}" width="30" height="74" rx="15" fill="${INK}"/><rect class="tr" x="662" y="70" width="30" height="74" rx="15" fill="#e85a4f" stroke="${INK}" stroke-width="6" paint-order="stroke"/><g class="hop" style="animation-delay:2.4s"><ellipse cx="677" cy="168" rx="15" ry="12" fill="#f2b632" stroke="${INK}" stroke-width="5"/><path d="M670 166 q7 -6 14 0" stroke="${INK}" stroke-width="2.5" fill="none"/></g></g></g>
-  <g class="grow" style="animation-delay:1.45s;transform-origin:366px 64px"><g class="sway"><path d="M366 64 V6" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${[[356,46],[376,40],[356,30],[376,24],[366,10]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6.5" ry="9.5" fill="#f2b632" stroke="${INK}" stroke-width="2.5"/>`).join('')}</g></g>
-  <g class="grow" style="animation-delay:1.7s;transform-origin:456px 42px"><path d="M438 42 V28 a18 18 0 0 1 36 0 V42Z" fill="#e85a4f" stroke="${INK}" stroke-width="3.5"/><rect x="432" y="40" width="48" height="10" rx="5" fill="${INK}"/><g class="ray"><path d="M424 18 L414 12 M456 4 V-6 M488 18 L498 12" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g></g>
-  
-  <g class="rib" style="animation-delay:1.9s"><path d="M262 214 H238 l14 22 l-14 22 H290Z M694 214 H718 l-14 22 l14 22 H666Z" fill="#c4463e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="272" y="204" width="412" height="52" rx="8" fill="#e85a4f" stroke="${INK}" stroke-width="3.5"/>
-   <text x="478" y="242" text-anchor="middle" font-size="32" fill="#fffaf0" letter-spacing="6">${sub}</text></g>
+  <g class="bob" style="--d:.75s;--r:-1deg"><g class="ch" style="--d:.75s"><image href="assets/ui/logo.png" x="208" y="16" width="540" height="252" preserveAspectRatio="xMidYMid meet"/></g></g>
   ${star(230,60,1,1.2)}${star(720,200,.8,1.6)}${star(130,190,.7,2.1)}${star(600,26,.6,2.6)}
   <rect width="956" height="440" filter="url(#grain)" pointer-events="none"/>
   </svg>`;
@@ -1743,8 +1785,16 @@ function showRes(food,isNew,firstClear){
   $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.svg';
   $('#resNote').innerHTML=food?(isNew?`新食譜！已收進麥食圖鑑（${labSave().made.length}/${FOOD_N}）`:'這道已經在圖鑑裡了')+'　點一下畫面繼續':'這幾樣材料做不出食物，打開麥食圖鑑看看提示吧　點一下畫面繼續';
   $('#resDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
-  show('labRes');const fe=$('#resFood');fe.classList.remove('pop');void fe.offsetWidth;fe.classList.add('pop');
-  if(food){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle'),i*110));for(let i=0;i<10;i++)setTimeout(()=>burstAt($('#labRes'),478+rnd(-160,160),210+rnd(-90,90),'#f5c94a'),i*70)}
+  show('labRes');const fe=$('#resFood'),fxB=$('#resFxB'),fxF=$('#resFxF'),fl=$('#resFlash');fe.classList.remove('pop','magic');fl.classList.remove('go');fxB.innerHTML='';fxF.innerHTML='';void fe.offsetWidth;
+  if(food&&!RM){
+    fxB.innerHTML='<div class="rays"></div><div class="halo"></div><div class="ring"></div>';
+    let h='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2+rnd(-.2,.2),d=rnd(150,230);h+=`<i class="st" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d*.8).toFixed(0)}px;--s:${rnd(.6,1.3).toFixed(2)}"></i>`}
+    [[-115,-80,1.8],[120,-60,2.1],[-95,85,2.4],[105,90,2],[0,-120,2.6]].forEach(([x,y,d])=>h+=`<i class="tw" style="left:${x}px;top:${y}px;animation-delay:${d}s"></i>`);
+    fxF.innerHTML=h;fe.classList.add('magic');fl.classList.add('go');
+    [523,587,659,784,880,988].forEach((f,i)=>setTimeout(()=>beep(f,.1,'triangle'),i*105));
+    setTimeout(()=>{beep(1568,.6,'sine');beep(2093,.45,'sine')},700);buzz&&setTimeout(()=>buzz(20),700);
+  }else{fe.classList.add('pop')}
+  if(food&&RM){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle'),i*110))}
   else{beep(180,.4,'sawtooth',-100)}
   LB.firstClear=firstClear;
 }
@@ -1833,7 +1883,7 @@ const ACT={
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
  pbPrev(){if(PB&&!PB.busy&&PB.i>0)pbGo(PB.i-1)},pbNext(){pbNext()},pbSkip(){pbEnd()}
 };
-window.__lab={popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
+window.__lab={showRes,get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
 // 左右滑動切換角色
 let sx=null;$('#select').addEventListener('pointerdown',e=>{if(e.target.closest('.info,button'))return;sx=e.clientX});
