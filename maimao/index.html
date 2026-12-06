@@ -567,6 +567,44 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 @keyframes rfFlash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
 #resFood.magic{animation:rfFood 1.15s cubic-bezier(.3,.6,.4,1) both}
 @keyframes rfFood{0%{transform:scale(.15) rotate(-260deg);filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff3a0)}60%{transform:scale(1.02) rotate(0);filter:brightness(0) invert(1) drop-shadow(0 0 22px #ffd34d)}62%{transform:scale(1.28);filter:brightness(1.6) drop-shadow(0 0 26px #fff)}76%{transform:scale(.9);filter:none}88%{transform:scale(1.05)}100%{transform:scale(1);filter:none}}
+
+
+/* 封面 Frame_26 */
+#title{background:url(assets/opening/scene_1.jpg) center/cover!important}
+#title::before{content:'';position:absolute;inset:0;background:rgba(246,190,110,.38);pointer-events:none}
+#logoWrap .sun,#logoWrap .cloud,#logoWrap .field,#logoWrap .tw,#logoWrap [filter]{display:none}
+#logoWrap image{filter:drop-shadow(0 3px 6px rgba(120,60,10,.25))}
+#title .tstart{background:rgba(255,255,255,.06)!important;border:3px solid #fff!important;box-shadow:0 2px 10px rgba(120,60,10,.25)!important;color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 1px 4px rgba(120,60,10,.45)!important;font-weight:700}
+#title .tstart::before,#title .tstart::after{display:none}
+#title .tsave{background:none!important;border:none!important;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 4px rgba(120,60,10,.5)!important;font-weight:500}
+#title .tsave::before{display:none}
+#title .tib{background:rgba(255,255,255,.06)!important;border:2px solid #2f8f84!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.15)!important;color:#fff!important;border-radius:10px!important}
+#title .tib img,#title .tib svg{filter:brightness(0) invert(1)}
+
+/* 封面：風吹草動、溫馨濾鏡 */
+#title{background:#f3c27a!important}
+#title::before{display:none}
+#tFx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#tFx>div{position:absolute;inset:0}
+.tBg{background:url(assets/opening/scene_1.jpg) center/cover;transform-origin:50% 60%;animation:tKB 22s ease-in-out infinite alternate;filter:saturate(1.08) sepia(.12) contrast(1.02)}
+@keyframes tKB{0%{transform:scale(1.03) translate(0,0)}100%{transform:scale(1.08) translate(-10px,-4px)}}
+.tWind{filter:url(#windF) saturate(1.08) sepia(.12);-webkit-mask:linear-gradient(transparent 50%,#000 72%);mask:linear-gradient(transparent 50%,#000 72%)}
+.tWarm{background:linear-gradient(180deg,rgba(255,214,150,.30),rgba(246,180,100,.40) 60%,rgba(230,150,80,.42));mix-blend-mode:soft-light}
+#tFx .tWarm+.tRays{}
+.tRays{background:repeating-conic-gradient(from 200deg at 88% -12%,rgba(255,240,200,.22) 0 4deg,rgba(255,240,200,0) 4deg 11deg);-webkit-mask:radial-gradient(circle at 88% -12%,#000 10%,transparent 75%);mask:radial-gradient(circle at 88% -12%,#000 10%,transparent 75%);mix-blend-mode:screen;transform-origin:88% -12%;animation:tRay 14s ease-in-out infinite alternate}
+@keyframes tRay{0%{transform:rotate(-3deg);opacity:.75}100%{transform:rotate(4deg);opacity:1}}
+.tGlow{background:radial-gradient(circle at 86% 4%,rgba(255,244,210,.75),rgba(255,220,150,.25) 22%,transparent 48%);mix-blend-mode:screen;animation:tGl 5s ease-in-out infinite alternate}
+@keyframes tGl{0%{opacity:.75}100%{opacity:1}}
+.tVig{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(120,60,20,.32))}
+#title{background-color:#f3c27a!important;background-image:none!important}
+#title::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pt{position:absolute;left:0;top:0;animation:ptX var(--d) linear infinite;animation-delay:var(--dl)}
+.pt i{display:block;width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(circle,#fffbe8,rgba(255,226,150,.85) 45%,rgba(255,210,120,0) 72%);animation:ptY calc(var(--d)/3) ease-in-out infinite alternate;opacity:var(--o)}
+.pt.husk i{width:14px;height:5px;border-radius:50%;background:#f6d78a;box-shadow:0 0 4px rgba(255,240,200,.8);animation:ptY calc(var(--d)/3) ease-in-out infinite alternate,ptR 2.4s linear infinite}
+@keyframes ptX{0%{transform:translate(-40px,var(--y))}100%{transform:translate(1000px,calc(var(--y) - 60px))}}
+@keyframes ptY{0%{transform:translateY(-14px)}100%{transform:translateY(14px)}}
+@keyframes ptR{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.tBg,.tRays,.tGlow,.pt,.pt i{animation:none!important}.tWind{display:none}}
 </style>
 </head>
 <body>
@@ -574,11 +612,13 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 開始畫面 -->
 <section class="scr on" id="title">
+  <div id="tFx" aria-hidden="true"><div class="tBg"></div><div class="tBg tWind"></div><div class="tWarm"></div><div class="tRays"></div><div class="tGlow"></div><div id="tPart"></div><div class="tVig"></div>
+   <svg width="0" height="0" style="position:absolute"><filter id="windF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.010 0.045" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="7s" values="0.010 0.045;0.013 0.055;0.010 0.045" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg></div>
   <div id="logoWrap"></div>
   <button class="ib tib" style="left:30px;top:24px" data-act="quit" aria-label="離開"><img class="ico" src="assets/ui/icon_exit.svg" alt="">離開</button>
   <button class="ib tib" style="left:866px;top:24px" data-act="set" aria-label="設定"><img class="ico" src="assets/ui/icon_gear.svg" alt="" draggable="false">設定</button>
-  <button class="btn cta tbtn" style="left:337px;top:282px;width:282px;height:66px;font-size:28px" data-act="start">進入遊戲</button>
-  <button class="btn tbtn" style="left:378px;top:362px;width:200px;height:52px;font-size:20px" data-act="saves">存檔點</button>
+  <button class="btn cta tbtn tstart" style="left:384px;top:262px;width:222px;height:64px;font-size:28px" data-act="start">進入遊戲</button>
+  <button class="btn tbtn tsave" style="left:415px;top:336px;width:160px;height:44px;font-size:22px" data-act="saves">存檔點</button>
 </section>
 
 <!-- 存檔記錄 -->
@@ -717,7 +757,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="btn" style="left:200px;top:300px;width:200px;height:56px;font-size:19px" data-act="fBoard">聽阿勇伯說 →</button>
 </section>
 <section class="scr" id="fBoard">
-  <div class="a" style="left:50px;top:220px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:40px;top:208px;width:200px;height:232px"><img class="mascot" src="assets/popup/talk_yong.png" alt="阿勇伯" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <div class="a" style="left:718px;top:210px;width:190px;height:232px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
   <div class="board2" id="boardBody"></div>
   <button class="btn" style="left:560px;top:388px;width:158px;height:44px;font-size:17px;border-radius:14px" id="boardNext">下一頁 →</button>
@@ -856,13 +896,39 @@ function beep(f=520,d=.1,type='square',slide=0){
   try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+d);
     g.gain.setValueAtTime(.12*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
 }
-// 簡單的背景旋律（五聲音階）
+// 溫馨背景配樂：木吉他分解和弦＋音樂盒旋律＋柔和弦樂鋪底（I–vi–IV–V，88 BPM，16 小節循環）
 function startBgm(){
-  if(bgmOn||!ctx())return;bgmOn=true;
+  if(bgmOn||!ctx())return;bgmOn=true;if(ac.state==='suspended')ac.resume();
   bgmGain=ac.createGain();bgmGain.connect(ac.destination);setBgmVol();
-  const notes=[392,440,523,587,659,587,523,440,392,330,392,440];let i=0;
-  const tick=()=>{if(!bgmOn)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[i%notes.length]/(i%8<4?1:2)*1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(bgmGain);o.start(t);o.stop(t+.55)}catch(e){}i++;setTimeout(tick,420)};tick();
+  const mix=ac.createGain();mix.gain.value=.9;mix.connect(bgmGain);
+  const rv=ac.createConvolver(),L=ac.sampleRate*2.4,ir=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}rv.buffer=ir;
+  const wet=ac.createGain();wet.gain.value=.28;rv.connect(wet).connect(bgmGain);
+  const bus=ac.createGain();bus.connect(mix);bus.connect(rv);
+  const mf=m=>440*Math.pow(2,(m-69)/12),E=60/88/2;
+  const CH={C:[48,52,55],Am:[45,48,52],F:[41,45,48],G:[43,47,50],Dm:[50,53,57],Em:[40,43,47]};
+  const PROG=['C','Am','F','G','C','Am','Dm','G','F','G','Em','Am','F','G','C','C'];
+  const MEL=[[[0,2,72],[2,2,76],[4,3,79],[7,1,77]],[[0,4,76],[4,2,72],[6,2,69]],[[0,2,72],[2,2,74],[4,2,76],[6,2,77]],[[0,6,79]],
+   [[0,2,76],[2,2,79],[4,3,84],[7,1,83]],[[0,4,81],[4,2,79],[6,2,76]],[[0,2,77],[2,2,76],[4,2,74],[6,2,72]],[[0,6,74]],
+   [[0,3,77],[3,1,76],[4,2,74],[6,2,72]],[[0,3,74],[3,1,72],[4,2,71],[6,2,67]],[[0,3,76],[3,1,74],[4,2,72],[6,2,71]],[[0,6,72]],
+   [[0,2,69],[2,2,72],[4,2,77],[6,2,76]],[[0,2,74],[2,2,76],[4,2,74],[6,2,71]],[[0,8,72]],[]];
+  const note=(t,f,type,peak,att,dec,lp,dest=bus)=>{const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=lp;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec);o.connect(fl).connect(g).connect(dest);o.start(t);o.stop(t+att+dec+.05)};
+  const bar=(i,t0)=>{const ch=CH[PROG[i]],root=ch[0]<44?ch[0]+12:ch[0];
+    // 弦樂鋪底
+    ch.forEach(m=>{note(t0,mf(m+12),'triangle',.022,.7,E*8,700);note(t0,mf(m+12)*1.004,'sine',.018,.8,E*8,900)});
+    // 低音
+    [0,4].forEach(k=>note(t0+k*E,mf(root-12),'sine',.09,.02,E*3.6,400));
+    // 木吉他分解和弦
+    const arp=[ch[0]+12,ch[2]+12,ch[1]+24,ch[2]+12,ch[0]+24,ch[2]+12,ch[1]+24,ch[2]+12];
+    arp.forEach((m,k)=>note(t0+k*E+(k%2?.012:0),mf(m),'triangle',k%4===0?.05:.035,.006,.55,2400));
+    // 音樂盒旋律
+    (MEL[i]||[]).forEach(([st,len,m])=>{const t=t0+st*E,d=Math.max(.8,len*E*1.3);note(t,mf(m),'sine',.075,.008,d,6000);note(t,mf(m)*4,'sine',.012,.004,d*.35,8000);note(t,mf(m)*2,'triangle',.014,.006,d*.6,5000)});
+  };
+  let nb=0,nt=ac.currentTime+.15;
+  const sched=()=>{if(!bgmOn)return;while(nt<ac.currentTime+.6){bar(nb%16,nt);nt+=E*8;nb++}};
+  sched();setInterval(sched,150);
 }
+// 第一次點畫面就開始放音樂（瀏覽器規定要互動後才能出聲）
+document.addEventListener('pointerdown',()=>startBgm(),{once:true,capture:true});
 function setBgmVol(){if(bgmGain)bgmGain.gain.value=opt.mute?0:opt.bgm}
 const buzz=ms=>{if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
 function toast(t,ms=1800){const d=document.createElement('div');d.className='toast';d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),ms)}
@@ -1708,7 +1774,7 @@ function logoSVG(){
   <g class="sun" style="transform-origin:812px 108px"><circle cx="812" cy="108" r="58" fill="#f5c94a" stroke="${INK}" stroke-width="3"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M${812+72*Math.cos(a*Math.PI/180)} ${108+72*Math.sin(a*Math.PI/180)} L${812+88*Math.cos(a*Math.PI/180)} ${108+88*Math.sin(a*Math.PI/180)}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
   ${cloud(70,92,1.1,.2)}${cloud(640,40,.8,.4)}${cloud(150,250,.7,.55)}
   <g class="field"><path d="M0 330 Q240 300 478 322 T956 312 V440 H0Z" fill="#e8c862" stroke="${INK}" stroke-width="3"/>${wheatRow}</g>
-  <g class="bob" style="--d:.75s;--r:-1deg"><g class="ch" style="--d:.75s"><image href="assets/ui/logo.png" x="208" y="16" width="540" height="252" preserveAspectRatio="xMidYMid meet"/></g></g>
+  <g class="bob" style="--d:.75s;--r:-1deg"><g class="ch" style="--d:.75s"><image href="assets/ui/logo.png" x="296" y="40" width="390" height="190" preserveAspectRatio="xMidYMid meet"/></g></g>
   ${star(230,60,1,1.2)}${star(720,200,.8,1.6)}${star(130,190,.7,2.1)}${star(600,26,.6,2.6)}
   <rect width="956" height="440" filter="url(#grain)" pointer-events="none"/>
   </svg>`;
@@ -1883,6 +1949,8 @@ const ACT={
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
  pbPrev(){if(PB&&!PB.busy&&PB.i>0)pbGo(PB.i-1)},pbNext(){pbNext()},pbSkip(){pbEnd()}
 };
+
+(function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
 window.__lab={showRes,get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
 // 左右滑動切換角色
