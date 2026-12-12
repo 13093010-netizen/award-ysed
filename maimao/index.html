@@ -96,6 +96,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .plot.no{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #field.frost .plot::after{content:'';position:absolute;inset:0;background:rgba(200,240,255,.55)}
 #field.dry .plot::after{content:'';position:absolute;inset:0;background:rgba(255,180,80,.35)}
+#field.rain .plot::after{content:'';position:absolute;inset:0;background:rgba(90,150,210,.32) repeating-linear-gradient(105deg,transparent 0 9px,rgba(255,255,255,.55) 9px 11px,transparent 11px 22px);animation:rainFall .6s linear infinite}
+@keyframes rainFall{to{background-position:0 22px}}
 .tray1{position:absolute;left:194px;top:401px;width:558px;height:71px;border-radius:36px;background:#8c8c8c}
 .tray2{position:absolute;left:286px;top:318px;width:362px;height:135px;border-radius:20px;background:#8c8c8c}
 .tool{position:absolute;top:337px;width:80px;height:80px;border-radius:12px;background:#b9b8b6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:32px;line-height:1;transition:transform .1s}
@@ -860,7 +862,8 @@ const IMG={hand:AS+'ui/hand_pointer.png',drop:AS+'factory/water_drop.png',star:A
  bird:AS+'characters/enemy_bird.png',aphid:AS+'characters/enemy_aphid.svg',mildew:AS+'characters/enemy_mildew.svg',
  cloud:AS+'boss/boss_coldwave.png',ice:AS+'boss/hazard_ice.png',sun:AS+'boss/boss_sun.png',fireGround:AS+'boss/hazard_fire.png',
  t_green:AS+'tiles/winter_net.png',t_yellow:AS+'tiles/winter_straw.png',t_white:AS+'tiles/winter_fleece.png',
- t_water:AS+'tiles/summer_water.png',t_worm:AS+'tiles/summer_worm.png',t_umb:AS+'tiles/summer_shade.png',t_yellow2:AS+'tiles/summer_straw.png'};
+ t_water:AS+'tiles/summer_water.png',t_worm:AS+'tiles/summer_worm.png',t_umb:AS+'tiles/summer_shade.png',t_yellow2:AS+'tiles/summer_straw.png',
+ rainCloud:AS+'boss/boss_springrain.svg',rainGround:AS+'boss/hazard_rain.svg',t_drain:AS+'tiles/rain_drain.svg',t_harvest:AS+'tiles/rain_harvest.svg',t_dry:AS+'tiles/rain_dry.svg',t_variety:AS+'tiles/rain_variety.svg'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=(a,b)=>a+Math.random()*(b-a);
 const W=956,H=440;
@@ -879,7 +882,7 @@ try{Object.assign(save,JSON.parse(localStorage.getItem('maiNao2_save')||'{}'));O
 const SLOT_MAX=10;   // 存檔點：最多 10 個；第 11 次存檔時全部清空，只留這次（最新的）當第 1 個
 let slots=[];try{slots=JSON.parse(localStorage.getItem('maiNao2_slots')||'[]')}catch(e){}
 const storeSlots=()=>{try{localStorage.setItem('maiNao2_slots',JSON.stringify(slots))}catch(e){}};
-function saveWhere(){const L=save.lab||{};if(L.cleared)return '全部完成！';if(save.factory&&save.factory.cleared)return `第三關：圖鑑 ${(L.made||[]).length}/12`;if(save.cleared)return '第二關：麵粉工廠';return `第一關：${SEASONS[save.season||0].n}天`}
+function saveWhere(){const L=save.lab||{};if(L.cleared)return '全部完成！';if(save.factory&&save.factory.cleared)return `第三關：圖鑑 ${(L.made||[]).length}/12`;if(save.cleared)return '第二關：麵粉工廠';return `第一關：${SEASONS[save.season||0].nm}`}
 function savePoint(label){
   store();const snap={time:Date.now(),where:label||saveWhere(),data:JSON.parse(JSON.stringify(save))};
   const reset=slots.length>=SLOT_MAX;if(reset)slots=[];slots.push(snap);storeSlots();
@@ -1099,11 +1102,12 @@ const POP=AS+'popup/';
 const SPK={yong:'阿勇伯',mai:'小麥'};
 const PB_THEME={
  intro:{bg:'#eaf3ff',cover:'#3e6fb0',gr:'#b6d38a',title:'阿勇麵粉坊',sub:'小麥是什麼？',icon:POP+'yong.png'},
- autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋',sub:'播種的季節',icon:AS+'season/dial_autumn.svg'},
- winter:{bg:'#e4f3f7',cover:'#4f93b8',gr:'#eef7fa',title:'冬',sub:'分蘗、過冬的季節',icon:AS+'season/dial_winter.svg'},
- spring:{bg:'#fde8ee',cover:'#e0708f',gr:'#a8d672',title:'春',sub:'拔節長高的季節',icon:AS+'season/dial_spring.svg'},
- summer:{bg:'#fff3c6',cover:'#d99a1f',gr:'#f0c95a',title:'夏',sub:'抽穗、收成的季節',icon:AS+'season/dial_summer.svg'}};
-const STAGE_N={stage_01_sowing:'播種期',stage_02_emergence:'出苗期',stage_03_threeleaf:'三葉期',stage_04_tillering:'分蘗期',stage_05_overwinter:'越冬期',stage_06_regreen:'返青期',stage_07_erect:'起身期',stage_08_jointing:'拔節期',stage_09_booting:'孕穗期',stage_10_heading:'抽穗期',stage_11_flowering:'開花期',stage_12_ripening:'灌漿成熟期',
+ autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋天',sub:'播種的季節・11 月',icon:AS+'season/dial_autumn.svg'},
+ winter:{bg:'#e4f3f7',cover:'#4f93b8',gr:'#eef7fa',title:'冬天',sub:'分蘗的季節・12～1 月',icon:AS+'season/dial_winter.svg'},
+ spring:{bg:'#fde8ee',cover:'#e0708f',gr:'#a8d672',title:'早春',sub:'拔節抽穗的季節・2 月',icon:AS+'season/dial_spring.svg'},
+ summer:{bg:'#fff3c6',cover:'#d99a1f',gr:'#f0c95a',title:'夏天',sub:'抽穗、收成的季節',icon:AS+'season/dial_summer.svg'},   // 已不使用（改為晚春），保留資料
+ latespring:{bg:'#eef5d6',cover:'#7fa84a',gr:'#c9d77a',title:'晚春',sub:'開花收成的季節・3 月',icon:AS+'season/dial_latespring.svg',scene:'spring'}};   // scene：晚春場景圖交件前暫用春天；交 scene_latespring_* 後刪掉這個欄位
+const STAGE_N={stage_01_sowing:'播種期',stage_02_emergence:'出苗期',stage_03_threeleaf:'三葉期',stage_04_tillering:'分蘗期',stage_08_jointing:'拔節期',stage_09_booting:'孕穗期',stage_10_heading:'抽穗期',stage_11_flowering:'開花期',stage_12_ripening:'灌漿成熟期',
  prop_plant:'小麥',prop_grain:'一粒麥子',prop_flour:'麵粉',prop_ship:'進口小麥',prop_taiwan:'台灣麥田'};
 // 對話腳本：sp 說話的人、t 台詞、prop 前面立起來的卡（生育期或道具）、title 這頁有季節大標題
 const TALK={
@@ -1129,40 +1133,36 @@ const TALK={
   {sp:'yong',prop:'stage_04_tillering',t:'<b>分蘗期</b>：麥苗基部會冒出新的分枝，叫做「分蘗」。分蘗越多，以後的<b>麥穗就越多</b>。'},
   {sp:'mai',prop:'stage_04_tillering',t:'那田裡的<b>雜草</b>呢？'},
   {sp:'yong',prop:'stage_04_tillering',t:'要拔掉！雜草會跟麥苗<b>搶水、搶養分、搶陽光</b>，分蘗就長不好了。'},
-  {sp:'yong',prop:'stage_05_overwinter',t:'<b>越冬期</b>：最冷的時候，麥苗長得很慢，像在冬眠，把力氣存在根裡等春天。<b>寒流</b>來的時候，要幫麥苗保暖！'}],
+  {sp:'yong',prop:'stage_04_tillering',t:'小麥本來就很<b>耐冷</b>，台灣的冬天對它來說剛剛好。不過<b>寒流</b>來的時候，幫麥苗保暖，它會長得更好喔！'}],
  spring:[
-  {sp:'yong',title:1,t:'<b>春天</b>來了！天氣回暖，麥子要開始努力長高囉！'},
-  {sp:'yong',prop:'stage_06_regreen',t:'<b>返青期</b>：麥苗從暗綠色變回<b>鮮綠色</b>，重新開始生長，就叫「返青」。'},
-  {sp:'yong',prop:'stage_07_erect',t:'<b>起身期</b>：本來貼著地面的葉子，一片片<b>站了起來</b>，麥子準備往上長了！'},
+  {sp:'yong',title:1,t:'<b>早春</b>來了！天氣回暖，麥子要開始努力長高囉！'},
   {sp:'yong',prop:'stage_08_jointing',t:'<b>拔節期</b>：莖一節一節往上長，像竹子一樣。長得這麼快最需要養分，所以這時候要給<b>有機肥</b>！'},
   {sp:'mai',prop:'stage_09_booting',t:'咦？莖的最上面怎麼鼓鼓的？'},
-  {sp:'yong',prop:'stage_09_booting',t:'<b>孕穗期</b>：麥穗正躲在最上面的葉鞘裡長大，就像在懷寶寶。天氣暖又潮濕，<b>蚜蟲和白粉病</b>也最多，要好好保護！'}],
- summer:[
-  {sp:'yong',title:1,t:'<b>夏天</b>到了！太陽越來越大，麥子就快長大成熟了！'},
-  {sp:'yong',prop:'stage_10_heading',t:'<b>抽穗期</b>：麥穗從葉鞘裡<b>鑽出來</b>了！'},
+  {sp:'yong',prop:'stage_09_booting',t:'<b>孕穗期</b>：麥穗正躲在最上面的葉鞘裡長大，就像在懷寶寶。天氣暖又潮濕，<b>蚜蟲和白粉病</b>也最多，要好好保護！'},
+  {sp:'yong',prop:'stage_10_heading',t:'<b>抽穗期</b>：麥穗從葉鞘裡<b>鑽出來</b>了！'}],
+ latespring:[
+  {sp:'yong',title:1,t:'<b>晚春</b>到了！麥子就快成熟了！'},
   {sp:'yong',prop:'stage_11_flowering',t:'<b>開花期</b>：麥子也會開花喔！小小的花藏在麥穗裡，會掛出黃黃的<b>花藥</b>。小麥大多是用自己的花粉授粉，授粉後才會長出麥粒。'},
-  {sp:'yong',prop:'stage_12_ripening',t:'<b>灌漿成熟期</b>：麥粒裡的漿一天天變多、變硬，叫做「灌漿」。太熱太乾麥粒會長不飽，要記得<b>遮陰、澆水</b>！'},
+  {sp:'yong',prop:'stage_12_ripening',t:'<b>灌漿成熟期</b>：麥粒裡的漿一天天變多、變硬，叫做「灌漿」。這時候最怕<b>連續下雨</b>，麥粒泡了水，會直接在穗上<b>發芽、發霉</b>！'},
   {sp:'mai',prop:'stage_12_ripening',t:'麥穗變得金黃，還彎下腰來了！'},
-  {sp:'yong',prop:'stage_12_ripening',t:'沒錯！麥穗<b>金黃</b>、麥粒咬起來<b>硬硬的</b>，就可以<b>收割</b>了！'}]};
+  {sp:'yong',prop:'stage_12_ripening',t:'沒錯！麥穗<b>金黃</b>、麥粒咬起來<b>硬硬的</b>，就可以<b>收割</b>了！'},
+  {sp:'yong',prop:'prop_taiwan',t:'台灣天氣比較暖，小麥從 11 月播種，<b>3 月左右</b>就收割了，剛好趕在<b>春雨季</b>和下一期<b>種稻</b>之前！'}]};
 // 白板上的小知識（每張圖一組重點）
 const BOARD_K={
  prop_plant:['禾本科植物','吃的是種子（麥粒）','世界三大穀物之一'],
  prop_grain:['麩皮：外面的殼','胚乳：磨成白麵粉','胚芽：會長成新芽'],
  prop_flour:['低筋：蛋糕、餅乾','中筋：饅頭、麵條','高筋：麵包'],
  prop_ship:['超過 99% 靠進口','國產不到 1%'],
- prop_taiwan:['台中大雅、彰化大城、金門','在地麥子更減碳'],
+ prop_taiwan:['台中大雅、彰化大城、金門','在地麥子更減碳','約 11 月播種、3 月收割'],
  stage_01_sowing:['翻土：土鬆軟、有空氣','澆水：種子喝水才發芽'],
  stage_02_emergence:['約 1～2 週冒出嫩芽','小心鳥兒偷吃'],
  stage_03_threeleaf:['長出 3 片葉子','開始靠根吸收養分'],
- stage_04_tillering:['基部長出分枝','分蘗多 → 麥穗多','要拔雜草！'],
- stage_05_overwinter:['最冷時長得很慢','力氣存在根裡','寒流要保暖'],
- stage_06_regreen:['暗綠 → 鮮綠','重新開始生長'],
- stage_07_erect:['葉子站起來','準備往上長'],
+ stage_04_tillering:['基部長出分枝','分蘗多 → 麥穗多','要拔雜草！','小麥耐冷，保暖更好'],
  stage_08_jointing:['莖一節一節長高','最需要養分 → 施肥'],
  stage_09_booting:['麥穗在葉鞘裡長大','小心蚜蟲、白粉病'],
  stage_10_heading:['麥穗鑽出葉鞘'],
  stage_11_flowering:['掛出黃色花藥','大多自花授粉'],
- stage_12_ripening:['麥粒灌漿、變硬','怕熱怕乾：遮陰澆水','金黃了就收割']};
+ stage_12_ripening:['麥粒灌漿、變硬','怕連續下雨：會發芽發霉','金黃了就收割']};
 let PB=null;
 function pbLayer(cls,x,hy,w,h,html){const d=document.createElement('div');d.className='pl '+cls;d.style.cssText=`left:${x}px;top:${hy-h}px;width:${w}px;height:${h}px`;d.innerHTML=html;$('#pbLayers').appendChild(d);return d}
 const pbUp=(els,gap,cb)=>{els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.classList.add('up')});els.forEach((el,k)=>setTimeout(()=>beep(300+k*90,.04,'square'),k*gap));setTimeout(()=>{els.forEach(el=>el.style.transitionDelay='');cb&&cb()},els.length*gap+420)};
@@ -1176,19 +1176,19 @@ function popBook(theme,onEnd){
   $('#pbLayers').innerHTML='';
   const im=(f,a='')=>`<img src="${POP}${f}" alt="${a}" draggable="false">`;
   // 第 1 跨頁：季節場景（樹、地面、田、前排作物、小麥）
-  PB.sc=[pbLayer('scTrees',0,238,1000,330,im(`scene_${theme}_trees.svg`)),
-         pbLayer('scGround',0,250,1000,84,im(`scene_${theme}_ground.svg`)),
-         pbLayer('scField',428,300,404,140,im(`scene_${theme}_field.svg`)),
+  PB.sc=[pbLayer('scTrees',0,238,1000,330,im(`scene_${T.scene||theme}_trees.svg`)),
+         pbLayer('scGround',0,250,1000,84,im(`scene_${T.scene||theme}_ground.svg`)),
+         pbLayer('scField',428,300,404,140,im(`scene_${T.scene||theme}_field.svg`)),
          pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','小麥')),
-         pbLayer('scCrop',470,360,312,70,im(`scene_${theme}_crop.svg`))];
+         pbLayer('scCrop',470,360,312,70,im(`scene_${T.scene||theme}_crop.svg`))];
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
   PB.board=pbLayer('wbl',232,250,542,330,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
   PB.yong=pbLayer('yong',38,430,262,228,im('talk_yong.png','阿勇伯'));
   PB.mai=pbLayer('mai',706,430,262,228,im('talk_mai.png','小麥'));
   PB.bub=pbLayer('bub',270,384,466,132,'');
-  $('#pbCoverF').innerHTML=`<div><img src="${T.icon}" alt="" draggable="false"><b>${T.title}${theme==='intro'?'':'天'}</b><i>${T.sub}</i></div>`;
-  $('#pbDots').innerHTML=pages.map((p,i)=>{const ic=p.prop?POP+p.prop+'.svg':p.title?T.icon:POP+p.sp+'.png';const lb=p.prop?STAGE_N[p.prop]:p.title?T.title+(theme==='intro'?'':'天'):SPK[p.sp];
+  $('#pbCoverF').innerHTML=`<div><img src="${T.icon}" alt="" draggable="false"><b>${T.title}</b><i>${T.sub}</i></div>`;
+  $('#pbDots').innerHTML=pages.map((p,i)=>{const ic=p.prop?POP+p.prop+'.svg':p.title?T.icon:POP+p.sp+'.png';const lb=p.prop?STAGE_N[p.prop]:p.title?T.title:SPK[p.sp];
     return `<button class="pbDot" data-pbdot="${i}" aria-label="第${i+1}頁 ${lb}" title="${lb}"></button>`}).join('');
   const cov=$('#pbCover');cov.style.display='block';cov.getAnimations().forEach(a=>a.cancel());
   const leaf=$('#pbLeaf');leaf.style.display='none';leaf.getAnimations().forEach(a=>a.cancel());
@@ -1217,7 +1217,7 @@ function pbFlip(){   // 場景倒下 → 翻一頁 → 白板對話彈起
 function pbBoard(p){   // 白板內容：有圖就換圖＋重點；標題頁放季節標題；其他維持上一張
   const T=PB_THEME[PB.theme];let key,html;
   if(p.prop){key=p.prop;html=`<div class="wbImg"><img src="${POP}${p.prop}.svg" alt="${STAGE_N[p.prop]}" draggable="false"></div><div class="wbTxt"><div class="wbTag">${STAGE_N[p.prop]}</div><ul>${(BOARD_K[p.prop]||[]).map(k=>`<li>${k}</li>`).join('')}</ul></div>`}
-  else if(p.title||!PB.boardKey){key='title';html=`<div class="wbTitle"><img src="${T.icon}" alt="" draggable="false"><div><big>${T.title}${PB.theme==='intro'?'':'天'}</big><small>${T.sub}</small></div></div>`}
+  else if(p.title||!PB.boardKey){key='title';html=`<div class="wbTitle"><img src="${T.icon}" alt="" draggable="false"><div><big>${T.title}</big><small>${T.sub}</small></div></div>`}
   else return;
   if(key===PB.boardKey)return;PB.boardKey=key;
   const c=$('#wbCont');c.innerHTML=html;
@@ -1261,27 +1261,27 @@ $('#pbLayers').addEventListener('click',e=>{const d=e.target.closest('[data-pbdo
 /* ===== 第一關 ===== */
 const TOOLS={hoe:{f:'tool_hoe',n:'鋤頭'},seed:{f:'tool_seed',n:'麥種'},water:{f:'tool_water',n:'澆水'},hand:{f:'tool_glove',n:'拔草'},fert:{f:'tool_fertilizer',n:'有機肥'},sickle:{f:'tool_sickle',n:'收割'}};
 const SEASONS=[
- {n:'秋',bg:'#f5ebcf',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
+ {n:'秋',nm:'秋天',k:'autumn',bg:'#f5ebcf',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
   pre:[{tool:'hoe',from:0,to:1,txt:'用<b>鋤頭</b>翻土'},{tool:'seed',from:1,to:2,txt:'撒下<b>麥種</b>'},{tool:'water',from:2,to:3,txt:'<b>澆水</b>讓種子發芽'}],
-  fact:'台灣的小麥大多在秋末冬初播種。翻土讓土壤鬆軟透氣，種子才容易發芽、扎根。',crisis:{kind:'battle',key:'autumn'}},
- {n:'冬',bg:'#d4f5f0',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗、過冬的季節',
+  fact:'台灣的小麥大多在 11 月左右播種，大約 120～130 天就能收成。翻土讓土壤鬆軟透氣，種子才容易發芽、扎根。',crisis:{kind:'battle',key:'autumn'}},
+ {n:'冬',nm:'冬天',k:'winter',bg:'#d4f5f0',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗的季節',
   pre:[{tool:'hand',weed:1,txt:'快把<b>雜草</b>拔掉'}],fact:'分蘗期麥苗基部會長出分枝，分蘗越多麥穗越多；雜草會跟小麥搶水、搶養分和陽光，要記得除草。',crisis:{kind:'match',key:'winter'}},
- {n:'春',bg:'#fde4ea',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節長高的季節',
+ {n:'早春',nm:'早春',k:'spring',bg:'#fde4ea',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節抽穗的季節',
   pre:[{tool:'fert',from:5,to:6,txt:'給麥子<b>有機肥</b>'}],fact:'拔節期莖一節節長高，最需要養分，所以要施有機肥；天氣溫暖潮濕，也最容易有蚜蟲和白粉病。',crisis:{kind:'battle',key:'spring'}},
- {n:'夏',bg:'#fdf6c8',start:7,limit:30,tools:['sickle','water','hand'],sub:'抽穗、收成的季節',
-  pre:[],post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！',crisis:{kind:'match',key:'summer'}}
+ {n:'晚春',nm:'晚春',k:'latespring',bg:'#eef5d6',start:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
+  pre:[],post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！台灣天氣比較暖，小麥大約 3 月就收割，剛好趕在春雨季和下一期稻作之前。',crisis:{kind:'match',key:'rain'}}
 ];
-const NEXT=['迎接冬天','迎接春天','迎接夏天','前往工廠'];
+const NEXT=['迎接冬天','迎接早春','迎接晚春','前往工廠'];
 let G=null;
 function startLevel(){
   const s=save.cleared?0:(save.season||0);
   G={season:s,plots:Array.from({length:6},()=>({s:0,weed:false})),tool:null,tasks:[],ti:0,t:0,limit:1,run:false,paused:false,ratings:[],timeBonus:[]};
-  if(s>0)toast(`從存檔點繼續：${SEASONS[s].n}天`);
+  if(s>0)toast(`從存檔點繼續：${SEASONS[s].nm}`);
   seasonIntro();
 }
 function seasonIntro(){
-  const S=SEASONS[G.season];save.season=G.season;store();savePoint(`第一關：${S.n}天`);
-  popBook(['autumn','winter','spring','summer'][G.season],()=>{if(G)beginSeason()});
+  const S=SEASONS[G.season];save.season=G.season;store();savePoint(`第一關：${S.nm}`);
+  popBook(S.k,()=>{if(G)beginSeason()});
 }
 function beginSeason(){
   const S=SEASONS[G.season];
@@ -1291,14 +1291,14 @@ function beginSeason(){
   $('#field').className='';
   $('#tools').innerHTML=S.tools.map((k,i)=>`<button class="tool" style="left:${317+i*110}px" data-tool="${k}"><img src="${AS}tools/${TOOLS[k].f}.svg" alt="" style="width:40px;height:40px" draggable="false"><span>${TOOLS[k].n}</span></button>`).join('');
   G.t=G.limit=S.limit;drawDial();renderField();show('game');
-  if(S.pre.length)startTasks(S.pre,triggerCrisis);else{setBub('麥子快熟了……咦？天氣怎麼這麼熱！');setTimeout(triggerCrisis,1300)}
+  if(S.pre.length)startTasks(S.pre,triggerCrisis);else{setBub('麥子快熟了……咦？怎麼開始下雨了！');setTimeout(triggerCrisis,1300)}
 }
 function drawDial(){
-  const S=SEASONS[G.season];const C={秋:['#e0915a','#f5c94a','#f5c94a'],冬:['#9fd6e6','#e8f8fb','#ffffff'],春:['#f39bb0','#ffd3dd','#ff7f9f'],夏:['#8fcf5a','#f5d23a','#ffffff']}[S.n];
+  const S=SEASONS[G.season];const C={autumn:['#e0915a','#f5c94a','#f5c94a'],winter:['#9fd6e6','#e8f8fb','#ffffff'],spring:['#f39bb0','#ffd3dd','#ff7f9f'],latespring:['#9cc96b','#e9f1c4','#5aa9e6']}[S.k];
   const k=G.limit?1-G.t/G.limit:0,ang=(-80+70*k)*Math.PI/180,r=122,cx=0,cy=178;
   const ax=cx+Math.cos(ang)*r,ay=cy+Math.sin(ang)*r,bx=cx+Math.cos(ang)*(r-42),by=cy+Math.sin(ang)*(r-42);
   const deco={秋:[[30,20],[150,128]].map(([x,y])=>`<path d="M${x} ${y} q14 -18 30 -4 q-4 18 -30 4z" fill="${C[2]}"/>`).join(''),冬:[[34,22],[150,120]].map(([x,y])=>`<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M${x-12} ${y} h24 M${x} ${y-12} v24 M${x-8} ${y-8} l16 16 M${x+8} ${y-8} l-16 16"/></g>`).join(''),春:[[34,22],[150,124]].map(([x,y])=>`<g fill="${C[2]}">${[0,72,144,216,288].map(a=>`<circle cx="${x+9*Math.cos(a*Math.PI/180)}" cy="${y+9*Math.sin(a*Math.PI/180)}" r="7"/>`).join('')}<circle cx="${x}" cy="${y}" r="5" fill="#fff"/></g>`).join(''),夏:`<g fill="#ffde4a" stroke="#e8a92e" stroke-width="2"><circle cx="40" cy="24" r="12"/></g>`}[S.n];
-  $('#dialImg').src=AS+'season/dial_'+{秋:'autumn',冬:'winter',春:'spring',夏:'summer'}[S.n]+'.svg';
+  $('#dialImg').src=AS+'season/dial_'+S.k+'.svg';
   $('#dialHand').innerHTML=`<path d="M${ax} ${ay} L${bx} ${by}" stroke="#000" stroke-width="9"/><path d="M${bx} ${by} l${Math.cos(ang+2.6)*-16} ${Math.sin(ang+2.6)*-16} M${bx} ${by} l${Math.cos(ang-2.6)*-16} ${Math.sin(ang-2.6)*-16}" stroke="#000" stroke-width="9" stroke-linecap="round"/><text x="20" y="128" font-size="36" font-family="Noto Sans TC,sans-serif">${S.n}</text><text x="14" y="160" font-size="14" font-family="Noto Sans TC,sans-serif">剩 ${Math.ceil(G.t)} 秒</text>`;
 }
 function wheat(h,col,head,n=7){let s='';for(let i=0;i<n;i++){const x=10+i*(80/(n-1)),hh=h*rnd(.85,1.05);s+=`<path d="M${x} 96 q${rnd(-3,3)} -${hh/2} 0 -${hh}" stroke="${col}" stroke-width="3" fill="none"/><path d="M${x} ${96-hh*.45} q-8 -6 -11 -13 M${x} ${96-hh*.3} q8 -6 11 -13" stroke="${col}" stroke-width="2.5" fill="none"/>${head?`<ellipse cx="${x}" cy="${96-hh}" rx="4.5" ry="11" fill="${head}"/>`:''}`}return s}
@@ -1335,13 +1335,13 @@ setInterval(()=>{if(!G||!G.run||G.paused||cur!=='game')return;G.t=Math.max(0,G.t
   if(G.t<=0){G.run=false;G.timeBonus.push(0);G.tasks.forEach(t=>G.plots.forEach(p=>{if(t.weed)p.weed=false;else if(p.s===t.from)p.s=t.to}));renderField();toast('天黑了！鄰居幫忙做完，下次動作要再快一點喔',2200);setTimeout(()=>G.onDone(),2200)}},100);
 // 小幫手解說
 const TOOLTIP={hoe:'鋤頭可以把土翻鬆，讓空氣和水進到土裡。',seed:'把麥種平均撒在翻好的田裡。',water:'澆水讓種子吸飽水分，才會發芽。',hand:'雜草會搶走小麥的養分，要連根拔起。',fert:'有機肥是用落葉、廚餘、動物糞便發酵做成的，能讓土壤變肥沃。',sickle:'麥穗金黃、麥粒變硬，就可以收割了。'};
-function openTip(){const S=SEASONS[G?G.season:0],t=G&&G.tasks[G.ti];$('#tipT').textContent=`${S.n}天的小幫手`;$('#tipB').innerHTML=(t&&G.run?`<p style="margin:0 0 8px"><b>現在要做：</b>${t.txt}。先點下面的「${TOOLS[t.tool].n}」，再點發亮的田。</p><p style="margin:0 0 8px">${TOOLTIP[t.tool]}</p>`:'')+`<p style="margin:0;background:#f1f1f1;border-radius:10px;padding:8px 12px"><b>科普小知識｜</b>${S.fact}</p>`;$('#tip').classList.add('on');if(G)G.paused=true}
+function openTip(){const S=SEASONS[G?G.season:0],t=G&&G.tasks[G.ti];$('#tipT').textContent=`${S.nm}的小幫手`;$('#tipB').innerHTML=(t&&G.run?`<p style="margin:0 0 8px"><b>現在要做：</b>${t.txt}。先點下面的「${TOOLS[t.tool].n}」，再點發亮的田。</p><p style="margin:0 0 8px">${TOOLTIP[t.tool]}</p>`:'')+`<p style="margin:0;background:#f1f1f1;border-radius:10px;padding:8px 12px"><b>科普小知識｜</b>${S.fact}</p>`;$('#tip').classList.add('on');if(G)G.paused=true}
 
 /* ===== 危機 ===== */
-const WARN={autumn:['鬧鳥災了','我的小麥要被鳥吃光了','趕走惡鳥GO'],winter:['小麥寒災','我的小麥要凍死了!!','拯救小麥GO'],spring:['小麥蟲災','蚜蟲跟白粉病正在攻擊我的小麥','拯救小麥GO'],summer:['小麥旱災','我的小麥燒起來了','拯救小麥GO']};
+const WARN={autumn:['鬧鳥災了','我的小麥要被鳥吃光了','趕走惡鳥GO'],winter:['小麥寒災','寒流來了，麥苗冷得發抖!!','拯救小麥GO'],spring:['小麥蟲災','蚜蟲跟白粉病正在攻擊我的小麥','拯救小麥GO'],summer:['小麥旱災','我的小麥燒起來了','拯救小麥GO'],rain:['小麥雨災','春雨下不停，麥子要發芽發霉了!!','拯救小麥GO']};
 function triggerCrisis(){
   const c=SEASONS[G.season].crisis,w=WARN[c.key];
-  $('#field').className=c.key==='winter'?'frost':c.key==='summer'?'dry':'';
+  $('#field').className=c.key==='winter'?'frost':c.key==='summer'?'dry':c.key==='rain'?'rain':'';
   $('#wT').textContent=w[0];$('#wS').textContent=w[1];$('#wS').style.fontSize=w[1].length>12?'26px':'32px';$('#wGo').textContent=w[2];
   show('warn');beep(880,.15,'sawtooth');setTimeout(()=>beep(660,.15,'sawtooth'),180);buzz([60,60,60]);
   $('#wGo').onclick=()=>{beep(620,.08);c.kind==='battle'?openSelect(c.key):openMatch(c.key)};
@@ -1371,7 +1371,7 @@ const HELP={
  cd:{n:'閃亮廢棄光碟',say:'閃瞎你的眼',type:'光學系',ic:'✴️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'stun',pow:18,desc:'把家裡不要的舊光碟掛在田邊，風一吹就會反射出刺眼的七彩強光！鳥類的眼睛很怕突然的閃光，這招不僅省錢，更是落實「垃圾變黃金」的環保智慧。'},
  fire:{n:'驅鳥鞭炮',say:'我很狡"炸"的 嘻嘻～',type:'聲波系',ic:'📢',rare:'SSR',rareT:'稀有',diff:'難',spd:1.5,mode:'all',pow:16,desc:'瞬間嚇阻範圍最大、效果最強，但屬於消耗品且成本高，必須在最關鍵的收成期使用。'},
  lady:{n:'瓢蟲',say:'別過來',type:'捕食者',ic:'🐞',rare:'R',rareT:'普通',diff:'簡單',spd:1,mode:'single',pow:22,eff:{aphid:2,mildew:.5},desc:'這不只是一隻昆蟲，而是一位身穿紅底黑點重裝甲、手持雙刀的武士。他代表的是「生態平衡」與「鐵血秩序」。他的紅甲就是警戒色，警告所有害蟲：此路不通！'},
- teaoil:{n:'苦茶油',say:'油事膩',type:'守護者',ic:'🛡️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'all',pow:13,desc:'來自苦楝樹種子的神秘金色藥水，散發著獨特的草本氣息。它不靠劇毒，而是用溫柔卻強大的植物能量，在作物表面築起一層隱形結界，讓害蟲忘記進食、病菌無法呼吸，是守護冬季農園的最強全能王牌！'},
+ teaoil:{n:'苦楝油',say:'油事膩',type:'守護者',ic:'🛡️',rare:'SR',rareT:'稀有',diff:'中等',spd:1.25,mode:'all',pow:13,desc:'從苦楝樹種子萃取的神秘金色藥水，散發著獨特的草本氣息。它不靠劇毒，而是用溫柔卻強大的植物能量，讓蚜蟲這些吸汁液的害蟲停止進食、慢慢退散，對瓢蟲這些好朋友影響很小，是守護春天麥田的全能王牌！'},
  soda:{n:'小蘇打水',say:'蘇打泡泡攻擊',type:'魔法師',ic:'🪄',rare:'SSR',rareT:'稀有',diff:'難',spd:1.5,mode:'single',pow:24,eff:{aphid:.5,mildew:2},desc:'潛伏在廚房裡的平民英雄，看似平凡無奇的白色粉末，溶於水後卻能施展改變環境酸鹼值的魔法。專門克制喜歡潮濕微酸環境的真菌大軍，是友善耕作裡最容易取得、對人體也超安全的居家守護者！'}
 };
 const BATTLES={
@@ -1435,7 +1435,8 @@ async function attack(){
 /* ===== 消消樂（冬、夏） ===== */
 const MATCHES={
  winter:{boss:'cloud',hazard:'ice',hp:45,moves:14,types:[{img:'t_green',n:'防寒網'},{img:'t_yellow',n:'稻草覆蓋'},{img:'t_white',n:'不織布保暖'}]},
- summer:{boss:'sun',hazard:'fireGround',hp:40,moves:14,types:[{img:'t_water',n:'清晨灌溉'},{img:'t_worm',n:'蚯蚓鬆土保水'},{img:'t_umb',n:'遮陰'},{img:'t_yellow2',n:'稻草敷蓋'}]}
+ summer:{boss:'sun',hazard:'fireGround',hp:40,moves:14,types:[{img:'t_water',n:'清晨灌溉'},{img:'t_worm',n:'蚯蚓鬆土保水'},{img:'t_umb',n:'遮陰'},{img:'t_yellow2',n:'稻草敷蓋'}]},   // 已不使用（改為晚春雨災），保留資料
+ rain:{boss:'rainCloud',hazard:'rainGround',hp:40,moves:14,types:[{img:'t_drain',n:'開溝排水'},{img:'t_harvest',n:'雨前搶收'},{img:'t_dry',n:'晾曬烘乾'},{img:'t_variety',n:'耐倒伏品種'}]}
 };
 const N=5,P=60,O=29;let M=null,uid=0;
 function openMatch(key){
@@ -1702,8 +1703,8 @@ function factoryDone(){
   F.result=stars;$('#fSteps').innerHTML='';show('fDone');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle'),i*140));
 }
 const BOARD=[
- {h:'關於台灣小麥加工的歷史',b:'<ul><li>日治時期（1919 年起）台中就開始種小麥，沿海一帶都看得到麥田。</li><li>戰後美援送來大量小麥，政府推廣麵食；1965 年美援結束後，改向美國、加拿大、澳洲買小麥。</li><li>進口小麥便宜，台灣小麥越種越少，自給率幾乎是零。</li><li>現在金門、台中大雅、彰化大城又有人種小麥，2022 年全台約 2,065 公頃。</li></ul>'},
- {h:'為什麼企業要推廣 ESG？',b:'<ul><li><b>E 環境：</b>台灣小麥不用漂洋過海，運輸里程少 99.2%、碳足跡少 47.8%。</li><li><b>S 社會：</b>企業跟農夫「契作」，先說好用合理價格收購，小農才能安心種。</li><li><b>G 治理：</b>說到做到、資訊公開，讓大家知道麵粉從哪裡來。</li></ul><p style="margin:8px 0 0;font-size:13px;color:#555">資料來源：農業部台中農改場、天下雜誌、關鍵評論網（草稿，請組員核對）</p>'}
+ {h:'關於台灣小麥加工的歷史',b:'<ul><li>日治時期（1919 年起）台中就開始種小麥，沿海一帶都看得到麥田。</li><li>戰後美援送來大量小麥，政府推廣麵食；1960 年代美援結束、開放進口後，改向美國、加拿大、澳洲買小麥。</li><li>進口小麥便宜，台灣小麥越種越少，自給率幾乎是零。</li><li>現在金門、台中大雅、彰化大城又有人種小麥，2022 年全台約 2,065 公頃。</li></ul>'},
+ {h:'為什麼企業要推廣 ESG？',b:'<ul><li><b>E 環境：</b>台灣小麥不用漂洋過海，運輸里程少 99.2%、碳足跡少 47.8%。</li><li><b>S 社會：</b>企業跟農夫「契作」，先說好用合理價格收購，小農才能安心種。</li><li><b>G 治理：</b>說到做到、資訊公開，讓大家知道麵粉從哪裡來。</li></ul><p style="margin:8px 0 0;font-size:13px;color:#555">資料來源：農業部台中農改場、天下雜誌、關鍵評論網</p>'}
 ];
 let boardP=0;
 function showBoard(){const p=BOARD[boardP];$('#boardBody').innerHTML=`<h3>${p.h}</h3>${p.b}`;$('#boardNext').textContent=boardP<BOARD.length-1?'下一頁 →':'完成 →'}
@@ -1936,7 +1937,7 @@ const ACT={
  quit(){ov('quitOv',true)},closeQuit(){ov('quitOv',false)},
  pause(){if(G)G.paused=true;if(F)F.paused=true;ov('pauseOv',true)},
  resume(){if(G)G.paused=false;if(F)F.paused=false;ov('pauseOv',false)},
- toMap(){ov('pauseOv',false);ov('setOv',false);if(['lab','labRes','dex'].includes(cur)){goMap();return}if(F&&cur==='factory'){F=null;toast('已離開工廠，下次從頭開始');goMap();return}$('#tip').classList.remove('on');if(G){G.paused=false;G.run=false;clearTimeout(G.st)}cancelAnimationFrame(raf);store();toast(`已存檔：${SEASONS[save.season].n}天`);G=null;goMap()},
+ toMap(){ov('pauseOv',false);ov('setOv',false);if(['lab','labRes','dex'].includes(cur)){goMap();return}if(F&&cur==='factory'){F=null;toast('已離開工廠，下次從頭開始');goMap();return}$('#tip').classList.remove('on');if(G){G.paused=false;G.run=false;clearTimeout(G.st)}cancelAnimationFrame(raf);store();toast(`已存檔：${SEASONS[save.season].nm}`);G=null;goMap()},
  tipOpen(){if(cur==='game')openTip()},tipClose(){$('#tip').classList.remove('on');if(G)G.paused=false},
  prevC(){SEL.i=(SEL.i+2)%3;beep(600,.05);renderSelect()},nextC(){SEL.i=(SEL.i+1)%3;beep(600,.05);renderSelect()},
  pick(){startBattle()},
