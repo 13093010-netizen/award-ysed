@@ -5,21 +5,39 @@
 index.html            ← 遊戲本體（不用動）
 assets/
   characters/  角色：小幫手、秋春幫手、敵人
-  boss/        冬夏魔王與底下的災害圖
-  tiles/       消消樂方塊（冬 3 種、夏 4 種）
+  boss/        冬天、晚春魔王與底下的災害圖
+  tiles/       消消樂方塊（冬 3 種、晚春 4 種）
   field/       田地 9 個生長階段＋雜草
   tools/       工具盤 6 個工具
-  season/      田地左下的季節圓盤（4 季）
+  season/      田地左下的季節圓盤（秋、冬、早春、晚春）
   opening/     開場動畫 4 頁
   warn/        危機警告：警報燈、封鎖膠帶
   factory/     第二關工廠：6 站背景＋會動的零件＋互動元件
   map/         地圖小貨車
   ui/          介面圖示、星星特效、點擊手指
   lab/         第三關麥食實驗所：烤箱、圖鑑書、12 種麥食、15 種食材
-  popup/       立體書對話：阿勇伯、小麥、5 組場景（後景＋中景）、12 個生育期、開場道具
+  popup/       立體書對話：阿勇伯、小麥、5 組場景（後景＋中景）、9 個生育期、開場道具
 美術素材清單.csv        ← 給美術的完整清單（Excel 可開）
 美術素材總覽.html        ← 每張圖的縮圖＋尺寸＋注意事項
 ```
+
+## 第一關改成秋、冬、早春、晚春（新增必交素材）
+為了符合台灣小麥 11 月播種、隔年 3 月收割的時程，第一關的第 4 季從「夏」改成「晚春」，危機從旱災改成雨災。
+下面 11 個檔案目前是程式畫的占位圖，**必交**：
+
+| 檔案 | 內容 |
+|---|---|
+| `boss/boss_springrain.svg` | 春雨烏雲魔王 |
+| `boss/hazard_rain.svg` | 淹水倒伏的麥田 |
+| `tiles/rain_drain.svg` | 開溝排水 |
+| `tiles/rain_harvest.svg` | 雨前搶收 |
+| `tiles/rain_dry.svg` | 晾曬烘乾 |
+| `tiles/rain_variety.svg` | 耐倒伏品種 |
+| `season/dial_latespring.svg` | 晚春圓盤（配色要跟春天圓盤明顯不同） |
+| `popup/scene_latespring_trees.svg`、`_ground`、`_field`、`_crop` | 晚春立體書場景 4 張（交圖前暫用春天的圖；交圖後請通知工程切換） |
+
+**不再使用、但檔案保留**：`boss_sun`、`hazard_fire`、`tiles/summer_*`、`season/dial_summer.svg`、`popup/scene_summer_*`，以及生育期 `stage_05_overwinter`、`stage_06_regreen`、`stage_07_erect`（越冬、返青、起身是北方冬小麥的說法，台灣不用）。
+春天圓盤 `dial_spring.svg` 現在代表「早春」。
 
 ## 換圖規則
 1. **檔名不要改**，直接用新圖覆蓋舊檔。

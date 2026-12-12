@@ -5,22 +5,22 @@
 4,角色,幫手：閃亮廢棄光碟,assets/characters/helper_cd.png,秋天選角色、PK、危機解除,最大 250×300,261×229,同上,Figma 稿截圖後切圖,高,未開始
 5,角色,幫手：驅鳥鞭炮,assets/characters/helper_firecracker.png,秋天選角色、PK、危機解除,最大 250×300,180×312,同上,Figma 稿截圖後切圖,高,未開始
 6,角色,幫手：瓢蟲,assets/characters/helper_ladybug.svg,春天選角色、PK、危機解除,最大 250×300,190×200,你的 Figma 有原圖，但 Figma 額度用完沒抓到，暫用重畫版,Claude 畫的暫代圖,高,未開始
-7,角色,幫手：苦茶油,assets/characters/helper_teaoil.svg,春天選角色、PK、危機解除,最大 250×300,160×230,同上,Claude 畫的暫代圖,高,未開始
+7,角色,幫手：苦楝油,assets/characters/helper_teaoil.svg,春天選角色、PK、危機解除,最大 250×300,160×230,同上,Claude 畫的暫代圖,高,未開始
 8,角色,幫手：小蘇打水,assets/characters/helper_soda.svg,春天選角色、PK、危機解除,最大 250×300,140×250,同上,Claude 畫的暫代圖,高,未開始
 9,角色,敵人：惡鳥,assets/characters/enemy_bird.png,秋天 PK（3 隻）、PK 右上頭像,最大 100×90,87×78,面向左；頭像會裁成圓形,Figma 稿截圖後切圖,高,未開始
 10,角色,敵人：蚜蟲,assets/characters/enemy_aphid.svg,春天 PK,最大 100×90,100×90,面向左,Claude 畫的暫代圖,高,未開始
 11,角色,敵人：白粉病怪,assets/characters/enemy_mildew.svg,春天 PK、PK 右上頭像,最大 100×90,120×120,,Claude 畫的暫代圖,高,未開始
 12,魔王,寒流怪,assets/boss/boss_coldwave.png,冬天消消樂左側,約 240×210,233×208,會晃動、被打到閃白,Figma 稿截圖後切圖,高,未開始
 13,魔王,結冰麥田,assets/boss/hazard_ice.png,冬天消消樂左下,約 320×112,298×102,,Figma 稿截圖後切圖,中,未開始
-14,魔王,大太陽,assets/boss/boss_sun.png,夏天消消樂左側,約 240×210,150×149,,Figma 稿截圖後切圖,高,未開始
-15,魔王,燒起來的麥田,assets/boss/hazard_fire.png,夏天消消樂左下,約 320×112,315×109,,Figma 稿截圖後切圖,中,未開始
+14,魔王,大太陽,assets/boss/boss_sun.png,夏天消消樂左側,約 240×210,150×149,,Figma 稿截圖後切圖,高,不再使用（改為晚春雨災，檔案保留）
+15,魔王,燒起來的麥田,assets/boss/hazard_fire.png,夏天消消樂左下,約 320×112,315×109,,Figma 稿截圖後切圖,中,不再使用（改為晚春雨災，檔案保留）
 16,消消樂方塊,冬：防寒網（綠）,assets/tiles/winter_net.png,冬天消消樂,58×58,60×60,正方形、四角圓角約 6px；會有反光掃過,Figma 稿截圖後切圖,高,未開始
 17,消消樂方塊,冬：稻草覆蓋（黃）,assets/tiles/winter_straw.png,冬天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
 18,消消樂方塊,冬：不織布保暖（白）,assets/tiles/winter_fleece.png,冬天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
-19,消消樂方塊,夏：清晨灌溉（水滴）,assets/tiles/summer_water.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
-20,消消樂方塊,夏：蚯蚓鬆土保水,assets/tiles/summer_worm.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
-21,消消樂方塊,夏：遮陰（小雨傘）,assets/tiles/summer_shade.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
-22,消消樂方塊,夏：稻草敷蓋（黃）,assets/tiles/summer_straw.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,未開始
+19,消消樂方塊,夏：清晨灌溉（水滴）,assets/tiles/summer_water.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,不再使用（改為晚春雨災，檔案保留）
+20,消消樂方塊,夏：蚯蚓鬆土保水,assets/tiles/summer_worm.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,不再使用（改為晚春雨災，檔案保留）
+21,消消樂方塊,夏：遮陰（小雨傘）,assets/tiles/summer_shade.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,不再使用（改為晚春雨災，檔案保留）
+22,消消樂方塊,夏：稻草敷蓋（黃）,assets/tiles/summer_straw.png,夏天消消樂,58×58,60×60,同上,Figma 稿截圖後切圖,高,不再使用（改為晚春雨災，檔案保留）
 23,田地,田：草地（未翻土）,assets/field/plot_0_grass.svg,四季田地 6 格,158×114,158×114,會被拉伸填滿格子，請照 158×114 比例畫,Claude 畫的暫代圖,高,未開始
 24,田地,田：翻好的土,assets/field/plot_1_soil.svg,田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
 25,田地,田：撒了種子,assets/field/plot_2_seeded.svg,田地,158×114,158×114,同上,Claude 畫的暫代圖,高,未開始
@@ -40,7 +40,7 @@
 39,季節,季節圓盤：秋,assets/season/dial_autumn.svg,田地左下,180×178,180×178,只畫扇形底圖；箭頭、季節字、秒數是程式畫的,Claude 畫的暫代圖,中,未開始
 40,季節,季節圓盤：冬,assets/season/dial_winter.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
 41,季節,季節圓盤：春,assets/season/dial_spring.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
-42,季節,季節圓盤：夏,assets/season/dial_summer.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,未開始
+42,季節,季節圓盤：夏,assets/season/dial_summer.svg,田地左下,180×178,180×178,同上,Claude 畫的暫代圖,中,不再使用（改為晚春雨災，檔案保留）
 43,開場動畫,開場第 1 頁：阿麥伯的麥田,assets/opening/scene_1.svg,開場動畫,956×440,956×440,滿版；下方約 90px 會被字幕框蓋住；會慢慢放大 5%,Claude 畫的暫代圖,中,未開始
 44,開場動畫,開場第 2 頁：阿麥伯住院,assets/opening/scene_2.svg,開場動畫,956×440,956×440,同上,Claude 畫的暫代圖,中,未開始
 45,開場動畫,開場第 3 頁：阿麥伯的信,assets/opening/scene_3.svg,開場動畫,956×440,956×440,同上,Claude 畫的暫代圖,中,未開始
@@ -132,10 +132,10 @@
 131,立體書場景,春：地面,assets/popup/scene_spring_ground.svg,樹的前面一條,1000×84,968×92,長條形，底邊平,Claude 畫的暫代圖,中,未開始
 132,立體書場景,春：麥田,assets/popup/scene_spring_field.svg,中間偏右,404×140,402×147,依季節畫出田的樣子,Claude 畫的暫代圖,高,未開始
 133,立體書場景,春：前排 3 株,assets/popup/scene_spring_crop.svg,田的正前方,312×70,312×78,3 個一排；秋種子發芽／冬覆雪／春綠苗／夏金穗,Claude 畫的暫代圖,高,未開始
-134,立體書場景,夏：樹（左右兩側）,assets/popup/scene_summer_trees.svg,季節場景頁最後面,1000×330,968×362,左邊兩棵、右邊一棵，中間留空；樹會超出畫面上緣沒關係,Claude 畫的暫代圖,高,未開始
-135,立體書場景,夏：地面,assets/popup/scene_summer_ground.svg,樹的前面一條,1000×84,968×92,長條形，底邊平,Claude 畫的暫代圖,中,未開始
-136,立體書場景,夏：麥田,assets/popup/scene_summer_field.svg,中間偏右,404×140,402×147,依季節畫出田的樣子,Claude 畫的暫代圖,高,未開始
-137,立體書場景,夏：前排 3 株,assets/popup/scene_summer_crop.svg,田的正前方,312×70,312×78,3 個一排；秋種子發芽／冬覆雪／春綠苗／夏金穗,Claude 畫的暫代圖,高,未開始
+134,立體書場景,夏：樹（左右兩側）,assets/popup/scene_summer_trees.svg,季節場景頁最後面,1000×330,968×362,左邊兩棵、右邊一棵，中間留空；樹會超出畫面上緣沒關係,Claude 畫的暫代圖,高,不再使用（改為晚春雨災，檔案保留）
+135,立體書場景,夏：地面,assets/popup/scene_summer_ground.svg,樹的前面一條,1000×84,968×92,長條形，底邊平,Claude 畫的暫代圖,中,不再使用（改為晚春雨災，檔案保留）
+136,立體書場景,夏：麥田,assets/popup/scene_summer_field.svg,中間偏右,404×140,402×147,依季節畫出田的樣子,Claude 畫的暫代圖,高,不再使用（改為晚春雨災，檔案保留）
+137,立體書場景,夏：前排 3 株,assets/popup/scene_summer_crop.svg,田的正前方,312×70,312×78,3 個一排；秋種子發芽／冬覆雪／春綠苗／夏金穗,Claude 畫的暫代圖,高,不再使用（改為晚春雨災，檔案保留）
 138,立體書對話,阿勇伯（對話頁大圖）,assets/popup/talk_yong.svg,白板對話頁左側,262×228,380×330,使用者的扁平樣式：圓頭＋耳朵＋錐形身體，無外框；下半身會被畫面切掉,Claude 照使用者線稿上色,高,未開始
 139,立體書對話,小麥（對話頁大圖）,assets/popup/talk_mai.svg,白板對話頁右側,262×228,380×330,同上,Claude 照使用者線稿上色,高,未開始
 140,立體書對話,阿勇伯小頭像,assets/popup/talk_yong_face.svg,對話框左下,74×40,380×200,只有頭,Claude 照使用者線稿上色,中,未開始
@@ -159,6 +159,17 @@
 158,立體書,道具：台灣小麥產地,assets/popup/prop_taiwan.svg,開場對話頁白板上的圖,150×150,192×192,大雅、大城、金門三個點,Claude 畫的暫代圖,中,未開始
 
 ,以下是程式畫的（不是圖檔）
+159,魔王,春雨烏雲,assets/boss/boss_springrain.svg,晚春消消樂左側,約 240×210,233×208,會晃動、被打到閃白,Claude 畫的暫代圖,高,必交（新增）
+160,魔王,淹水倒伏的麥田,assets/boss/hazard_rain.svg,晚春消消樂左下,約 320×112,298×102,積水、麥稈倒伏,Claude 畫的暫代圖,高,必交（新增）
+161,消消樂方塊,晚春：開溝排水,assets/tiles/rain_drain.svg,晚春消消樂,58×58,60×60,正方形、四角圓角約 6px；會有反光掃過,Claude 畫的暫代圖,高,必交（新增）
+162,消消樂方塊,晚春：雨前搶收,assets/tiles/rain_harvest.svg,晚春消消樂,58×58,60×60,同上,Claude 畫的暫代圖,高,必交（新增）
+163,消消樂方塊,晚春：晾曬烘乾,assets/tiles/rain_dry.svg,晚春消消樂,58×58,60×60,同上,Claude 畫的暫代圖,高,必交（新增）
+164,消消樂方塊,晚春：耐倒伏品種,assets/tiles/rain_variety.svg,晚春消消樂,58×58,60×60,同上,Claude 畫的暫代圖,高,必交（新增）
+165,季節,季節圓盤：晚春,assets/season/dial_latespring.svg,田地左下,180×178,180×178,只畫扇形底圖；配色要跟「春（早春）」明顯不同,Claude 畫的暫代圖,高,必交（新增）
+166,立體書場景,晚春：樹（左右兩側）,assets/popup/scene_latespring_trees.svg,季節場景頁最後面,1000×330,（尚無，暫用春天）,交圖後請通知工程把晚春場景改指向新檔,尚無,高,必交（新增）
+167,立體書場景,晚春：地面,assets/popup/scene_latespring_ground.svg,樹的前面一條,1000×84,（尚無，暫用春天）,長條形，底邊平,尚無,高,必交（新增）
+168,立體書場景,晚春：麥田,assets/popup/scene_latespring_field.svg,中間偏右,404×140,（尚無，暫用春天）,麥穗開始變黃、天空有春雨的感覺,尚無,高,必交（新增）
+169,立體書場景,晚春：前排 3 株,assets/popup/scene_latespring_crop.svg,田的正前方,312×70,（尚無，暫用春天）,3 個一排；快成熟的麥穗,尚無,高,必交（新增）
 C1,程式繪製,開頭標題 Logo（麥鬧啊！＋緞帶＋太陽雲朵麥田）,—,開始頁,,,字是用字型＋程式動畫做的；要換成手繪字請提供每個字分開的透明 PNG/SVG，工程再接,程式,低,
 C2,程式繪製,換季轉場（橫帶置換／網點擴散）,—,進入每一季,,,可提供每季 2～3 個主色,程式,低,
 C3,程式繪製,按鈕、面板、對話框樣式,—,全部畫面,,,目前：奶油紙底 #fffaf0、深藍線 #2b2d42、金黃 #f5c94a；可提供新色票或按鈕圖,程式,低,
