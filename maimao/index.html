@@ -607,6 +607,41 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 @keyframes ptY{0%{transform:translateY(-14px)}100%{transform:translateY(14px)}}
 @keyframes ptR{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.tBg,.tRays,.tGlow,.pt,.pt i{animation:none!important}.tWind{display:none}}
+
+/* ===== 關卡問答與字章 ===== */
+#quiz{background:#fbf3df}
+#quiz .qzYong{position:absolute;left:14px;bottom:0;width:190px;height:250px}
+#quiz .qzYong img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+#qzSay{position:absolute;left:24px;top:120px;width:172px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 10px;font-size:15px;font-weight:700;line-height:1.45;box-shadow:3px 3px 0 var(--ink)}
+#qzBoard{position:absolute;left:214px;top:16px;width:720px;height:408px;background:#d8b48a;border-radius:24px;padding:16px}
+#qzSurf{position:absolute;inset:16px;background:#fffdf7;border-radius:6px;padding:12px 18px;display:flex;flex-direction:column;gap:8px}
+#qzHead{font-size:15px;font-weight:900;color:#b5655a}
+#qzTop{display:flex;gap:12px;align-items:flex-start;min-height:0}
+#qzQ{flex:1;font-size:19px;font-weight:700;line-height:1.5;color:#3c3640;max-height:116px;overflow:auto}
+#qzImg img{width:96px;height:96px;object-fit:contain;cursor:zoom-in;border:2px solid #e6dcc0;border-radius:10px;background:#fff}
+#qzOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qzO{position:relative;min-height:46px;padding:6px 12px;border-radius:14px;background:#fff6e3;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:16px;font-weight:700;text-align:left;line-height:1.35;color:var(--ink)}
+.qzO:disabled{cursor:default}
+.qzO.no{opacity:.4;box-shadow:none;text-decoration:line-through}
+.qzO.ok{background:#bfe6b1;border-color:#2f7d32;box-shadow:3px 3px 0 #2f7d32}
+#qzFoot{margin-top:auto;display:flex;align-items:flex-end;gap:12px;min-height:46px}
+#qzWhy{flex:1;font-size:15px;line-height:1.5;color:#2f7d32;font-weight:700;max-height:70px;overflow:auto}
+#qzNext,#qzSkip{position:static;display:inline-grid;height:44px;padding:0 18px;font-size:17px;border-radius:14px;flex:none}
+#qzSkip{position:absolute;right:18px;top:14px;height:36px;font-size:15px;z-index:3}
+#qzZoom{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:70;cursor:zoom-out}
+#qzZoom.on{display:grid}#qzZoom img{max-width:80%;max-height:86%;background:#fff;border-radius:14px;padding:10px}
+#stampOv .big{position:absolute;left:50%;top:44%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:8px solid #e04848;color:#e04848;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:56px;font-weight:900;transform:rotate(-12deg)}
+#stampOv.on .big{animation:stampIn .5s cubic-bezier(.3,1.6,.5,1)}
+#stampOv .stCap{position:absolute;left:200px;right:200px;top:66%;text-align:center;color:var(--ink);background:#fffdf7;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:8px 14px;font-size:20px;font-weight:900;line-height:1.5}
+@keyframes stampIn{0%{transform:scale(3) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+#mapStamps{position:absolute;right:14px;top:12px;z-index:6;display:flex;gap:6px;align-items:center;background:rgba(255,253,247,.92);border:2px solid var(--ink);border-radius:18px;padding:5px 10px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:13px;color:var(--ink)}
+#mapStamps i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:3px dashed #bbb;color:#bbb;font-size:14px}
+#mapStamps i.on{border:3px solid #e04848;color:#e04848;background:#fff;transform:rotate(-10deg)}
+#caringOv .panel{position:absolute;left:178px;top:28px;width:600px;height:384px;border-radius:24px;padding:22px 30px;text-align:center;color:var(--ink);background:repeating-linear-gradient(115deg,#fdeecb 0 70px,#fff6dc 70px 120px);border:1.5px solid #b5655a;box-shadow:10px 10px 0 var(--uiR,#b5655a)}
+#caringOv h2{margin:0 0 6px;font-size:30px;color:#b5655a}
+#caringOv .row{display:flex;justify-content:center;gap:12px;margin:4px 0 8px}
+#caringOv .row b{width:56px;height:56px;border-radius:50%;border:4px solid #e04848;color:#e04848;display:grid;place-items:center;font-size:18px;background:#fff;transform:rotate(-10deg)}
+#caringOv p{margin:0 0 6px;font-size:15px;line-height:1.6;text-align:left}
 </style>
 </head>
 <body>
@@ -647,6 +682,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <img class="a" src="assets/map/map_bg.jpg" alt="" draggable="false" style="inset:0;width:956px;height:440px">
   <svg class="a" style="inset:0;pointer-events:none" width="956" height="440" viewBox="0 0 956 440"><path id="road" d="M205 205 C185 275 200 360 270 396 C330 426 420 420 470 412 C560 400 640 432 700 414 C790 388 832 322 805 266 C792 240 778 226 760 214" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/><path d="M600 84 C540 28 440 20 372 64" fill="none" stroke="#c84a24" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 22"/></svg>
   <button class="ib" style="left:94px;top:48px;z-index:6" data-act="home" aria-label="返回主頁"><img class="ico" src="assets/ui/icon_home.svg" alt="" draggable="false">返回主頁</button>
+  <button id="mapStamps" data-act="stamps" aria-label="字章">字章<i data-s="farm">勤慎</i><i data-s="factory">誠</i><i data-s="lab">樸</i></button>
   <div id="mapNodes"></div>
   <div id="truck"><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
 </section>
@@ -770,6 +806,27 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="btn cta" style="left:306px;top:348px;width:312px;height:60px;font-size:19px" data-act="toLab">肚子餓了去麥食實驗所吧</button>
 </section>
 
+
+<!-- 關卡問答 -->
+<section class="scr" id="quiz">
+  <div class="qzYong"><img src="assets/popup/talk_yong.png" alt="阿勇伯" draggable="false"></div>
+  <div id="qzSay">選出正確的答案吧！</div>
+  <div id="qzBoard"><div id="qzSurf">
+    <div id="qzHead"></div>
+    <div id="qzTop"><div id="qzQ"></div><div id="qzImg"></div></div>
+    <div id="qzOpts"></div>
+    <div id="qzFoot"><div id="qzWhy"></div><button class="btn" id="qzNext">下一題 →</button></div>
+  </div><button class="btn" id="qzSkip">略過 ≫</button></div>
+  <div id="qzZoom"></div>
+</section>
+<div class="ov" id="stampOv"><div class="big" id="stampZ"></div><div class="stCap" id="stampCap"></div></div>
+<div class="ov" id="caringOv"><div class="panel">
+  <h2>關懷社會</h2>
+  <div class="row"><b>勤慎</b><b>誠</b><b>樸</b></div>
+  <p>你集滿了三枚字章！<br><b>勤</b>：四季不間斷，用心照顧麥田。<b>慎</b>：遇到災害，想清楚、選對方法。<br><b>誠</b>：說到做到，讓大家知道食物從哪裡來。<b>樸</b>：珍惜每一口得來不易的麥食。</p>
+  <p>最後一個理念是「<b>關懷社會</b>」：把學到的用在生活裡。下次去小農市集，用集章卡換折價券，買一樣在地小農種的農產品，就是用行動支持他們！</p>
+  <button class="btn" style="position:static;display:inline-grid;width:160px;height:50px;font-size:19px;margin-top:4px" data-act="caringClose">好！</button>
+</div></div>
 <div id="turnLayer"></div><div id="turnBlock"></div><div id="turnHint">往上拉，翻下一頁 ↖</div><img id="turnHand" alt="">
 <div id="fxOld"></div><canvas id="dotFx" width="956" height="440"></canvas>
 <!-- 第三關：麥食實驗所 -->
@@ -851,6 +908,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <div id="rotate"><div><div class="ph">📱</div><p>把手機轉成橫向來玩喔！</p><button class="btn" id="rotOk" style="position:static;display:inline-grid;width:140px;height:48px;font-size:18px;color:#000">直接玩</button></div></div>
 
+<script src="quiz.js"></script>
 <script>
 {
 const AS='assets/';
@@ -1059,6 +1117,7 @@ function renderMap(just){
    <div class="mstar" style="left:${n.lab[0]+n.lab[2]/2}px;top:${n.lab[1]+n.lab[2]*.42}px;z-index:3">${[1,2,3].map(k=>`<b class="${k<=nodeStars(i)?'on':''}">★</b>`).join('')}</div>
    ${nodeDone(i)?`<div class="stamp" style="left:${n.x+n.w-50}px;top:${n.y+4}px;z-index:3">完成</div>`:''}`).join('');
   if(!driving)parkTruck(save.truck);
+  renderStamps();if(allStamps()&&!save.caring){save.caring=1;store();setTimeout(()=>ov('caringOv',true),just?2900:600)}
   if(just)setTimeout(()=>{toast(typeof just==='string'?just:'「工廠」解鎖了！點它讓小貨車開過去',2600);beep(660,.1);setTimeout(()=>beep(990,.15),120)},500);
 }
 function parkTruck(i){if(!stops.length)buildStops();const p=roadEl.getPointAtLength(stops[i]),t=$('#truck');t.style.left=p.x+'px';t.style.top=p.y+'px';t.style.transform='none'}
@@ -1102,11 +1161,11 @@ const POP=AS+'popup/';
 const SPK={yong:'阿勇伯',mai:'小麥'};
 const PB_THEME={
  intro:{bg:'#eaf3ff',cover:'#3e6fb0',gr:'#b6d38a',title:'阿勇麵粉坊',sub:'小麥是什麼？',icon:POP+'yong.png'},
- autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋天',sub:'播種的季節・11 月',icon:AS+'season/dial_autumn.svg'},
- winter:{bg:'#e4f3f7',cover:'#4f93b8',gr:'#eef7fa',title:'冬天',sub:'分蘗的季節・12～1 月',icon:AS+'season/dial_winter.svg'},
- spring:{bg:'#fde8ee',cover:'#e0708f',gr:'#a8d672',title:'早春',sub:'拔節抽穗的季節・2 月',icon:AS+'season/dial_spring.svg'},
+ autumn:{bg:'#f8e6c8',cover:'#d9763f',gr:'#d9a66a',title:'秋天',sub:'播種的季節・11 月（立冬・小雪）',icon:AS+'season/dial_autumn.svg'},
+ winter:{bg:'#e4f3f7',cover:'#4f93b8',gr:'#eef7fa',title:'冬天',sub:'分蘗的季節・12～1 月（冬至・小寒・大寒）',icon:AS+'season/dial_winter.svg'},
+ spring:{bg:'#fde8ee',cover:'#e0708f',gr:'#a8d672',title:'早春',sub:'拔節抽穗的季節・2 月（立春・雨水）',icon:AS+'season/dial_spring.svg'},
  summer:{bg:'#fff3c6',cover:'#d99a1f',gr:'#f0c95a',title:'夏天',sub:'抽穗、收成的季節',icon:AS+'season/dial_summer.svg'},   // 已不使用（改為晚春），保留資料
- latespring:{bg:'#eef5d6',cover:'#7fa84a',gr:'#c9d77a',title:'晚春',sub:'開花收成的季節・3 月',icon:AS+'season/dial_latespring.svg',scene:'spring'}};   // scene：晚春場景圖交件前暫用春天；交 scene_latespring_* 後刪掉這個欄位
+ latespring:{bg:'#eef5d6',cover:'#7fa84a',gr:'#c9d77a',title:'晚春',sub:'開花收成的季節・3 月（驚蟄・春分）',icon:AS+'season/dial_latespring.svg',scene:'spring'}};   // scene：晚春場景圖交件前暫用春天；交 scene_latespring_* 後刪掉這個欄位
 const STAGE_N={stage_01_sowing:'播種期',stage_02_emergence:'出苗期',stage_03_threeleaf:'三葉期',stage_04_tillering:'分蘗期',stage_08_jointing:'拔節期',stage_09_booting:'孕穗期',stage_10_heading:'抽穗期',stage_11_flowering:'開花期',stage_12_ripening:'灌漿成熟期',
  prop_plant:'小麥',prop_grain:'一粒麥子',prop_flour:'麵粉',prop_ship:'進口小麥',prop_taiwan:'台灣麥田'};
 // 對話腳本：sp 說話的人、t 台詞、prop 前面立起來的卡（生育期或道具）、title 這頁有季節大標題
@@ -1124,24 +1183,28 @@ const TALK={
   {sp:'mai',t:'好！我一定會守住阿麥伯的麥田，種出好麥子給阿勇伯磨麵粉！'}],
  autumn:[
   {sp:'yong',title:1,t:'<b>秋天</b>到了！天氣變涼，正是小麥<b>播種</b>的時候。我們從翻土開始吧！'},
+  {sp:'yong',title:1,t:'看看農民曆，現在是<b>立冬</b>到<b>小雪</b>的節氣。台灣的小麥大約就在這段時間播種，等冬天涼爽少雨，麥苗就能好好長大。'},
   {sp:'yong',prop:'stage_01_sowing',t:'<b>播種期</b>：先用<b>鋤頭翻土</b>，讓土壤鬆鬆軟軟、有空氣，根才鑽得下去。撒下麥種後要<b>澆水</b>，種子喝飽水才會醒來發芽。'},
   {sp:'yong',prop:'stage_02_emergence',t:'<b>出苗期</b>：大約一、兩個星期，第一根嫩芽就會鑽出土面。小心！<b>鳥兒</b>最愛來偷吃種子和嫩芽。'},
   {sp:'mai',prop:'stage_03_threeleaf',t:'葉子一片、兩片、三片……越長越多了！'},
   {sp:'yong',prop:'stage_03_threeleaf',t:'<b>三葉期</b>：長出三片葉子以後，種子裡帶的養分差不多用完了，麥苗要開始<b>靠自己的根</b>從土裡吸收養分。'}],
  winter:[
   {sp:'yong',title:1,t:'<b>冬天</b>到了。麥苗看起來沒長高，其實它正在地面下偷偷努力喔！'},
+  {sp:'yong',title:1,t:'這段時間有<b>冬至</b>、<b>小寒</b>、<b>大寒</b>，是一年裡最冷的節氣，<b>寒流</b>最常在這時候報到。'},
   {sp:'yong',prop:'stage_04_tillering',t:'<b>分蘗期</b>：麥苗基部會冒出新的分枝，叫做「分蘗」。分蘗越多，以後的<b>麥穗就越多</b>。'},
   {sp:'mai',prop:'stage_04_tillering',t:'那田裡的<b>雜草</b>呢？'},
   {sp:'yong',prop:'stage_04_tillering',t:'要拔掉！雜草會跟麥苗<b>搶水、搶養分、搶陽光</b>，分蘗就長不好了。'},
   {sp:'yong',prop:'stage_04_tillering',t:'小麥本來就很<b>耐冷</b>，台灣的冬天對它來說剛剛好。不過<b>寒流</b>來的時候，幫麥苗保暖，它會長得更好喔！'}],
  spring:[
   {sp:'yong',title:1,t:'<b>早春</b>來了！天氣回暖，麥子要開始努力長高囉！'},
+  {sp:'yong',title:1,t:'過了<b>立春</b>、<b>雨水</b>，天氣慢慢變暖，雨也開始多了。麥子長得快，蟲子也跟著變多囉！'},
   {sp:'yong',prop:'stage_08_jointing',t:'<b>拔節期</b>：莖一節一節往上長，像竹子一樣。長得這麼快最需要養分，所以這時候要給<b>有機肥</b>！'},
   {sp:'mai',prop:'stage_09_booting',t:'咦？莖的最上面怎麼鼓鼓的？'},
   {sp:'yong',prop:'stage_09_booting',t:'<b>孕穗期</b>：麥穗正躲在最上面的葉鞘裡長大，就像在懷寶寶。天氣暖又潮濕，<b>蚜蟲和白粉病</b>也最多，要好好保護！'},
   {sp:'yong',prop:'stage_10_heading',t:'<b>抽穗期</b>：麥穗從葉鞘裡<b>鑽出來</b>了！'}],
  latespring:[
   {sp:'yong',title:1,t:'<b>晚春</b>到了！麥子就快成熟了！'},
+  {sp:'yong',title:1,t:'<b>驚蟄</b>一到，春雷響、蟲子醒；到了<b>春分</b>前後，雨越下越多。麥子要趕在春雨變多之前收割！'},
   {sp:'yong',prop:'stage_11_flowering',t:'<b>開花期</b>：麥子也會開花喔！小小的花藏在麥穗裡，會掛出黃黃的<b>花藥</b>。小麥大多是用自己的花粉授粉，授粉後才會長出麥粒。'},
   {sp:'yong',prop:'stage_12_ripening',t:'<b>灌漿成熟期</b>：麥粒裡的漿一天天變多、變硬，叫做「灌漿」。這時候最怕<b>連續下雨</b>，麥粒泡了水，會直接在穗上<b>發芽、發霉</b>！'},
   {sp:'mai',prop:'stage_12_ripening',t:'麥穗變得金黃，還彎下腰來了！'},
@@ -1359,10 +1422,11 @@ function finishSeason(){if(G.season<3){G.season++;seasonIntro()}else levelClear(
 function levelClear(){
   const r=G.ratings.reduce((a,b)=>a+b,0)/G.ratings.length,tb=G.timeBonus.reduce((a,b)=>a+b,0)/Math.max(1,G.timeBonus.length);
   const sc=r*.75+tb*.25,stars=sc>=.62?3:sc>=.42?2:1;G.first=!save.cleared;
-  save.cleared=true;save.stars=Math.max(save.stars,stars);save.season=0;store();savePoint('第一關完成');
+  save.cleared=true;save.stars=Math.max(save.stars,stars);save.season=0;store();
+  runQuiz('farm',()=>{savePoint('第一關完成');
   $('#resTitle').textContent='第一關　阿麥伯的田　完成！';$('#resStars').innerHTML=[1,2,3].map(k=>`<b class="${k<=stars?'on':''}">★</b>`).join('');
-  $('#resTxt').innerHTML=`四季的危機都擋下來了，麥子平安收成！<br>危機表現 ${Math.round(r*100)} 分・農事速度 ${Math.round(tb*100)} 分`;
-  ov('resOv',true);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle'),i*140));buzz([40,60,40]);
+  $('#resTxt').innerHTML=`${resStamp('farm')}四季的危機都擋下來了，麥子平安收成！<br>危機表現 ${Math.round(r*100)} 分・農事速度 ${Math.round(tb*100)} 分`;
+  ov('resOv',true);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle'),i*140));buzz([40,60,40])});
 }
 
 /* ===== 選角色＋PK（秋、春） ===== */
@@ -1704,12 +1768,65 @@ function factoryDone(){
 }
 const BOARD=[
  {h:'關於台灣小麥加工的歷史',b:'<ul><li>日治時期（1919 年起）台中就開始種小麥，沿海一帶都看得到麥田。</li><li>戰後美援送來大量小麥，政府推廣麵食；1960 年代美援結束、開放進口後，改向美國、加拿大、澳洲買小麥。</li><li>進口小麥便宜，台灣小麥越種越少，自給率幾乎是零。</li><li>現在金門、台中大雅、彰化大城又有人種小麥，2022 年全台約 2,065 公頃。</li></ul>'},
+ {h:'台灣麵粉之父：苗育秀先生',b:'<ul><li>戰後台灣開始吃很多麵食，苗育秀先生建議把小麥運到台灣，在台灣自己磨成麵粉。</li><li><b>1952 年</b>，他在台北南港設立<b>聯華麵粉廠</b>，大家叫他「台灣麵粉之父」。這間麵粉廠就是今天<b>聯華神通集團</b>的起點。</li><li>2011 年起，聯華實業和台灣農友<b>契作</b>小麥，推出用國產小麥磨的「<b>新高山</b>」麵粉。</li></ul><p style="margin:8px 0 0;font-size:13px;color:#555">資料來源：食力 foodNEXT</p>'},
  {h:'為什麼企業要推廣 ESG？',b:'<ul><li><b>E 環境：</b>台灣小麥不用漂洋過海，運輸里程少 99.2%、碳足跡少 47.8%。</li><li><b>S 社會：</b>企業跟農夫「契作」，先說好用合理價格收購，小農才能安心種。</li><li><b>G 治理：</b>說到做到、資訊公開，讓大家知道麵粉從哪裡來。</li></ul><p style="margin:8px 0 0;font-size:13px;color:#555">資料來源：農業部台中農改場、天下雜誌、關鍵評論網</p>'}
 ];
 let boardP=0;
 function showBoard(){const p=BOARD[boardP];$('#boardBody').innerHTML=`<h3>${p.h}</h3>${p.b}`;$('#boardNext').textContent=boardP<BOARD.length-1?'下一頁 →':'完成 →'}
-$('#boardNext').onclick=()=>{beep(560,.05);pageTurn(()=>{if(boardP<BOARD.length-1){boardP++;showBoard()}else show('fBag')})};
+$('#boardNext').onclick=()=>{beep(560,.05);if(boardP<BOARD.length-1)pageTurn(()=>{boardP++;showBoard()});else runQuiz('factory',()=>pageTurn(()=>show('fBag')))};
 
+
+
+/* ===== 關卡問答（題目在 quiz.js，老師可替換）與字章 ===== */
+const STAMP={farm:{z:'勤慎',n:'第一關',m:'勤：四季不間斷照顧麥田；慎：遇到災害，選對方法保護麥子。'},factory:{z:'誠',n:'第二關',m:'誠：說到做到、資訊公開，讓大家知道食物從哪裡來。'},lab:{z:'樸',n:'第三關',m:'樸：每一口麥食都得來不易，要珍惜、不浪費。'}};
+const QLIM={q:150,o:50,n:6};
+const qEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const stamps=()=>(save.stamps=save.stamps||{});
+function quizList(lv){
+  const Q=window.QUIZ;if(!Q){console.warn('[問答] 讀不到 quiz.js，略過問答');return[]}
+  const arr=Array.isArray(Q[lv])?Q[lv]:[],out=[];
+  arr.forEach((it,i)=>{const tag=`[問答] ${STAMP[lv].n}第 ${i+1} 題`;
+    if(!it||typeof it.q!=='string'||!Array.isArray(it.options)){console.warn(tag+'格式有誤，已略過',it);return}
+    const o=it.options.slice(0,QLIM.n).map(String),a=Number(it.answer);
+    if(it.options.length>QLIM.n)console.warn(tag+`選項超過 ${QLIM.n} 個，只顯示前 ${QLIM.n} 個`);
+    if(o.length<2||!Number.isInteger(a)||a<0||a>=o.length){console.warn(tag+'沒有可用的正確答案，已略過',it);return}
+    if(it.q.length>QLIM.q||o.some(x=>x.length>QLIM.o))console.warn(tag+'超過字數限制（題目 150 字、選項 50 字）');
+    out.push({q:it.q,o,a,why:it.why?String(it.why):'',img:it.img?String(it.img):''})});
+  return out}
+let QZ=null;
+function runQuiz(lv,done){
+  const list=quizList(lv);
+  if(!list.length){giveStamp(lv,done);return}
+  QZ={lv,list,i:0,done,got:false};pageTurn(()=>{renderQuiz();show('quiz')})}
+function renderQuiz(){
+  const {lv,list,i}=QZ,it=list[i];QZ.got=false;
+  $('#qzHead').textContent=`${STAMP[lv].n}問答　第 ${i+1} 題／共 ${list.length} 題　答對拿「${STAMP[lv].z}」章`;
+  $('#qzQ').textContent=it.q;$('#qzQ').scrollTop=0;
+  $('#qzImg').innerHTML=it.img?`<img src="${qEsc(it.img)}" alt="題目圖片" draggable="false">`:'';
+  $('#qzOpts').innerHTML=it.o.map((o,k)=>`<button class="qzO" data-k="${k}">${'ABCDEF'[k]}. ${qEsc(o)}</button>`).join('');
+  $('#qzWhy').textContent='';$('#qzNext').style.visibility='hidden';
+  $('#qzSkip').style.display=stamps()[lv]?'':'none';
+  $('#qzSay').textContent=i?'下一題來囉！':'考考你剛剛學到的，選出正確的答案吧！'}
+$('#qzOpts').addEventListener('click',e=>{const b=e.target.closest('.qzO');if(!b||!QZ||QZ.got||b.disabled)return;
+  const it=QZ.list[QZ.i],k=+b.dataset.k;buzz(12);
+  if(k===it.a){QZ.got=true;b.classList.add('ok');$('#qzOpts').querySelectorAll('.qzO').forEach(x=>x.disabled=true);
+    beep(660,.1);setTimeout(()=>beep(990,.14),100);$('#qzSay').textContent='答對了！';$('#qzWhy').textContent=it.why;
+    const last=QZ.i>=QZ.list.length-1;$('#qzNext').textContent=last?'完成 →':'下一題 →';$('#qzNext').style.visibility='visible'}
+  else{b.classList.add('no');b.disabled=true;beep(180,.15,'square',-60);$('#qzSay').textContent='再想想看！'}});
+$('#qzNext').onclick=()=>{if(!QZ||!QZ.got)return;beep(560,.05);if(QZ.i<QZ.list.length-1){QZ.i++;renderQuiz()}else quizEnd()};
+$('#qzSkip').onclick=()=>{if(!QZ)return;beep(560,.05);quizEnd()};
+$('#qzImg').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;$('#qzZoom').innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;$('#qzZoom').classList.add('on')});
+$('#qzZoom').onclick=()=>$('#qzZoom').classList.remove('on');
+function quizEnd(){const {lv,done}=QZ;QZ=null;giveStamp(lv,done)}
+function giveStamp(lv,done){
+  const st=stamps(),first=!st[lv];st[lv]=1;store();
+  if(!first){done();return}
+  const o=$('#stampOv');$('#stampZ').textContent=STAMP[lv].z;$('#stampCap').innerHTML=`拿到「${STAMP[lv].z}」章！<br><span style="font-size:16px">${STAMP[lv].m}</span>`;
+  ov('stampOv',true);beep(220,.12,'square');setTimeout(()=>{[523,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle'),i*110))},250);buzz&&buzz([30,40,30]);
+  let fin=false;const end=()=>{if(fin)return;fin=true;o.onclick=null;ov('stampOv',false);done()};o.onclick=end;setTimeout(end,2600)}
+function resStamp(lv){const s=$('#resOv .stamp');s.textContent=STAMP[lv].z;return `<span style="color:#b5655a">${STAMP[lv].m}</span><br>`}
+function renderStamps(){const st=stamps();$('#mapStamps').querySelectorAll('i').forEach(i=>i.classList.toggle('on',!!st[i.dataset.s]))}
+const allStamps=()=>['farm','factory','lab'].every(k=>stamps()[k]);
 
 /* ===== 翻書（兒童繪本換頁） ===== */
 let TURN=null;
@@ -1867,8 +1984,8 @@ function showRes(food,isNew,firstClear){
 }
 $('#labRes').addEventListener('click',e=>{if(e.target.closest('[data-act]'))return;labAfterRes()});
 function labAfterRes(){if(LB&&LB.firstClear){LB.firstClear=false;const L=labSave();
-  $('#resTitle').textContent='第三關　麥食實驗所　完成！';$('#resStars').innerHTML=[1,2,3].map(k=>`<b class="${k<=L.stars?'on':''}">★</b>`).join('');
-  $('#resTxt').innerHTML=`麥食圖鑑 ${FOOD_N} 種全部收集完成！<br>低筋、中筋、高筋麵粉，你都會用了。`;G=null;LB.toMap=true;ov('resOv',true);return}
+  runQuiz('lab',()=>{$('#resTitle').textContent='第三關　麥食實驗所　完成！';$('#resStars').innerHTML=[1,2,3].map(k=>`<b class="${k<=L.stars?'on':''}">★</b>`).join('');
+  $('#resTxt').innerHTML=`${resStamp('lab')}麥食圖鑑 ${FOOD_N} 種全部收集完成！<br>低筋、中筋、高筋麵粉，你都會用了。`;G=null;LB.toMap=true;ov('resOv',true)});return}
   renderLab();show('lab');if(LB&&LB.unlock){const t=LB.unlock;LB.unlock=0;setTimeout(()=>showUnlock(t),350)}}
 function showUnlock(t){const ks=TIERS[t].ing;LB.fresh=ks;const i0=ING_ORDER.indexOf(ks[0]);LB.off=Math.min(i0,ING_ORDER.length-4);renderLab();
   $('#unlockCards').innerHTML=ks.map((k,i)=>`<div class="ucard" style="animation-delay:${200+i*140}ms">${ingImg(k)}<span>${ING[k].n}</span></div>`).join('');
@@ -1948,11 +2065,13 @@ const ACT={
  carL(){if(LB.off>0){LB.off--;beep(560,.04);renderLab()}},carR(){if(LB.off<ING_ORDER.length-4){LB.off++;beep(560,.04);renderLab()}},
  dexPrev(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+n-1)%n;renderDex()},dexNext(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+1)%n;renderDex()},dexSel(){bump($('#dexLock'))},unlockOk(){closeUnlock()},
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
+ caringClose(){ov('caringOv',false)},
+ stamps(){if(allStamps())ov('caringOv',true);else{const st=stamps(),miss=['farm','factory','lab'].filter(k=>!st[k]).map(k=>`${STAMP[k].n}「${STAMP[k].z}」`);toast(`還差 ${miss.join('、')} 章，答完關卡問答就能拿到！`,2600)}},
  pbPrev(){if(PB&&!PB.busy&&PB.i>0)pbGo(PB.i-1)},pbNext(){pbNext()},pbSkip(){pbEnd()}
 };
 
 (function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
-window.__lab={showRes,get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
+window.__lab={showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
 // 左右滑動切換角色
 let sx=null;$('#select').addEventListener('pointerdown',e=>{if(e.target.closest('.info,button'))return;sx=e.clientX});
