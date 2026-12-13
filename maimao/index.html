@@ -642,6 +642,73 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #caringOv .row{display:flex;justify-content:center;gap:12px;margin:4px 0 8px}
 #caringOv .row b{width:56px;height:56px;border-radius:50%;border:4px solid #e04848;color:#e04848;display:grid;place-items:center;font-size:18px;background:#fff;transform:rotate(-10deg)}
 #caringOv p{margin:0 0 6px;font-size:15px;line-height:1.6;text-align:left}
+
+/* ===== Frame_31 元件（取代 Frame_25 樣式）===== */
+.pm,.ib,.tib,#title .tib{background:linear-gradient(#ffdd8f,#f7b955)!important;border:3px solid #fff!important;border-radius:11px!important;box-shadow:inset 0 -4px 0 rgba(218,140,40,.55),0 3px 6px rgba(120,70,20,.28)!important;color:#6b4423!important;outline:none!important}
+.ib,.tib{width:58px!important;height:58px!important;font-size:0!important;display:grid!important;place-items:center!important;padding:0!important}
+.ib .ico,.tib img,.tib svg{width:32px!important;height:32px!important;margin:0!important;filter:brightness(0) saturate(100%) invert(26%) sepia(39%) saturate(800%) hue-rotate(350deg) brightness(.85)!important}
+.pm::before,.ib::before,.tib::before{content:'';position:absolute;left:6px;top:5px;width:9px;height:6px;border-radius:50%;background:#fff;opacity:.9;box-shadow:9px -1px 0 -1.5px #fff;pointer-events:none}
+.pm{font-size:28px!important;font-weight:700!important}
+.pm:active,.ib:active,.tib:active{transform:translateY(2px)!important;box-shadow:inset 0 -2px 0 rgba(218,140,40,.55),0 1px 3px rgba(120,70,20,.25)!important}
+.sp{background:radial-gradient(circle at 34% 28%,#fff 0 8%,#fff3d2 20%,#fbe0a0 62%,#f0c46a)!important;border:4px solid #fff!important;box-shadow:0 5px 10px rgba(120,70,20,.3)!important;color:#6b4423!important}
+.trk{height:22px!important;border:none!important;border-radius:999px!important;background:#dd5a22!important;box-shadow:inset 0 -3px 0 rgba(120,30,0,.25)!important}
+.trk i{background:#dd5a22!important;box-shadow:none!important}
+.trk b{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important;background:radial-gradient(circle at 38% 32%,#fff8c8 0 14%,#fde77a 48%,#f3c93c)!important;border:3px solid #fff!important;box-shadow:0 3px 6px rgba(120,70,20,.3)!important}
+#setOv .bar{background:#fff0cc!important;border:3px solid #fff!important;border-radius:10px!important;box-shadow:inset 0 -5px 0 #fbdc9c,0 3px 6px rgba(120,70,20,.2)!important;color:#6b4423!important}
+.tip .card,.ubox,.info,#resOv .panel,#quitOv .panel,#setOv .panel,#caringOv .panel{background:linear-gradient(115deg,transparent 0 22%,rgba(255,255,255,.35) 22% 36%,transparent 36% 48%,rgba(255,255,255,.35) 48% 62%,transparent 62%),#fff1cf!important;border:5px solid #fff!important;border-radius:22px!important;box-shadow:inset 0 -16px 0 #fbe0a6,0 6px 14px rgba(120,70,20,.22)!important;outline:none!important;color:#5c3d2e!important}
+.arrowB,.chev{background:none!important;border:none!important;box-shadow:none!important}
+.arrowB{width:40px!important;height:52px!important;top:378px!important}
+.arrowB::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'%3E%3Cpath d='M33 4 L6 26 L33 48 Q37 50 37 45 V7 Q37 2 33 4Z' fill='%23f9b65a' stroke='%237a4a1e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-act=carR].arrowB::before{transform:scaleX(-1)}
+
+/* ===== 第三關 Frame_34 ===== */
+#lab{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 400px no-repeat!important}
+#lab .smoke{display:none}
+#oven{left:359px!important;top:0!important;width:553px!important;height:400px!important;object-fit:contain}
+#ovenDoor{left:480px!important;top:205px!important;width:310px!important;height:200px!important;border-radius:155px 155px 0 0!important}
+#bookBtn{left:96px!important;top:120px!important;width:92px!important;height:150px!important}
+#bookBtn img{left:0!important;top:0!important;width:92px!important;height:116px!important;object-fit:contain;border:4px solid #fff;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(90,40,20,.25)}
+#bookBtn span{left:-14px!important;right:-14px;top:126px!important;text-align:center;font-size:20px!important;font-weight:500!important;color:#5c3d2e!important}
+#rBubble{left:768px!important;top:132px!important;width:170px!important;height:166px!important;background:#8f505a!important;border:4px solid #fbe9df!important;border-radius:26px!important;grid-template:repeat(2,54px)/repeat(2,54px)!important;gap:10px 12px!important}
+#rBubble::after{border-right-color:#fbe9df!important}
+#rBubble .rs{background:#fbe5cf!important;border:none!important;border-radius:6px!important}
+#rBubble .rs img{width:46px;height:46px;object-fit:contain}
+.ltray{left:0!important;top:340px!important;width:956px!important;height:120px!important;border-radius:26px 26px 0 0!important;background:#f08a76!important;box-shadow:0 -10px 0 #7a2f3a}
+.icard{top:362px!important;width:100px!important;height:84px!important;border-radius:6px!important;background:#fbe5cf!important;border:none!important;box-shadow:none!important}
+.icard img{width:70px!important;height:70px!important;object-fit:contain}
+.icard .icn{display:none}
+.icard.used{opacity:.35}
+.icard.locked{background:#f6d5c4!important;color:#8a5a4a;border:2px dashed #c98a7a!important}
+#labTip{top:8px!important;background:#fff0cc!important;border:3px solid #fff!important;box-shadow:inset 0 -4px 0 #fbdc9c,0 3px 6px rgba(120,70,20,.2)!important;color:#5c3d2e!important;border-radius:10px!important;font-size:13px!important}
+
+#dex{background:#f3c6b8 url(assets/lab/kitchen_bg.jpg) 0 0/956px 400px no-repeat!important}
+#dex::before{content:'';position:absolute;inset:0;background:rgba(250,218,210,.55);backdrop-filter:blur(2px);pointer-events:none}
+#dexBook{position:absolute;left:135px;top:55px;width:637px;height:363px}
+#dexBook .pg{position:absolute;top:0;width:318px;height:363px;background:url(assets/lab/dex_page.jpg) center/cover;box-shadow:0 8px 18px rgba(90,40,20,.25)}
+#dexBook .pg.l{left:0;border-radius:18px 4px 4px 18px}
+#dexBook .pg.r{left:319px;border-radius:4px 18px 18px 4px}
+#dexBook::after{content:'';position:absolute;left:310px;top:0;width:18px;height:363px;background:linear-gradient(90deg,transparent,rgba(90,50,10,.28),transparent)}
+.holoWrap{left:173px!important;top:72px!important;width:250px!important;height:328px!important;z-index:2}
+.holoTip{display:none}
+.dpanel{left:455px!important;top:55px!important;width:317px!important;height:363px!important;background:none!important;border:none!important;z-index:2}
+.dpanel .ib2{background:rgba(255,240,215,.55)!important;border:2.5px solid #fff!important;border-radius:6px!important;color:#b88a4a!important}
+.dpager{position:absolute;left:0;right:0;top:322px!important;color:#5c3d2e;font-weight:700}
+.dpager button{background:#fff0cc;border:2px solid #fff;border-radius:8px;color:#6b4423}
+#dexLock{background:#8c6a4a!important;border:3px solid #fff;border-radius:10px!important}
+#dexLock img{filter:brightness(0) invert(1)}
+#dexHint{color:#4a3020!important;top:290px!important;font-weight:700}
+.dtab{left:772px!important;width:58px!important;height:46px!important;border:none!important;border-radius:0 !important;background:#e8553e!important;color:#fff!important;font-size:14px!important;font-weight:700;box-shadow:2px 3px 4px rgba(90,30,10,.25)!important;clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%);padding-right:10px;z-index:1}
+.dtab[data-tab=L]{top:85px!important}.dtab[data-tab=M]{top:160px!important}.dtab[data-tab=H]{top:235px!important}
+.dtab.on{width:70px!important;background:#d63d26!important}
+
+#labRes{background:linear-gradient(#f3efb4,#e8c6ee)!important}
+#resCloud path{fill:#fff}
+.ray2{background:#fffaf0!important;height:7px!important}
+#resTitleL{color:#5c3d2e!important}
+#resNote{color:#6b5040!important;font-weight:700}
+#resBook{position:absolute;left:812px;top:252px;width:110px;height:170px;background:none;border:none}
+#resBook img{width:110px;height:138px;object-fit:contain;border:4px solid #fff;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(90,40,20,.25)}
+#resBook span{display:block;margin-top:6px;font-size:20px;color:#5c3d2e;text-align:center}
 </style>
 </head>
 <body>
@@ -832,30 +899,31 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <!-- 第三關：麥食實驗所 -->
 <section class="scr" id="lab">
   <div class="smoke" style="left:209px;top:-30px;width:240px;height:80px"></div><div class="smoke" style="left:360px;top:-12px;width:110px;height:60px;animation-delay:-1s"></div><div class="smoke" style="left:455px;top:32px;width:58px;height:24px;animation-delay:-2s"></div>
-  <img id="oven" src="assets/lab/oven.svg" alt="烤箱" draggable="false" data-act="bake">
+  <img id="oven" src="assets/lab/oven_art.png" alt="烤箱" draggable="false" data-act="bake">
   <div id="ovenDoor"></div>
-  <button id="bookBtn" data-act="dex" aria-label="麥食圖鑑"><img src="assets/lab/book.svg" alt="" draggable="false"><span>麥食圖鑑</span><i class="newDot" id="bookDot" style="right:-6px;top:-8px"></i></button>
+  <button id="bookBtn" data-act="dex" aria-label="麥食圖鑑"><img src="assets/lab/book_cover.png" alt="" draggable="false"><span>麥食圖鑑</span><i class="newDot" id="bookDot" style="right:-6px;top:-8px"></i></button>
   <div id="rBubble"></div>
   <div class="ltray"></div>
-  <button class="arrowB" style="left:232px" data-act="carL" aria-label="上一個">◀</button>
-  <button class="arrowB" style="left:748px" data-act="carR" aria-label="下一個">▶</button>
+  <button class="arrowB" style="left:70px" data-act="carL" aria-label="上一個"></button>
+  <button class="arrowB" style="left:860px" data-act="carR" aria-label="下一個"></button>
   <div id="cards"></div>
   <div id="labTip">選 4 樣材料放進對話框，再點烤箱！</div>
   <div id="unlockOv"><div class="ubox"><div id="unlockTitle">解鎖新食材！</div><div id="unlockCards"></div><div style="font-size:14px;margin-bottom:10px">用新食材試試看，還有 4 種新食物等你發現！</div><button class="tbtn press jelly cta" data-act="unlockOk">好！來試試</button></div></div>
-  <button class="ib" style="left:82px;top:53px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
-  <button class="ib" style="left:864px;top:53px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
+  <button class="ib" style="left:30px;top:42px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
+  <button class="ib" style="left:862px;top:48px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
 </section>
 <section class="scr" id="labRes">
-  <svg id="resCloud" viewBox="0 0 580 420"><path d="M120 330 Q40 340 60 250 Q0 200 70 140 Q60 60 170 70 Q220 0 320 30 Q420 0 470 80 Q560 90 540 170 Q590 220 540 260 Q560 350 460 340 Q420 410 320 380 Q230 420 180 380 Q120 400 120 330Z" fill="#d9d9d9"/></svg>
+  <svg id="resCloud" viewBox="0 0 580 420"><path fill="#fff" d="M120 330 Q40 340 60 250 Q0 200 70 140 Q60 60 170 70 Q220 0 320 30 Q420 0 470 80 Q560 90 540 170 Q590 220 540 260 Q560 350 460 340 Q420 410 320 380 Q230 420 180 380 Q120 400 120 330Z"/></svg>
   <div class="ray2" style="left:735px;top:40px;transform:rotate(-60deg)"></div><div class="ray2" style="left:765px;top:80px;transform:rotate(-20deg)"></div><div class="ray2" style="left:766px;top:122px;transform:rotate(8deg)"></div>
   <div class="ray2" style="left:168px;top:330px;transform:rotate(15deg)"></div><div class="ray2" style="left:182px;top:378px;transform:rotate(-30deg)"></div><div class="ray2" style="left:230px;top:410px;transform:rotate(-55deg)"></div>
   <div id="resTitleL"></div>
   <div id="resFxB" class="rfx"></div><img id="resFood" alt="" draggable="false"><div id="resFxF" class="rfx"></div><div id="resFlash"></div>
   <div id="resNote"></div>
-  <button class="ib" style="left:74px;top:45px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
-  <button id="resBook" data-act="dex" aria-label="麥食圖鑑" style="position:absolute;left:782px;top:262px;width:124px;height:138px;border-radius:10px;background:#d9d9d9;box-shadow:-8px 6px 0 #a99;font-size:20px;color:var(--ink);font-weight:700;display:grid;place-items:center">麥食圖鑑<i class="newDot" id="resDot" style="left:12px;top:-6px"></i></button>
+  <button class="ib" style="left:30px;top:30px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
+  <button id="resBook" data-act="dex" aria-label="麥食圖鑑"><img src="assets/lab/book_cover.png" alt="" draggable="false"><span>麥食圖鑑</span><i class="newDot" id="resDot" style="left:4px;top:-6px"></i></button>
 </section>
 <section class="scr" id="dex">
+  <div id="dexBook"><div class="pg l"></div><div class="pg r"></div></div>
   <div class="holoWrap" id="holoWrap">
     <div class="hcard" id="hcard">
       <div class="hface hfront"><div class="hbg"></div><div class="hno" id="holoNo"></div><div class="hrare" id="holoRare"></div>
@@ -866,10 +934,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   </div>
   <div class="dpanel"><div class="dpager"><button data-act="dexPrev" aria-label="上一道">◀</button><span id="dexPage"></span><button data-act="dexNext" aria-label="下一道">▶</button></div>
     <div class="row" id="dexRow"></div>
-    <svg style="position:absolute;left:0;top:0;width:318px;height:300px;pointer-events:none"><path d="M66 126 V152 H255 V126 M160 152 V227" stroke="#333" stroke-width="1.5" fill="none"/><path d="M26 194 H298" stroke="#333" stroke-dasharray="2 3"/></svg>
+    <svg style="position:absolute;left:0;top:0;width:318px;height:300px;pointer-events:none"><path d="M66 126 V152 H255 V126 M160 152 V227" stroke="#fff" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M26 194 H298" stroke="#6b4a2a" stroke-width="1.5" stroke-dasharray="2 3"/></svg>
     <div id="dexLock" data-act="dexSel"></div><div id="dexHint"></div></div>
   <button class="dtab" style="top:61px" data-tab="L">低</button><button class="dtab" style="top:137px" data-tab="M">中</button><button class="dtab" style="top:212px" data-tab="H">高</button>
-  <button class="ib" style="left:40px;top:40px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
+  <button class="ib" style="left:34px;top:42px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
 </section>
 <!-- 共用：設定 -->
 <div class="ov" id="setOv"><div class="panel">
@@ -1932,11 +2000,12 @@ const ingOpen=(k,L)=>TIERS.findIndex(t=>t.ing.includes(k))<=labTier(L);
 const TYPEN={L:'低筋',M:'中筋',H:'高筋'};
 let LB=null;
 function labSave(){save.lab=save.lab||{made:[],seen:[],fails:0,cleared:false,stars:0};return save.lab}
-const ingImg=k=>`<img src="${LA}${ING[k].f}.svg" alt="${ING[k].n}" draggable="false">`;
+const ING_PNG=new Set(['flourL','flourM','flourH','egg','milk','sugar','butter','yeast','water','salt','scallion']);
+const ingImg=k=>`<img src="${LA}${ING[k].f}.${ING_PNG.has(k)?'png':'svg'}" alt="${ING[k].n}" draggable="false">`;
 function startLab(){labSave();LB={slots:[null,null,null,null],off:0,busy:false,dexTab:'L',dexIdx:0};renderLab();show('lab')}
 function renderLab(){
   $('#rBubble').innerHTML=LB.slots.map((k,i)=>`<div class="rs ${k?'has':''}" data-slot="${i}">${k?ingImg(k):''}</div>`).join('');
-  const LS=labSave();$('#cards').innerHTML=ING_ORDER.map((k,i)=>{const p=i-LB.off;const vis=p>=0&&p<4;const open=ingOpen(k,LS);const ti=TIERS.findIndex(t=>t.ing.includes(k));return open?`<button class="icard ${LB.slots.includes(k)?'used':''} ${LB.fresh&&LB.fresh.includes(k)?'fresh':''}" data-ing="${k}" style="left:${274+p*120}px;${vis?'':'opacity:0;pointer-events:none'}">${ingImg(k)}${ING[k].n}</button>`:`<button class="icard locked" data-lock="${ti}" style="left:${274+p*120}px;${vis?'':'opacity:0;pointer-events:none'}"><img src="${AS}ui/icon_lock.svg" alt="" draggable="false" style="width:30px;height:30px">做出 ${TIERS[ti].need} 種</button>`}).join('');
+  const LS=labSave();$('#cards').innerHTML=ING_ORDER.map((k,i)=>{const p=i-LB.off;const vis=p>=0&&p<6;const open=ingOpen(k,LS);const ti=TIERS.findIndex(t=>t.ing.includes(k));return open?`<button class="icard ${LB.slots.includes(k)?'used':''} ${LB.fresh&&LB.fresh.includes(k)?'fresh':''}" data-ing="${k}" style="left:${138+p*120}px;${vis?'':'opacity:0;pointer-events:none'}">${ingImg(k)}<span class="icn">${ING[k].n}</span></button>`:`<button class="icard locked" data-lock="${ti}" style="left:${138+p*120}px;${vis?'':'opacity:0;pointer-events:none'}"><img src="${AS}ui/icon_lock.svg" alt="" draggable="false" style="width:30px;height:30px">做出 ${TIERS[ti].need} 種</button>`}).join('');
   const full=LB.slots.every(Boolean);$('#ovenDoor').classList.toggle('ready',full);
   $('#labTip').textContent=full?'材料到齊了！點烤箱開始烤':`選 4 樣材料放進對話框，再點烤箱！（圖鑑 ${labSave().made.length}/${FOOD_N}）`;
   $('#bookDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
@@ -1987,7 +2056,7 @@ function labAfterRes(){if(LB&&LB.firstClear){LB.firstClear=false;const L=labSave
   runQuiz('lab',()=>{$('#resTitle').textContent='第三關　麥食實驗所　完成！';$('#resStars').innerHTML=[1,2,3].map(k=>`<b class="${k<=L.stars?'on':''}">★</b>`).join('');
   $('#resTxt').innerHTML=`${resStamp('lab')}麥食圖鑑 ${FOOD_N} 種全部收集完成！<br>低筋、中筋、高筋麵粉，你都會用了。`;G=null;LB.toMap=true;ov('resOv',true)});return}
   renderLab();show('lab');if(LB&&LB.unlock){const t=LB.unlock;LB.unlock=0;setTimeout(()=>showUnlock(t),350)}}
-function showUnlock(t){const ks=TIERS[t].ing;LB.fresh=ks;const i0=ING_ORDER.indexOf(ks[0]);LB.off=Math.min(i0,ING_ORDER.length-4);renderLab();
+function showUnlock(t){const ks=TIERS[t].ing;LB.fresh=ks;const i0=ING_ORDER.indexOf(ks[0]);LB.off=Math.max(0,Math.min(i0,ING_ORDER.length-6));renderLab();
   $('#unlockCards').innerHTML=ks.map((k,i)=>`<div class="ucard" style="animation-delay:${200+i*140}ms">${ingImg(k)}<span>${ING[k].n}</span></div>`).join('');
   $('#unlockTitle').textContent=`解鎖新食材！（第 ${t+1} 階段）`;$('#unlockOv').classList.add('on');
   ks.forEach((k,i)=>setTimeout(()=>{beep([784,880,988,1175][i%4],.1,'triangle');burstAt($('#lab'),478-((ks.length-1)*60)+i*120,210,'#f5c94a')},200+i*140));buzz([20,40,20])}
@@ -2062,7 +2131,7 @@ const ACT={
  fBoard(){pageTurn(()=>{boardP=0;showBoard();show('fBoard')})},
  toLab(){F=null;goMap('「麥食實驗所」解鎖了！')},
  bake(){bake()},dex(){if(!LB)LB={slots:[null,null,null,null],off:0,busy:false,dexTab:'L',dexIdx:0};openDex()},labBack(){labAfterRes()},
- carL(){if(LB.off>0){LB.off--;beep(560,.04);renderLab()}},carR(){if(LB.off<ING_ORDER.length-4){LB.off++;beep(560,.04);renderLab()}},
+ carL(){if(LB.off>0){LB.off--;beep(560,.04);renderLab()}},carR(){if(LB.off<ING_ORDER.length-6){LB.off++;beep(560,.04);renderLab()}},
  dexPrev(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+n-1)%n;renderDex()},dexNext(){const n=FOODS.filter(f=>f.t===LB.dexTab).length;LB.dexIdx=(LB.dexIdx+1)%n;renderDex()},dexSel(){bump($('#dexLock'))},unlockOk(){closeUnlock()},
  resMap(){ov('resOv',false);if(LB&&LB.toMap){LB.toMap=false;goMap('麥食實驗所完成！圖鑑可以繼續收集');return}const f=G&&G.first;G=null;goMap(f)},
  caringClose(){ov('caringOv',false)},
