@@ -366,7 +366,9 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .tapeI{position:absolute;height:58px;object-fit:cover;object-position:left center;pointer-events:none}
 
 /* ---------- 第三關：麥食實驗所 ---------- */
-#lab{background:#f08070 url(assets/lab/lab_bg.jpg) left top/956px 400px no-repeat}
+#lab{background:radial-gradient(ellipse 62% 80% at 66% 52%,transparent 50%,rgba(60,25,30,.28)),#f08070 url(assets/lab/lab_bg.jpg) left top/956px 400px no-repeat}
+#lab::before{content:'';position:absolute;inset:0;background:inherit;filter:brightness(.8) saturate(.7) blur(1.5px);transform:scale(1.01)}
+#oven{filter:drop-shadow(0 6px 10px rgba(60,20,25,.35))}
 .smoke{position:absolute;background:rgba(255,255,255,.75);border-radius:50%;animation:puff 4s ease-in-out infinite}
 @keyframes puff{50%{transform:translate(8px,-6px) scale(1.04)}}
 #oven{position:absolute;left:359px;top:0;width:553px;height:400px;cursor:pointer;transform-origin:50% 100%}
