@@ -651,6 +651,26 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #resBook img{position:absolute;left:8px;top:8px;width:95px;height:125px;transform:scaleX(-1)}
 #resBook span{position:absolute;left:4px;top:150px;font-size:23px;color:#5d3d2e;white-space:nowrap}
 .hfront .hbg{background:url(assets/lab/card_front.png) center/100% 100% no-repeat!important}
+
+/* ===== UI 組件：全部換成美術組的組件（assets/ui/kit），圖片原樣使用 ===== */
+.ib[data-kit]{background:url(assets/ui/kit/btn_back.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:0!important;color:transparent!important}
+.ib[data-kit] img{display:none!important}
+.ib[data-kit=pause]{background-image:url(assets/ui/kit/btn_pause.png)!important}
+.ib[data-kit=gear]{background-image:url(assets/ui/kit/btn_gear.png)!important}
+.ib[data-kit=first]{background-image:url(assets/ui/kit/btn_first.png)!important}
+.ib[data-kit=close]{background-image:url(assets/ui/kit/btn_close.png)!important}
+.pm{background:url(assets/ui/kit/btn_plus.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important}
+.pm[data-vol$=":-1"]{background-image:url(assets/ui/kit/btn_minus.png)!important}
+.sp{background:url(assets/ui/kit/btn_sound.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important}.sp img,.sp svg{display:none!important}
+.trk{background:url(assets/ui/kit/slider_track.png) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important}.trk i{display:none!important}
+.trk b{background:url(assets/ui/kit/slider_knob.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.btn,.pb,.tbtn,.bar{background:none!important;box-shadow:none!important;border-style:solid!important;border-width:0!important;border-image:url(assets/ui/kit/btn_long.png) 22 22 26 22 fill/22px 22px 26px 22px stretch!important;border-radius:0!important;color:var(--ink)!important}
+.tip .card,.ubox,.info,#resOv .panel,#quitOv .panel,#setOv .panel,#pauseOv .panel,#caringOv .panel{background:none!important;box-shadow:none!important;border-style:solid!important;border-width:0!important;border-image:url(assets/ui/kit/panel.png) 48 48 48 48 fill/40px stretch!important;border-radius:0!important}
+#hintBub{background:none!important;border-style:solid!important;border-width:0!important;border-image:url(assets/ui/kit/bubble.png) 20 56 34 22 fill/20px 56px 34px 22px stretch!important;border-radius:0!important;padding-bottom:26px!important}#hintBub::before,#hintBub::after{display:none!important}
+.chev,.dpager button{background:url(assets/ui/kit/arrow_l.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important}.chev svg{display:none!important}
+.chev[data-act=nextC],.dpager button[data-act=dexNext]{transform:scaleX(-1)}
+#resStars b,.mstar b{display:inline-block;font-size:0!important;width:40px;height:40px;background:url(assets/ui/kit/star.png) center/contain no-repeat;filter:grayscale(1) opacity(.45);vertical-align:middle}
+.mstar b{width:18px;height:18px}#resStars b.on,.mstar b.on{filter:none}
 </style>
 </head>
 <body>
@@ -2081,6 +2101,7 @@ const ACT={
 };
 
 (function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
+(function(){const M={icon_back:'back',icon_pause:'pause',icon_gear:'gear',icon_home:'first',icon_exit:'close'};document.querySelectorAll('.ib').forEach(b=>{const i=b.querySelector('img');const m=i&&(i.getAttribute('src')||'').match(/(icon_[a-z]+)\.svg/);if(m&&M[m[1]])b.dataset.kit=M[m[1]]})})();
 window.__lab={showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
 // 左右滑動切換角色
