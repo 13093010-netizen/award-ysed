@@ -507,6 +507,14 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #holoType{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 #holoFact{position:absolute;left:20px;right:20px;top:96px;font-size:14px;line-height:1.6;color:var(--ink);background:rgba(255,255,255,.55);border:1.5px solid #fff;border-radius:12px;padding:10px}
 .hbWheat{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:34px;transform:translate(calc(var(--px)*6px),0)}
+/* 卡背：使用者提供的藍框米白卡背圖 */
+.hback{border:none;border-radius:10px;box-shadow:0 10px 22px rgba(40,50,80,.25)}
+.hback .hbg,.hcard[data-tier] .hback .hbg{background:url(assets/lab/card_back.jpg) center/100% 100% no-repeat;filter:none}
+.hback .hfoil{display:none}
+.hback .hglare{opacity:.35}
+.hback .hbLogo{top:28px}
+.hback #holoFact{left:24px;right:24px;background:rgba(255,255,255,.5);border-color:#7b9fc4}
+.hback .hbWheat{bottom:26px}
 .holoTip{position:absolute;left:0;right:0;top:312px;text-align:center;font-size:12px;color:#888;pointer-events:none}
 .dpanel{position:absolute;left:478px;top:38px;width:318px;height:364px;border-radius:22px;background:#d9d9d9;border-left:2px solid #333}
 .dpanel .row{position:absolute;left:40px;top:56px;display:flex;gap:7px}
