@@ -906,6 +906,13 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #fDim.on{opacity:1;pointer-events:auto}
 .wc{transition:box-shadow .3s,transform .45s cubic-bezier(.3,1.25,.5,1)!important}
 .wc.spot{z-index:41!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* 麥篩／調配：改成工廠鐵灰色控制面板 */
+.wc.panel{border-radius:20px!important;border:3px solid #e9eef1!important;background:linear-gradient(#55707f,#3c5563)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -4px 0 rgba(0,0,0,.18),0 6px 14px rgba(20,40,60,.3)}
+.wc.panel.done{box-shadow:0 0 0 6px #a1ebc4,inset 0 2px 0 rgba(255,255,255,.18)}
+.pnScrew{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8eef1,#8ea3ae);pointer-events:none}
+.stGroove{position:absolute;left:46px;right:46px;top:62px;height:16px;border-radius:8px;background:#22343e;box-shadow:inset 0 2px 3px rgba(0,0,0,.5);pointer-events:none}
+.stArr{position:absolute;top:58px;font-size:16px;color:#fff6e3;pointer-events:none}
+
 .orderCard.spotKeep{z-index:41;position:absolute}
 @media (prefers-reduced-motion:reduce){.wc{transition:none!important}}
 </style>
@@ -1220,8 +1227,20 @@ function beep(f=520,d=.1,type='square',slide=0){
   try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+d);
     g.gain.setValueAtTime(.12*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
 }
-// 溫馨背景配樂：木吉他分解和弦＋音樂盒旋律＋柔和弦樂鋪底（I–vi–IV–V，88 BPM，16 小節循環）
-function startBgm(){
+// 場景配樂（使用者提供的 4 首曲子）：大廳／小麥田／工廠／廚房，換場景時淡入淡出
+const BGM_OF={title:'lobby',saves:'lobby',opening:'lobby',map:'lobby',season:'field',game:'field',warn:'field',select:'field',battle:'field',match:'field',clear:'field',factory:'factory',fDone:'factory',fBoard:'factory',fBag:'factory',lab:'kitchen',labRes:'kitchen',dex:'kitchen'};
+const BGMT={};let bgmCur=null,bgmStarted=false;window.__bgm={get t(){return BGMT},get cur(){return bgmCur}};
+function bgmVol(){return opt.mute?0:opt.bgm*.7}
+function bgmFade(a,to,ms,done){const from=a.volume,t0=performance.now();clearInterval(a._f);a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);done&&done()}},40)}
+function bgmPlay(key){
+  if(!key||!bgmStarted)return;if(bgmCur===key){const a=BGMT[key];if(a&&a.paused)a.play().catch(()=>{});return}
+  const old=bgmCur&&BGMT[bgmCur];if(old)bgmFade(old,0,700,()=>old.pause());
+  let a=BGMT[key];if(!a){a=BGMT[key]=new Audio(`assets/audio/bgm_${key}.mp3`);a.loop=true;a.preload='auto'}
+  bgmCur=key;a.volume=0;a.currentTime=0;a.play().catch(()=>{});bgmFade(a,bgmVol(),900);
+}
+function startBgm(){if(bgmStarted)return;bgmStarted=true;bgmPlay(BGM_OF[cur]||'lobby')}
+// 舊版程式合成配樂（保留備用，已不呼叫）
+function startSynthBgm(){
   if(bgmOn||!ctx())return;bgmOn=true;if(ac.state==='suspended')ac.resume();
   bgmGain=ac.createGain();bgmGain.connect(ac.destination);setBgmVol();
   const mix=ac.createGain();mix.gain.value=.9;mix.connect(bgmGain);
@@ -1253,7 +1272,7 @@ function startBgm(){
 }
 // 第一次點畫面就開始放音樂（瀏覽器規定要互動後才能出聲）
 document.addEventListener('pointerdown',()=>startBgm(),{once:true,capture:true});
-function setBgmVol(){if(bgmGain)bgmGain.gain.value=opt.mute?0:opt.bgm}
+function setBgmVol(){if(bgmGain)bgmGain.gain.value=opt.mute?0:opt.bgm;const a=bgmCur&&BGMT[bgmCur];if(a){clearInterval(a._f);a.volume=bgmVol()}}
 const buzz=ms=>{if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
 function toast(t,ms=1800){const d=document.createElement('div');d.className='toast';d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),ms)}
 
@@ -1278,7 +1297,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let NOFX=false;
 function show(id){const ch=id!==cur;let old=null;
   if(ch&&!RM&&!NOFX){const o=$('#stage > .scr.on');if(o){old=o.cloneNode(true);old.classList.remove('scr','on');old.querySelectorAll('.pop,.jelly,.cta').forEach(e=>e.classList.remove('pop','jelly','cta'))}}
-  cur=id;$$('#stage > .scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  cur=id;$$('#stage > .scr').forEach(s=>s.classList.toggle('on',s.id===id));if(BGM_OF[id])bgmPlay(BGM_OF[id]);
   if(ch&&id==='title'&&logoPlayed){playLogo(true)}
   if(ch&&!RM){const el=$('#'+id);if(NOFX)whenTurned(()=>popBtns(el));else if(id==='season'&&G)mgWipe(old,el,G.season%2===0?'slabs':'dots');else{el.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});popBtns(el)}}}
 // MG 形狀過場（參考 AE 形狀動畫轉場）：顏色圖層依序掃過、蓋滿不留空白，再依序退場
@@ -1865,14 +1884,14 @@ function stationHTML(){
   <div class="wc" id="wSwitch" style="left:275px;top:25px;width:160px;height:160px"><img id="swImg" src="${FA}switch_off.svg" alt="" draggable="false" style="width:160px;height:160px;pointer-events:none"></div>
   <div class="wl" style="left:318px;top:194px">啟動機器</div>
   <div class="wl" style="left:798px;top:16px">把石頭挑走</div>
-  <div class="wc" id="wStone" style="left:772px;top:48px;width:156px;height:156px;overflow:hidden"><img src="${FA}stone_pile.svg" alt="" draggable="false" style="position:absolute;inset:0;width:156px;height:156px;pointer-events:none"></div>`;
+  <div class="wc" id="wStone" style="left:772px;top:48px;width:156px;height:156px;overflow:hidden"><img src="${FA}stone_pile2.svg" alt="" draggable="false" style="position:absolute;inset:0;width:156px;height:156px;pointer-events:none"></div>`;
  // 2 潤麥
  s[1]=`${im('st2_art.jpg',0,0,956,440)}
-  <svg width="956" height="440" style="position:absolute;left:0;top:0;z-index:4;pointer-events:none"><rect id="water" x="418" y="345" width="260" height="15" fill="#c6f1fb" opacity=".75"/></svg>
-  <div id="drops" style="position:absolute;left:540px;top:205px;width:30px;height:150px;z-index:4;pointer-events:none"></div>
+  <svg width="956" height="440" style="position:absolute;left:0;top:0;z-index:4;pointer-events:none"><rect id="water" x="488" y="357" width="370" height="15" fill="#c6f1fb" opacity=".75"/></svg>
+  <div id="drops" style="position:absolute;left:655px;top:165px;width:30px;height:200px;z-index:4;pointer-events:none"></div>
   ${pkb('潤麥',388,38)}
   <div class="wl" style="left:752px;top:28px">轉動水龍頭開關</div>
-  <div class="wc" id="wValve" style="left:575px;top:15px;width:160px;height:160px"><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><circle cx="80" cy="80" r="66" fill="none" stroke="#f1dede" stroke-width="6"/><circle id="vProg" cx="80" cy="80" r="66" fill="none" stroke="#7fd3a8" stroke-width="6" stroke-dasharray="0 999" transform="rotate(-90 80 80)"/><path d="M134 54 q12 22 2 46" stroke="#000" stroke-width="1.5" fill="none"/><path d="M136 100 l-6 -6 M136 100 l3 -8" stroke="#000" stroke-width="1.5"/></svg><img id="valveG" src="${FA}valve.svg" alt="" draggable="false" style="position:absolute;inset:0;width:160px;height:160px;transform-origin:80px 80px;pointer-events:none"></div>`;
+  <div class="wc" id="wValve" style="left:583px;top:20px;width:160px;height:160px"><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><circle cx="80" cy="80" r="66" fill="none" stroke="#f1dede" stroke-width="6"/><circle id="vProg" cx="80" cy="80" r="66" fill="none" stroke="#7fd3a8" stroke-width="6" stroke-dasharray="0 999" transform="rotate(-90 80 80)"/><path d="M134 54 q12 22 2 46" stroke="#000" stroke-width="1.5" fill="none"/><path d="M136 100 l-6 -6 M136 100 l3 -8" stroke="#000" stroke-width="1.5"/></svg><img id="valveG" src="${FA}valve.svg" alt="" draggable="false" style="position:absolute;inset:0;width:160px;height:160px;transform-origin:80px 80px;pointer-events:none"></div>`;
  // 3 研磨
  s[2]=`${im('st3_art.jpg',0,0,956,440)}
   <div id="grinder" style="position:absolute;left:0;top:0;width:956px;height:440px;pointer-events:none">${im('needle.svg',399,208,12,70,'','needle','transform-origin:6px 60px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)')}</div>
@@ -1882,14 +1901,14 @@ function stationHTML(){
  // 4 麥篩
  s[3]=`${im('st4_art.jpg',0,0,956,440)}<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('sieve_art.png',311.5,202.5,297.5,24,'','sieve')}</div>
   ${pkb('麥篩',332,133)}
-  <div class="wl" style="left:600px;top:32px">推動紅色搖桿讓篩麥器左右搖晃</div>
-  <div class="wc" id="wStick" style="left:682px;top:65px;width:150px;height:150px"><img src="${FA}joystick_base.svg" alt="" draggable="false" style="position:absolute;left:38px;top:38px;width:74px;height:74px;pointer-events:none"><img id="knobG" src="${FA}joystick_knob.svg" alt="" draggable="false" style="position:absolute;left:57px;top:44px;width:36px;height:50px;pointer-events:none"><svg width="150" height="150" style="position:absolute;inset:0;pointer-events:none"><rect x="25" y="126" width="100" height="8" rx="4" fill="#eee"/><rect id="sProg" x="25" y="126" width="0" height="8" rx="4" fill="#7fd3a8"/></svg></div>`;
+  <div class="wl" style="left:676px;top:136px">左右推動紅色搖桿，讓篩子搖晃</div>
+  <div class="wc panel" id="wStick" style="left:690px;top:168px;width:200px;height:140px"><i class="pnScrew" style="left:9px;top:9px"></i><i class="pnScrew" style="right:9px;top:9px"></i><i class="pnScrew" style="left:9px;bottom:9px"></i><i class="pnScrew" style="right:9px;bottom:9px"></i><div class="stGroove"></div><span class="stArr" style="left:30px">◀</span><span class="stArr" style="right:30px">▶</span><img id="knobG" src="${FA}joystick_knob.svg" alt="" draggable="false" style="position:absolute;left:82px;top:22px;width:36px;height:50px;pointer-events:none"><svg width="200" height="140" style="position:absolute;inset:0;pointer-events:none"><rect x="40" y="112" width="120" height="9" rx="4.5" fill="#2b3f4a"/><rect id="sProg" x="40" y="112" width="0" height="9" rx="4.5" fill="#9be3b9"/></svg></div>`;
  // 5 調配
  s[4]=`${im('st5_art.jpg',0,0,956,440)}
   ${pkb('調配',332,133)}
-  <div class="wl" style="left:648px;top:30px">移動滑桿選擇調配低中高麵粉</div>
+  <div class="wl" style="left:668px;top:136px">移動滑桿，選擇要調配的麵粉</div>
   <div class="orderCard" id="order" style="left:40px;top:150px;width:240px"></div>
-  <div class="wc" id="wMix" style="left:682px;top:65px;width:150px;height:150px"><svg width="150" height="150"><text x="42" y="58" font-size="17" text-anchor="middle">低</text><text x="75" y="58" font-size="17" text-anchor="middle">中</text><text x="108" y="58" font-size="17" text-anchor="middle">高</text><rect x="27" y="68" width="32" height="16" rx="8" fill="#ffd6d6"/><rect x="59" y="68" width="32" height="16" fill="#fff59d"/><rect x="91" y="68" width="32" height="16" rx="8" fill="#c8f7d3"/><circle id="mixKnob" cx="38" cy="76" r="11" fill="#fff" stroke="#888" stroke-width="1.5"/></svg></div>`;
+  <div class="wc panel" id="wMix" style="left:690px;top:168px;width:200px;height:140px"><i class="pnScrew" style="left:9px;top:9px"></i><i class="pnScrew" style="right:9px;top:9px"></i><i class="pnScrew" style="left:9px;bottom:9px"></i><i class="pnScrew" style="right:9px;bottom:9px"></i><svg width="200" height="140" style="position:absolute;inset:0;pointer-events:none"><text x="53" y="50" font-size="17" font-weight="900" fill="#fff6e3" text-anchor="middle">低筋</text><text x="100" y="50" font-size="17" font-weight="900" fill="#fff6e3" text-anchor="middle">中筋</text><text x="147" y="50" font-size="17" font-weight="900" fill="#fff6e3" text-anchor="middle">高筋</text><rect x="28" y="68" width="144" height="22" rx="11" fill="#2b3f4a"/><rect x="31" y="71" width="46" height="16" rx="8" fill="#fbe8cf"/><rect x="77" y="71" width="46" height="16" fill="#f3c879"/><rect x="123" y="71" width="46" height="16" rx="8" fill="#de9a4f"/><path d="M77 66 v26 M123 66 v26" stroke="#fff6e3" stroke-width="2"/><g id="mixKnob" transform="translate(53 0)"><rect x="-11" y="58" width="22" height="42" rx="7" fill="#e5534b" stroke="#fff" stroke-width="2.5"/><path d="M-5 70 h10 M-5 76 h10 M-5 82 h10 M-5 88 h10" stroke="#fff" stroke-width="1.6" opacity=".8"/></g></svg></div>`;
  // 6 分裝
  s[5]=`${im('st6_art.jpg',0,0,956,440)}<svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><rect id="stream" x="468" y="186" width="20" height="0" fill="#f7f1e1"/></svg>
   ${im('flour_bag_empty.svg',378,238,206,180)}
@@ -1907,7 +1926,7 @@ class Abort{}
 const chk=tok=>{if(!F||F.tok!==tok)throw new Abort()};
 async function fwait(ms,tok){const end=performance.now()+ms;while(performance.now()<end){chk(tok);await wait(50);if(F&&F.paused){const p=performance.now();while(F&&F.paused){await wait(80);chk(tok)}}}}
 function clank(){const v=opt.mute?0:opt.sfx;if(!v||!ctx())return;try{const t=ac.currentTime,n=Math.floor(ac.sampleRate*.09),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2200+Math.random()*800;f.Q.value=4;const g=ac.createGain();g.gain.value=.5*v;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}beep(150+Math.random()*60,.05,'square')}
-function setLump(x,y,o={}){F.lx=x;F.ly=y;const l=$('#lump');l.style.transform=`translate(${x}px,${y}px)`;if(o.op!=null)l.style.opacity=o.op;if(o.bg){const fl=o.bg==='#f7e7c4'||o.bg==='#f9f4e6';l.style.background=`url(${FA}${fl?'flour':'wheat'}_lump.svg) center/100% 100% no-repeat`;l.style.filter=o.bg==='#f2c47a'?'brightness(.88) saturate(1.5)':''}if(o.w){l.style.width=o.w+'px';l.style.height=o.h+'px';l.style.borderRadius=(o.h/2)+'px'}}
+function setLump(x,y,o={}){F.lx=x;F.ly=y;const l=$('#lump');l.style.transform=`translate(${x}px,${y}px)`;if(o.op!=null)l.style.opacity=o.op;if(o.bg){const fl=o.bg==='#f7e7c4'||o.bg==='#f9f4e6';l.style.background=`url(${FA}${fl?'flour':'wheat'}_lump2.svg) center/100% 100% no-repeat`;l.style.filter=o.bg==='#f2c47a'?'brightness(.88) saturate(1.5)':''}if(o.w){l.style.width=o.w+'px';l.style.height=o.h+'px';l.style.borderRadius=(o.h/2)+'px'}}
 async function moveLump(pts,speed,tok,follow=true){
   for(const[tx,ty]of pts){const sx=F.lx,sy=F.ly,dist=Math.hypot(tx-sx,ty-sy),dur=dist/speed*1000;let t0=performance.now(),lastC=0;
     while(true){chk(tok);if(F.paused){const p=performance.now();await wait(80);t0+=performance.now()-p;continue}
@@ -1951,7 +1970,7 @@ async function s1(tok){
   await moveLump([[690,312]],170,tok);F.camT=0;
   tip('發現小石頭！點圓圈裡的<b>灰色石頭</b>把它們挑走');hand(862,150);
   await stones(tok);hand();$('#wStone').classList.add('done');
-  tip('乾淨了！繼續前進');await fwait(400,tok);await moveLump([[SW+120,313]],190,tok);
+  tip('乾淨了！繼續前進');await fwait(400,tok);await moveLump([[SW+60,308]],190,tok);
 }
 function stones(tok){return new Promise(res=>{
   const box=$('#wStone');box.classList.add('live');let left=4;
@@ -1962,11 +1981,11 @@ function stones(tok){return new Promise(res=>{
 })}
 async function s2(tok){
   steps(1);tip('輸送帶把麥子往上送……');
-  await moveLump([[SW+300,128],[SW+392,122]],170,tok);await moveLump([[SW+480,300]],320,tok,false);clank();focus(1);
+  await moveLump([[SW+300,122],[SW+385,124]],170,tok);await moveLump([[SW+470,150],[SW+560,330]],320,tok,false);clank();focus(1);
   tip('潤麥：<b>轉動</b>紅色水龍頭開關，幫麥子加水！');hand(700,110);
   await valve(tok);hand();$('#wValve').classList.add('done');
-  tip('麥子吸飽水了！潤麥會讓外皮（麩皮）變韌、裡面變鬆，比較好磨');setLump(SW+480,300,{bg:'#f2c47a'});await fwait(1800,tok);
-  await moveLump([[SW+760,345]],200,tok);setLump(F.lx,F.ly,{op:0});
+  tip('麥子吸飽水了！潤麥會讓外皮（麩皮）變韌、裡面變鬆，比較好磨');setLump(SW+560,330,{bg:'#f2c47a'});await fwait(1800,tok);
+  await moveLump([[SW+760,330]],200,tok);setLump(F.lx,F.ly,{op:0});
   await moveLump([[2*SW+40,62]],420,tok);setLump(2*SW+40,62,{op:1,bg:'#f2c47a'});await moveLump([[2*SW+290,62]],170,tok);setLump(F.lx,F.ly,{op:0});
 }
 function valve(tok){return new Promise(res=>{
@@ -1975,8 +1994,8 @@ function valve(tok){return new Promise(res=>{
   const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
   w.onpointerdown=e=>{if(F.paused)return;on=true;last=ang(e);try{w.setPointerCapture(e.pointerId)}catch(_){}};
   w.onpointermove=e=>{if(!on||F.paused)return;const a=ang(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;if(d>0)tot+=d;g.style.transform=`rotate(${tot}deg)`;
-    const k=Math.min(1,tot/need);pr.setAttribute('stroke-dasharray',`${C*k} 999`);water.setAttribute('y',345-100*k);water.setAttribute('height',15+100*k);
-    const now=performance.now();if(d>0&&now-dropT>140){dropT=now;hand();const dr=document.createElement('img');dr.src=IMG.drop;dr.style.cssText='position:absolute;left:3px;top:0;width:16px;transition:transform .6s ease-in,opacity .6s';$('#drops').appendChild(dr);requestAnimationFrame(()=>{dr.style.transform='translateY(120px)';dr.style.opacity=0});setTimeout(()=>dr.remove(),650);beep(900+Math.random()*300,.03,'sine')}
+    const k=Math.min(1,tot/need);pr.setAttribute('stroke-dasharray',`${C*k} 999`);water.setAttribute('y',357-120*k);water.setAttribute('height',15+120*k);
+    const now=performance.now();if(d>0&&now-dropT>140){dropT=now;hand();const dr=document.createElement('img');dr.src=IMG.drop;dr.style.cssText='position:absolute;left:3px;top:0;width:16px;transition:transform .6s ease-in,opacity .6s';$('#drops').appendChild(dr);requestAnimationFrame(()=>{dr.style.transform='translateY(185px)';dr.style.opacity=0});setTimeout(()=>dr.remove(),650);beep(900+Math.random()*300,.03,'sine')}
     if(tot>=need){on=false;w.onpointerdown=w.onpointermove=w.onpointerup=null;w.classList.remove('live');beep(660,.1);setTimeout(()=>beep(990,.14),100);res()}};
   w.onpointerup=()=>{on=false};
 })}
@@ -2001,7 +2020,7 @@ function grind(tok){return new Promise(res=>{
 })}
 async function s4(tok){
   steps(3);focus(3);await fwait(300,tok);
-  tip('麥篩：<b>左右推動</b>紅色搖桿，讓篩子搖晃，把麩皮篩出來！');hand(760,150);
+  tip('麥篩：<b>左右推動</b>紅色搖桿，讓篩子搖晃，把麩皮篩出來！');hand(800,220);
   await sieve(tok);hand();$('#wStick').classList.add('done');
   tip('麩皮被篩掉了，留下白白細細的麵粉！');setLump(F.lx,F.ly,{bg:'#f9f4e6'});await fwait(1200,tok);
   setLump(F.lx,F.ly,{op:0});await moveLump([[4*SW+460,268]],420,tok);setLump(4*SW+460,268,{op:1,bg:'#f9f4e6',w:140,h:40});
@@ -2009,10 +2028,10 @@ async function s4(tok){
 function sieve(tok){return new Promise(res=>{
   const w=$('#wStick'),kn=$('#knobG'),sv=$('#sieve'),pg=$('#sProg');w.classList.add('live');
   let on=false,sx=0,off=0,dir=0,swings=0,need=10;
-  w.onpointerdown=e=>{if(F.paused)return;on=true;sx=e.clientX-off*scale;try{w.setPointerCapture(e.pointerId)}catch(_){}};
-  w.onpointermove=e=>{if(!on||F.paused)return;off=Math.max(-26,Math.min(26,(e.clientX-sx)/scale));kn.style.transform=`translateX(${off}px)`;sv.style.transform=`translateX(${off*1.4}px)`;
-    const nd=off>18?1:off<-18?-1:0;if(nd&&nd!==dir){dir=nd;swings++;hand();clank();buzz(12);pg.setAttribute('width',100*Math.min(1,swings/need));
-      for(let i=0;i<3;i++){const b=document.createElement('div');b.className='bran';b.style.left=(3*SW+(nd>0?650:420)+rnd(-10,10))+'px';b.style.top='240px';$('#world').appendChild(b);requestAnimationFrame(()=>{b.style.transform=`translate(${nd*rnd(30,90)}px,${rnd(80,150)}px) rotate(${rnd(-90,90)}deg)`;b.style.opacity=0});setTimeout(()=>b.remove(),760)}
+  let f=1;w.onpointerdown=e=>{if(F.paused)return;on=true;f=w.getBoundingClientRect().width/200;sx=e.clientX-off*f;try{w.setPointerCapture(e.pointerId)}catch(_){}};
+  w.onpointermove=e=>{if(!on||F.paused)return;off=Math.max(-40,Math.min(40,(e.clientX-sx)/f));kn.style.transform=`translateX(${off}px)`;sv.style.transform=`translateX(${off*1.4}px)`;
+    const nd=off>28?1:off<-28?-1:0;if(nd&&nd!==dir){dir=nd;swings++;hand();clank();buzz(12);pg.setAttribute('width',100*Math.min(1,swings/need));
+      for(let i=0;i<3;i++){const b=document.createElement('div');b.className='bran';b.style.left=(3*SW+(nd>0?560:350)+rnd(-10,10))+'px';b.style.top='225px';$('#world').appendChild(b);requestAnimationFrame(()=>{b.style.transform=`translate(${nd*rnd(30,90)}px,${rnd(80,150)}px) rotate(${rnd(-90,90)}deg)`;b.style.opacity=0});setTimeout(()=>b.remove(),760)}
       if(swings>=need){on=false;w.onpointerdown=w.onpointermove=w.onpointerup=null;w.classList.remove('live');kn.style.transform='';sv.style.transform='';beep(660,.1);setTimeout(()=>beep(990,.14),100);res()}}};
   w.onpointerup=()=>{on=false};
 })}
@@ -2020,19 +2039,19 @@ const ORDERS=[{food:'吐司麵包',k:2,why:'麵包要有嚼勁、發得高，要
 async function s5(tok){
   steps(4);focus(4);const o=ORDERS[Math.floor(Math.random()*3)];
   $('#order').innerHTML=`<b>阿勇伯的訂單</b><br>今天要做「${o.food}」，<br>要調配哪一種麵粉？`;
-  tip('調配：拖動圓圈裡的滑桿，選<b>低、中、高筋</b>其中一種');hand(712,120);
+  tip('調配：拖動圓圈裡的滑桿，選<b>低、中、高筋</b>其中一種');hand(760,230);
   await mix(o,tok);hand();$('#wMix').classList.add('done');
   $('#order').innerHTML=`<b>答對了！</b><br>${o.why}`;
-  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bran';b.style.background='#fff';b.style.border='1px solid #e6dcc0';b.style.left=(4*SW+478+[0,60,117][i%3]+rnd(-6,6))+'px';b.style.top='190px';$('#world').appendChild(b);setTimeout(()=>{b.style.transform=`translateY(${rnd(60,80)}px)`;b.style.opacity=0},i*40);setTimeout(()=>b.remove(),1300)}
+  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bran';b.style.background='#fff';b.style.border='1px solid #e6dcc0';b.style.left=(4*SW+380+[0,54,107][i%3]+rnd(-6,6))+'px';b.style.top='170px';$('#world').appendChild(b);setTimeout(()=>{b.style.transform=`translateY(${rnd(60,80)}px)`;b.style.opacity=0},i*40);setTimeout(()=>b.remove(),1300)}
   await fwait(3200,tok);setLump(F.lx,F.ly,{op:0});
   await moveLump([[5*SW+400,120]],420,tok);
 }
 function mix(o,tok){return new Promise(res=>{
-  const w=$('#wMix'),kn=$('#mixKnob');w.classList.add('live');let on=false,x=38;
-  const setX=e=>{const r=w.getBoundingClientRect();x=Math.max(32,Math.min(118,(e.clientX-r.left)/scale));kn.setAttribute('cx',x)};
+  const w=$('#wMix'),kn=$('#mixKnob');w.classList.add('live');let on=false,x=53;
+  const setX=e=>{const r=w.getBoundingClientRect();x=Math.max(42,Math.min(158,(e.clientX-r.left)/r.width*200));kn.setAttribute('transform',`translate(${x} 0)`)};
   w.onpointerdown=e=>{if(F.paused)return;on=true;hand();try{w.setPointerCapture(e.pointerId)}catch(_){}setX(e)};
   w.onpointermove=e=>{if(on)setX(e)};
-  w.onpointerup=()=>{if(!on)return;on=false;const k=x<59?0:x<91?1:2;const nm=['低筋','中筋','高筋'][k];kn.setAttribute('cx',[42,75,108][k]);
+  w.onpointerup=()=>{if(!on)return;on=false;const k=x<77?0:x<123?1:2;const nm=['低筋','中筋','高筋'][k];kn.setAttribute('transform',`translate(${[53,100,147][k]} 0)`);
     if(k===o.k){w.onpointerdown=w.onpointermove=w.onpointerup=null;w.classList.remove('live');beep(660,.1);setTimeout(()=>beep(990,.14),100);clank();res()}
     else miss(`${nm}麵粉不太適合做${o.food}喔，再想想！`)};
 })}
