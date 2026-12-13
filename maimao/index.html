@@ -746,6 +746,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #hpNumL{position:absolute;left:252px;top:82px;font-size:13px;font-weight:900;color:#2f5a1e}
 #cStat{font-size:13px;font-weight:700;color:#b5655a;margin:-2px 0 4px}
 #meter i{transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+#meter{background:#dcdcdc!important;border-radius:6px;overflow:hidden}#meter #mzw{position:absolute;inset:0}#meter #mzw i{position:absolute;top:0;height:100%;border-radius:4px;transition:none}
 </style>
 </head>
 <body>
@@ -1557,13 +1558,17 @@ let BT=null,raf=0;
 let ZONES=[[0,83,0,'沒打中…'],[83,140,.3,'差一點'],[140,272,1,'不錯！'],[272,536,1.5,'完美！'],[536,667,1,'不錯！'],[667,724,.3,'差一點'],[724,757,0,'沒打中…']];
 // 稀有度：R 血多耐打、SR 平衡、SSR 攻擊強但脆
 const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
-// 時機條：每出招一次，綠、黃、紅區會換位置並變窄，越打越難
-function buildZones(turn){const L=757,g=Math.max(70,264-turn*30),y=Math.max(44,132-turn*14),r=Math.max(34,57-turn*3),half=g/2+y+r+12;
-  const c=turn===0?L/2:Math.round(half+Math.random()*(L-2*half));
-  const a=[0,c-g/2-y-r,c-g/2-y,c-g/2,c+g/2,c+g/2+y,c+g/2+y+r,L].map(v=>Math.round(v));
-  const m=[0,.3,1,1.5,1,.3,0],t=['沒打中…','差一點','不錯！','完美！','不錯！','差一點','沒打中…'],col=['#dcdcdc','#e9a09d','#e9dc9f','#a1ebc4','#e9dc9f','#e9a09d','#dcdcdc'];
-  ZONES=m.map((k,i)=>[a[i],a[i+1],k,t[i]]);
-  $('#meter').innerHTML=ZONES.map((z,i)=>`<i style="width:${z[1]-z[0]}px;background:${col[i]}"></i>`).join('')}
+// 時機條：紅、黃、綠拆成一塊塊，每出招一次就隨機換位置、綠色變窄；第 3 招起色塊還會左右滑動
+function buildZones(turn){const L=757,g=Math.max(36,150-turn*22),y=Math.max(40,96-turn*10),r=56;
+  const pieces=[],free=(x,w)=>pieces.every(p=>x+w+8<=p.x||x>=p.x+p.w+8);
+  const put=(w,k,n)=>{for(let j=0;j<n;j++){for(let t=0;t<200;t++){const x=Math.round(20+Math.random()*(L-40-w));if(free(x,w)){pieces.push({x,w,k});break}}}};
+  put(g,'g',1);put(y,'y',turn>=3?1:2);put(r,'r',2);pieces.sort((a,b)=>a.x-b.x);
+  BT.zp=pieces;BT.drift=turn>=2?Math.min(160,(turn-1)*45):0;BT.off=0;
+  const lo=Math.min(...pieces.map(p=>p.x)),hi=L-Math.max(...pieces.map(p=>p.x+p.w));BT.dmin=-lo;BT.dmax=hi;
+  const col={g:'#7fd9a6',y:'#f1d36b',r:'#ef8a80'};
+  $('#meter').innerHTML=`<div id="mzw">${pieces.map(p=>`<i style="left:${p.x}px;width:${p.w}px;background:${col[p.k]}"></i>`).join('')}</div>`}
+function zoneAt(x){const v=x-(BT.off||0),p=(BT.zp||[]).find(p=>v>=p.x&&v<=p.x+p.w);
+  return p?{g:[0,0,1.5,'完美！'],y:[0,0,1,'不錯！'],r:[0,0,.3,'差一點']}[p.k]:[0,0,0,'沒打中…']}
 function startBattle(){
   const B=BATTLES[SEL.key],hk=B.helpers[SEL.i];
   const RR=RARE[HELP[hk].rare]||RARE.SR;BT={key:SEL.key,hk,h:HELP[hk],hp:RR.hp,max:RR.hp,def:RR.def,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
@@ -1579,7 +1584,8 @@ function renderBattle(){
 function ringLoop(now){
   if(cur!=='battle'||!BT)return;
   if(!BT.busy&&!(G&&G.paused)){const t=(now-BT.t0)/1000,w=(1.8+BT.turn*.2)*BT.h.spd;BT.x=378+360*Math.sin(w*t)*.98+20*Math.sin(w*3.1*t);BT.x=Math.max(0,Math.min(757,BT.x));
-    $('#ringEl').style.transform=`translate(${100+BT.x}px,${3*Math.sin(t*12)}px)`}
+    $('#ringEl').style.transform=`translate(${100+BT.x}px,${3*Math.sin(t*12)}px)`;
+    if(BT.drift){BT.off=Math.max(BT.dmin,Math.min(BT.dmax,BT.drift*Math.sin(t*(.9+BT.turn*.12))));const w=$('#mzw');if(w)w.style.transform=`translateX(${BT.off}px)`}}
   raf=requestAnimationFrame(ringLoop);
 }
 const nextAlive=()=>{for(let k=1;k<=3;k++){const i=(BT.tgt+k)%3;if(BT.foes[i].hp>0){BT.tgt=i;return}}};
@@ -1591,7 +1597,7 @@ $('#battle').addEventListener('pointerdown',e=>{
   attack();
 });
 async function attack(){
-  BT.busy=true;const z=ZONES.find(z=>BT.x>=z[0]&&BT.x<=z[1])||ZONES[0],m=z[2],h=BT.h;
+  BT.busy=true;const z=zoneAt(BT.x),m=z[2],h=BT.h;
   buzz(m>1?[30,30,60]:25);beep(m>1?990:m>=1?700:200,.14,'square',m>1?300:0);
   $('#pkMsg').innerHTML=`${h.n}出招 —— <b>${z[3]}</b>`;
   const hero=$('#hero');hero.animate([{transform:'none'},{transform:'translateX(-30px) scale(1.1,.86) rotate(-7deg)',offset:.28,easing:'ease-out'},{transform:'translate(120px,-50px) scale(.88,1.14) rotate(9deg)',offset:.5,easing:'ease-in'},{transform:'translate(165px,0) scale(1.18,.84) rotate(2deg)',offset:.62},{transform:'translate(70px,0) scale(.96,1.04)',offset:.82},{transform:'none'}],{duration:640});await wait(400);
@@ -1605,7 +1611,7 @@ async function attack(){
   for(const f of BT.foes){if(f.hp<=0)continue;if(f.stun){f.stun=false;floatTxt('暈眩中',f.x+10,f.y-10,'#7a5fd0');continue}
     const fe=$(`[data-f="${BT.foes.indexOf(f)}"] .fi`);if(fe)fe.animate([{transform:'none'},{transform:'translateX(16px) scale(1.12,.86)',offset:.3,easing:'ease-out'},{transform:'translate(-110px,-46px) scale(.9,1.12)',offset:.58,easing:'ease-in'},{transform:'translate(-150px,0) scale(1.14,.86)',offset:.72},{transform:'translateX(-30px) scale(.97,1.03)',offset:.88},{transform:'none'}],{duration:520});await wait(330);{const dm=Math.round(f.atk*BT.def);BT.hp=Math.max(0,BT.hp-dm);floatTxt('-'+dm,210,150,BT.def>1?'#e04848':BT.def<1?'#3a8a3a':null)}hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');floatTxt('-'+f.atk,260,150);beep(150,.12,'sawtooth');buzz(40);$('#pkMsg').textContent=`${f.n}攻擊！`;renderBattle();await wait(420)}
   if(BT.hp<=0){$('#pkMsg').textContent='撐不住了…再試一次！';beep(200,.4,'sawtooth',-120);await wait(1200);openSelect(BT.key);toast('換個幫手或抓準時機再挑戰！',2200);return}
-  BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'時機條變窄了！看準綠色再點':'換你了！點畫面讓圓圈停下';
+  BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'色塊會亂跑了！看準綠色再點':'換你了！點畫面讓圓圈停下';
 }
 
 /* ===== 消消樂（冬、夏） ===== */
