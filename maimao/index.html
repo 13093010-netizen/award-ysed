@@ -923,7 +923,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 {
 const AS='assets/';
 // 美術換圖：<img> 找不到 .svg 時自動改讀同檔名的 .png
-document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&/\.svg$/.test(t.getAttribute('src')||'')&&!t.dataset.fb){t.dataset.fb=1;t.src=t.getAttribute('src').replace(/\.svg$/,'.png')}},true);
+document.addEventListener('error',e=>{const t=e.target;const a=t&&t.getAttribute&&t.getAttribute('src')||'';if(t&&t.tagName==='IMG'&&/\.svg$/.test(a)&&t.dataset.fb!==a){t.dataset.fb=a;t.src=a.replace(/\.svg$/,'.png')}},true);
 const IMG={hand:AS+'ui/hand_pointer.png',drop:AS+'factory/water_drop.png',star:AS+'ui/star.svg',
  scarecrow:AS+'characters/helper_scarecrow.png',cd:AS+'characters/helper_cd.png',fire:AS+'characters/helper_firecracker.png',
  lady:AS+'characters/helper_ladybug.svg',teaoil:AS+'characters/helper_teaoil.svg',soda:AS+'characters/helper_soda.svg',
@@ -1976,7 +1976,7 @@ async function bake(){
 }
 function showRes(food,isNew,firstClear){
   $('#resTitleL').textContent=food?`變出${food.n}了～`:'變出……黑炭了！';
-  $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.svg';
+  $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.png';
   $('#resNote').innerHTML=food?(isNew?`新食譜！已收進麥食圖鑑（${labSave().made.length}/${FOOD_N}）`:'這道已經在圖鑑裡了')+'　點一下畫面繼續':'這幾樣材料做不出食物，打開麥食圖鑑看看提示吧　點一下畫面繼續';
   $('#resDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
   show('labRes');const fe=$('#resFood'),fxB=$('#resFxB'),fxF=$('#resFxF'),fl=$('#resFlash');fe.classList.remove('pop','magic');fl.classList.remove('go');fxB.innerHTML='';fxF.innerHTML='';void fe.offsetWidth;
@@ -2008,13 +2008,13 @@ function renderDex(){const L=labSave(),list=FOODS.filter(f=>f.t===LB.dexTab),f=l
   $$('.dtab').forEach(t=>t.classList.toggle('on',t.dataset.tab===LB.dexTab));
   $('#dexPage').textContent=`${TYPEN[f.t]}麵粉 ${LB.dexIdx+1}/${list.length}`;
   $('#dexRow').innerHTML=f.ing.map((k,i)=>`<div class="ib2">${made||i===0?ingImg(k):'？'}</div>`).join('');
-  $('#dexLock').innerHTML=made?`<img src="${LA}food_${f.k}.svg" alt="${f.n}">`:`<img src="${AS}ui/icon_lock.svg" alt="未解鎖" style="width:30px;height:30px">`;
+  $('#dexLock').innerHTML=made?`<img src="${LA}food_${f.k}.png" alt="${f.n}">`:`<img src="${AS}ui/icon_lock.svg" alt="未解鎖" style="width:30px;height:30px">`;
   $('#dexLock').insertAdjacentHTML('beforeend',`<i class="newDot ${isNew?'on':''}" style="left:-10px;top:-10px"></i>`);
   $('#dexHint').innerHTML=made?`<b>${f.n}</b>：${f.fact}`:tierOpen?`<b>提示</b>：${f.hint}`:`<b>還沒解鎖</b>：圖鑑收集到 ${TIERS[f.tier].need} 種，會解鎖做這道需要的新食材。`;
   const hc=$('#hcard');hc.dataset.tier=f.tier;hc.classList.toggle('locked',!made);
   $('#holoNo').textContent=`No.${String(FOODS.indexOf(f)+1).padStart(2,'0')}/${FOOD_N}`;
   $('#holoRare').textContent=['銀卡','彩虹卡','金卡'][f.tier];
-  $('#holoFood').src=made?LA+'food_'+f.k+'.svg':AS+'ui/icon_lock.svg';$('#holoFood').style.opacity=made?1:.5;
+  $('#holoFood').src=made?LA+'food_'+f.k+'.png':AS+'ui/icon_lock.svg';$('#holoFood').style.opacity=made?1:.5;
   $('#holoName').textContent=made?f.n:'？？？';
   $('#holoIng').innerHTML=f.ing.map(k=>`<div>${made?ingImg(k):''}</div>`).join('');
   $('#holoType').textContent=`${TYPEN[f.t]}麵粉・第 ${f.tier+1} 階段`;
