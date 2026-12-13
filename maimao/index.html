@@ -366,29 +366,29 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .tapeI{position:absolute;height:58px;object-fit:cover;object-position:left center;pointer-events:none}
 
 /* ---------- 第三關：麥食實驗所 ---------- */
-#lab{background:linear-gradient(#ababab 0 338px,#d9d9d9 338px)}
-.smoke{position:absolute;background:#d9d9d9;border-radius:50%;animation:puff 4s ease-in-out infinite}
+#lab{background:#efe3cf url(assets/lab/lab_bg.jpg) center/956px 440px no-repeat}
+.smoke{position:absolute;background:rgba(255,255,255,.75);border-radius:50%;animation:puff 4s ease-in-out infinite}
 @keyframes puff{50%{transform:translate(8px,-6px) scale(1.04)}}
-#oven{position:absolute;left:270px;top:55px;width:450px;height:285px;cursor:pointer;transform-origin:50% 100%}
+#oven{position:absolute;left:347px;top:0;width:609px;height:440px;cursor:pointer;transform-origin:50% 100%}
 #oven.baking{animation:shk .1s linear infinite}
-#ovenDoor{position:absolute;left:449px;top:205px;width:209px;height:133px;border-radius:70px 70px 0 0;pointer-events:none;transition:background .3s,box-shadow .3s}
+#ovenDoor{position:absolute;left:452px;top:252px;width:359px;height:188px;border-radius:180px 180px 0 0;pointer-events:none;transition:background .3s,box-shadow .3s}
 #ovenDoor.ready{animation:doorReady 1.2s ease-in-out infinite}
 @keyframes doorReady{50%{background:rgba(255,200,90,.35);box-shadow:0 0 24px 6px rgba(255,190,80,.6)}}
 #ovenDoor.fire{animation:fire .18s steps(2) infinite}
 @keyframes fire{0%{background:rgba(255,140,40,.75)}100%{background:rgba(255,200,80,.55)}}
-#bookBtn{position:absolute;left:72px;top:198px;width:130px;height:160px}
+#bookBtn{position:absolute;left:34px;top:178px;width:130px;height:160px}
 #bookBtn img{position:absolute;inset:0;width:130px;height:160px}
 #bookBtn span{position:absolute;left:14px;top:20px;font-size:23px;color:var(--ink);font-weight:700;line-height:1.2;writing-mode:horizontal-tb}
 .newDot{position:absolute;width:22px;height:22px;border-radius:50%;background:#f01e1e;border:2px solid #fff;display:none;animation:hov 1s infinite}
 .newDot.on{display:block}
-#rBubble{position:absolute;left:668px;top:74px;width:168px;height:160px;background:#d9d9d9;border:4px solid #fff;border-radius:22px;display:grid;grid-template:repeat(2,52px)/repeat(2,52px);gap:10px 12px;place-content:center}
-#rBubble::after{content:'';position:absolute;left:-26px;bottom:2px;border:14px solid transparent;border-right:24px solid #fff;transform:rotate(-30deg)}
-.rs{width:52px;height:52px;border-radius:8px;background:#a6a6a6;display:grid;place-items:center;transition:transform .15s}
+#rBubble{position:absolute;left:176px;top:64px;width:168px;height:160px;background:rgba(255,253,247,.95);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:22px;display:grid;grid-template:repeat(2,52px)/repeat(2,52px);gap:10px 12px;place-content:center}
+#rBubble::after{content:'';position:absolute;right:-28px;bottom:6px;border:14px solid transparent;border-left:24px solid var(--ink);transform:rotate(30deg)}
+.rs{width:52px;height:52px;border-radius:8px;background:#eadfca;border:2px dashed #b9a98c;display:grid;place-items:center;transition:transform .15s}
 .rs img{width:44px;height:44px}.rs.has{background:#fffaf0;border:2px solid var(--ink);cursor:pointer}
-.ltray{position:absolute;left:209px;top:309px;width:570px;height:150px;border-radius:24px;background:#d9d9d9}
+.ltray{position:absolute;left:209px;top:322px;width:570px;height:140px;border-radius:24px;background:rgba(255,248,232,.82);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .icard{position:absolute;top:338px;width:100px;height:84px;border-radius:10px;background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink);transition:left .25s cubic-bezier(.3,1.4,.5,1),opacity .2s}
 .icard img{width:46px;height:46px}.icard.used{opacity:.4}
-.arrowB{position:absolute;top:362px;width:32px;height:36px;color:#8a8a8a;font-size:28px;display:grid;place-items:center}
+.arrowB{position:absolute;top:362px;width:32px;height:36px;color:var(--ink);font-size:28px;display:grid;place-items:center}
 #labTip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:4px 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;z-index:5}
 .icard.locked{background:#e4e4e4;color:#888;border-style:dashed;box-shadow:none;font-size:12px}
 .icard.fresh{animation:freshGlow 1s ease-in-out infinite}
@@ -479,7 +479,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #resTitleL{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:44px;font-weight:500}
 #resNote{position:absolute;left:0;right:0;top:340px;text-align:center;font-size:15px;color:#555}
 .ray2{position:absolute;width:44px;height:8px;background:#a6bfc8;border-radius:4px}
-#dex{background:#fff}
+#dex{background:#f2c46a url(assets/lab/dex_bg.jpg) center/956px 440px no-repeat}
 .holoWrap{position:absolute;left:210px;top:56px;width:217px;height:303px;perspective:800px;touch-action:none;cursor:grab;--mx:50;--my:50;--rx:0deg;--ry:0deg;--fl:0deg;--px:0;--py:0}
 .holoWrap:active{cursor:grabbing}
 .hcard{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fl)));will-change:transform}
@@ -508,7 +508,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #holoFact{position:absolute;left:20px;right:20px;top:96px;font-size:14px;line-height:1.6;color:var(--ink);background:rgba(255,255,255,.55);border:1.5px solid #fff;border-radius:12px;padding:10px}
 .hbWheat{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:34px;transform:translate(calc(var(--px)*6px),0)}
 .holoTip{position:absolute;left:0;right:0;top:312px;text-align:center;font-size:12px;color:#888;pointer-events:none}
-.dpanel{position:absolute;left:478px;top:38px;width:318px;height:364px;border-radius:22px;background:#d9d9d9;border-left:2px solid #333}
+.dpanel{position:absolute;left:478px;top:38px;width:318px;height:364px;border-radius:22px;background:rgba(255,248,232,.94);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .dpanel .row{position:absolute;left:40px;top:56px;display:flex;gap:7px}
 .dpanel .ib2{width:55px;height:55px;border-radius:8px;background:#b9b8b6;display:grid;place-items:center;position:relative;font-size:22px;color:#fff;font-weight:900}
 .dpanel .ib2 img{width:44px;height:44px}
@@ -642,6 +642,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #caringOv .row{display:flex;justify-content:center;gap:12px;margin:4px 0 8px}
 #caringOv .row b{width:56px;height:56px;border-radius:50%;border:4px solid #e04848;color:#e04848;display:grid;place-items:center;font-size:18px;background:#fff;transform:rotate(-10deg)}
 #caringOv p{margin:0 0 6px;font-size:15px;line-height:1.6;text-align:left}
+.hfront .hbg{background:url(assets/lab/card_front.png) center/100% 100% no-repeat!important}
 </style>
 </head>
 <body>
@@ -831,10 +832,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <div id="fxOld"></div><canvas id="dotFx" width="956" height="440"></canvas>
 <!-- 第三關：麥食實驗所 -->
 <section class="scr" id="lab">
-  <div class="smoke" style="left:209px;top:-30px;width:240px;height:80px"></div><div class="smoke" style="left:360px;top:-12px;width:110px;height:60px;animation-delay:-1s"></div><div class="smoke" style="left:455px;top:32px;width:58px;height:24px;animation-delay:-2s"></div>
-  <img id="oven" src="assets/lab/oven.svg" alt="烤箱" draggable="false" data-act="bake">
+  <div class="smoke" style="left:520px;top:-34px;width:180px;height:70px"></div><div class="smoke" style="left:600px;top:-16px;width:100px;height:52px;animation-delay:-1s"></div><div class="smoke" style="left:560px;top:-4px;width:60px;height:26px;animation-delay:-2s"></div>
+  <img id="oven" src="assets/lab/oven.png" alt="烤箱" draggable="false" data-act="bake">
   <div id="ovenDoor"></div>
-  <button id="bookBtn" data-act="dex" aria-label="麥食圖鑑"><img src="assets/lab/book.svg" alt="" draggable="false"><span>麥食圖鑑</span><i class="newDot" id="bookDot" style="right:-6px;top:-8px"></i></button>
+  <button id="bookBtn" data-act="dex" aria-label="麥食圖鑑"><img src="assets/lab/book.png" alt="" draggable="false"><span>麥食圖鑑</span><i class="newDot" id="bookDot" style="right:-6px;top:-8px"></i></button>
   <div id="rBubble"></div>
   <div class="ltray"></div>
   <button class="arrowB" style="left:232px" data-act="carL" aria-label="上一個">◀</button>
@@ -853,7 +854,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="resFxB" class="rfx"></div><img id="resFood" alt="" draggable="false"><div id="resFxF" class="rfx"></div><div id="resFlash"></div>
   <div id="resNote"></div>
   <button class="ib" style="left:74px;top:45px" data-act="labBack" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
-  <button id="resBook" data-act="dex" aria-label="麥食圖鑑" style="position:absolute;left:782px;top:262px;width:124px;height:138px;border-radius:10px;background:#d9d9d9;box-shadow:-8px 6px 0 #a99;font-size:20px;color:var(--ink);font-weight:700;display:grid;place-items:center">麥食圖鑑<i class="newDot" id="resDot" style="left:12px;top:-6px"></i></button>
+  <button id="resBook" data-act="dex" aria-label="麥食圖鑑" style="position:absolute;left:782px;top:250px;width:124px;height:156px;background:url(assets/lab/book.png) center/100% 100% no-repeat;font-size:19px;color:var(--ink);font-weight:700;display:grid;place-items:start;padding:18px 0 0 14px;text-align:left;line-height:1.2">麥食圖鑑<i class="newDot" id="resDot" style="left:12px;top:-6px"></i></button>
 </section>
 <section class="scr" id="dex">
   <div class="holoWrap" id="holoWrap">
