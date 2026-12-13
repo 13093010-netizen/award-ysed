@@ -742,6 +742,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #clear .clrT::after{content:'';position:absolute;right:-34px;bottom:18px;border:16px solid transparent;border-left:40px solid #fff;transform:rotate(18deg)}
 #match{background:#a9e2f3!important}
 #match .board{background:#ead5b3!important;border:4px solid #fff!important;box-shadow:0 0 0 3px #8a6a4a,0 6px 12px rgba(40,70,90,.25)!important}
+
+#hpNumL{position:absolute;left:252px;top:82px;font-size:13px;font-weight:900;color:#2f5a1e}
+#cStat{font-size:13px;font-weight:700;color:#b5655a;margin:-2px 0 4px}
+#meter i{transition:width .45s cubic-bezier(.3,1.3,.5,1)}
 </style>
 </head>
 <body>
@@ -830,7 +834,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div id="cSay"></div>
   <button class="chev" style="left:82px" data-act="prevC" aria-label="上一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M20 2 L3 19 L20 36"/></svg></button>
   <button class="chev" style="left:326px" data-act="nextC" aria-label="下一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M2 2 L19 19 L2 36"/></svg></button>
-  <div class="info"><h2 id="cName"></h2><p id="cDesc"></p>
+  <div class="info"><h2 id="cName"></h2><div id="cStat"></div><p id="cDesc"></p>
     <div class="attrs"><div>角色屬性<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#87d3cc"/></svg><span style="position:relative;font-size:22px" id="cTypeIc"></span></div><small id="cType"></small></div>
     <div>稀有程度<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#eef79c"/></svg><b id="cRare"></b></div><small id="cRareT"></small></div>
     <div>操作程度<div class="diff" id="cDiff"></div></div></div>
@@ -843,7 +847,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="trap l"></div><div class="trap r"></div>
   <div class="pkIcon" style="left:18px;top:38px" id="pkIcL"></div>
   <div class="pkName" style="left:186px;top:30px" id="pkNameL"></div>
-  <div class="hb g" style="left:80px;top:60px;width:236px"><i id="hpL" style="width:100%"></i></div>
+  <div class="hb g" style="left:80px;top:60px;width:236px"><i id="hpL" style="width:100%"></i></div><div id="hpNumL"></div>
   <div style="position:absolute;left:452px;top:52px;font-size:36px">PK</div>
   <div class="pkName" style="left:728px;top:30px" id="pkNameR"></div>
   <div class="hb rd" style="left:620px;top:60px;width:236px"><i id="hpR" style="width:100%"></i></div>
@@ -1343,8 +1347,8 @@ function popBook(theme,onEnd){
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
   PB.board=pbLayer('wbl',232,250,542,330,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
-  PB.yong=pbLayer('yong',38,430,262,228,im('talk_yong.png','阿勇伯'));
-  PB.mai=pbLayer('mai',706,430,262,228,im('talk_mai.png','小麥'));
+  PB.yong=pbLayer('yong',30,470,270,262,im('talk_yong.png','阿勇伯'));
+  PB.mai=pbLayer('mai',700,470,270,262,im('talk_mai.png','小麥'));
   PB.bub=pbLayer('bub',270,384,466,132,'');
   $('#pbCoverF').innerHTML=`<div><img src="${T.icon}" alt="" draggable="false"><b>${T.title}</b><i>${T.sub}</i></div>`;
   $('#pbDots').innerHTML=pages.map((p,i)=>{const ic=p.prop?POP+p.prop+'.svg':p.title?T.icon:POP+p.sp+'.png';const lb=p.prop?STAGE_N[p.prop]:p.title?T.title:SPK[p.sp];
@@ -1364,13 +1368,13 @@ function popBook(theme,onEnd){
       PB.auto=setTimeout(()=>{if(PB&&PB.stage==='scene')pbFlip()},RM?600:3500)}),RM?0:700);
   },RM?0:560);
 }
-function pbFlip(){   // 場景倒下 → 翻一頁 → 白板對話彈起
+function pbFlip(){   // 場景倒下 → 用回地圖同款的翻頁捲角翻到下一頁 → 白板對話彈起
   if(!PB||PB.stage!=='scene'||PB.busy)return;PB.busy=true;PB.stage='flip';clearTimeout(PB.auto);$('#season .pbHint').classList.remove('on');
-  pbDown([...PB.sc].reverse(),60,()=>{
-    const leaf=$('#pbLeaf');leaf.style.display='block';beep(500,.05,'triangle');setTimeout(()=>beep(760,.06,'triangle'),220);
-    leaf.animate([{transform:'translateZ(4px) rotateY(0deg)'},{transform:'translateZ(70px) rotateY(-90deg)',offset:.5},{transform:'translateZ(4px) rotateY(-180deg)'}],{duration:RM?1:720,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>{leaf.style.display='none'};
-    setTimeout(()=>{$('#season').classList.add('talk');PB.sc.forEach(e=>e.style.display='none');
-      pbUp([PB.board,PB.yong,PB.mai],120,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)})},RM?0:600);
+  const talkUp=()=>pbUp([PB.board,PB.yong,PB.mai],90,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)});
+  pbDown([...PB.sc].reverse(),45,()=>{
+    if(!PB)return;
+    pageTurn(()=>{$('#season').classList.add('talk');PB.sc.forEach(e=>e.style.display='none')});
+    if(TURN){TURN.q.push(()=>setTimeout(talkUp,60));setTimeout(()=>{if(TURN&&!TURN.drag)finishTurn()},620)}else talkUp();
   });
 }
 function pbBoard(p){   // 白板內容：有圖就換圖＋重點；標題頁放季節標題；其他維持上一張
@@ -1474,7 +1478,7 @@ function plotSVG(p){return `<img src="${AS}field/${PLOTS[p.s]}.svg" alt="" dragg
 const isTarget=(p,t)=>t.weed?p.weed:p.s===t.from;
 function renderField(){const t=G.tasks[G.ti];$('#field').innerHTML=G.plots.map((p,i)=>`<button class="plot ${G.run&&t&&isTarget(p,t)?'hint':''}" data-plot="${i}" aria-label="田地${i+1}">${plotSVG(p)}</button>`).join('')}
 function setBub(h){$("#hintBub").innerHTML="<div>"+h+"</div>"}
-function startTasks(list,done){G.tasks=list.map(t=>({...t,_done:0,_total:t.weed?G.plots.filter(p=>p.weed).length:6}));G.ti=0;G.onDone=done;G.run=true;G.tool=null;$$('.tool').forEach(t=>t.classList.remove('sel'));updateTask();renderField()}
+function startTasks(list,done){G.late=false;G.tasks=list.map(t=>({...t,_done:0,_total:t.weed?G.plots.filter(p=>p.weed).length:6}));G.ti=0;G.onDone=done;G.run=true;G.tool=null;$$('.tool').forEach(t=>t.classList.remove('sel'));updateTask();renderField()}
 function updateTask(){const t=G.tasks[G.ti];bump($('#hintBub'));if(!t){setBub('做得好！');return}setBub(`${t.txt}　${t._done}/${t._total}<br><span style="font-size:11px;color:#555">不懂的可以點我</span>`)}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||!G)return;G.tool=b.dataset.tool;$$('.tool').forEach(t=>t.classList.toggle('sel',t===b));beep(500,.05);buzz(10)});
 $('#field').addEventListener('click',e=>{
@@ -1492,9 +1496,9 @@ function shake(k){$$('.tool').forEach(t=>{if(!k||t.dataset.tool===k){t.classList
 function burst(el,tool){const col={hoe:'#8b5a3c',seed:'#f0d79a',water:'#6cc3f0',hand:'#8cd04a',fert:'#c98b5a',sickle:'#ffd36b'}[tool];const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();const cx=(r.left+r.width/2-sr.left)/scale,cy=(r.top+r.height/2-sr.top)/scale;
   for(let i=0;i<8;i++){const d=document.createElement('div');d.className='pt';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=col;stage.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${rnd(-60,60)}px,${rnd(-70,20)}px)`;d.style.opacity=0});setTimeout(()=>d.remove(),600)}}
 function nextTask(){G.ti++;if(G.ti<G.tasks.length){updateTask();renderField();beep(760,.08);return}
-  G.run=false;G.timeBonus.push(G.t/G.limit);updateTask();renderField();beep(660,.1);setTimeout(()=>beep(990,.15),120);setTimeout(()=>G.onDone(),800)}
+  G.run=false;G.timeBonus.push(G.late?0:G.t/G.limit);G.late=false;updateTask();renderField();beep(660,.1);setTimeout(()=>beep(990,.15),120);setTimeout(()=>G.onDone(),800)}
 setInterval(()=>{if(!G||!G.run||G.paused||cur!=='game')return;G.t=Math.max(0,G.t-.1);if(Math.round(G.t*10)%5===0)drawDial();
-  if(G.t<=0){G.run=false;G.timeBonus.push(0);G.tasks.forEach(t=>G.plots.forEach(p=>{if(t.weed)p.weed=false;else if(p.s===t.from)p.s=t.to}));renderField();toast('天黑了！鄰居幫忙做完，下次動作要再快一點喔',2200);setTimeout(()=>G.onDone(),2200)}},100);
+  if(G.t<=0&&!G.late){G.late=true;toast('時間到了！把剩下的工作做完，危機才會出現喔',2400);beep(330,.2,'triangle')}},100);
 // 小幫手解說
 const TOOLTIP={hoe:'鋤頭可以把土翻鬆，讓空氣和水進到土裡。',seed:'把麥種平均撒在翻好的田裡。',water:'澆水讓種子吸飽水分，才會發芽。',hand:'雜草會搶走小麥的養分，要連根拔起。',fert:'有機肥是用落葉、廚餘、動物糞便發酵做成的，能讓土壤變肥沃。',sickle:'麥穗金黃、麥粒變硬，就可以收割了。'};
 function openTip(){const S=SEASONS[G?G.season:0],t=G&&G.tasks[G.ti];$('#tipT').textContent=`${S.nm}的小幫手`;$('#tipB').innerHTML=(t&&G.run?`<p style="margin:0 0 8px"><b>現在要做：</b>${t.txt}。先點下面的「${TOOLS[t.tool].n}」，再點發亮的田。</p><p style="margin:0 0 8px">${TOOLTIP[t.tool]}</p>`:'')+`<p style="margin:0;background:#f1f1f1;border-radius:10px;padding:8px 12px"><b>科普小知識｜</b>${S.fact}</p>`;$('#tip').classList.add('on');if(G)G.paused=true}
@@ -1547,20 +1551,29 @@ function renderSelect(){
   const k=BATTLES[SEL.key].helpers[SEL.i],h=HELP[k];
   const p=$('#cPic');p.innerHTML=pic(k);p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');
   $('#cSay').textContent=h.say;$('#cName').textContent=h.n;$('#cDesc').innerHTML=h.desc;$('#cDesc').classList.toggle('long',h.desc.replace(/<[^>]+>/g,'').length>80);
-  $('#cTypeIc').textContent=h.ic;$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;$('#cDiff').textContent=h.diff;
+  $('#cTypeIc').textContent=h.ic;$('#cType').textContent=h.type;$('#cRare').textContent=h.rare;$('#cRare').style.fontSize=h.rare.length>2?'17px':'22px';$('#cRareT').textContent=h.rareT;$('#cDiff').textContent=h.diff;{const R=RARE[h.rare]||RARE.SR;$('#cStat').textContent=`血量 ${R.hp}・受到的傷害 ×${R.def}`}
 }
 let BT=null,raf=0;
-const ZONES=[[0,83,0,'沒打中…'],[83,140,.3,'差一點'],[140,272,1,'不錯！'],[272,536,1.5,'完美！'],[536,667,1,'不錯！'],[667,724,.3,'差一點'],[724,757,0,'沒打中…']];
+let ZONES=[[0,83,0,'沒打中…'],[83,140,.3,'差一點'],[140,272,1,'不錯！'],[272,536,1.5,'完美！'],[536,667,1,'不錯！'],[667,724,.3,'差一點'],[724,757,0,'沒打中…']];
+// 稀有度：R 血多耐打、SR 平衡、SSR 攻擊強但脆
+const RARE={R:{hp:120,def:.8},SR:{hp:100,def:1},SSR:{hp:80,def:1.25}};
+// 時機條：每出招一次，綠、黃、紅區會換位置並變窄，越打越難
+function buildZones(turn){const L=757,g=Math.max(70,264-turn*30),y=Math.max(44,132-turn*14),r=Math.max(34,57-turn*3),half=g/2+y+r+12;
+  const c=turn===0?L/2:Math.round(half+Math.random()*(L-2*half));
+  const a=[0,c-g/2-y-r,c-g/2-y,c-g/2,c+g/2,c+g/2+y,c+g/2+y+r,L].map(v=>Math.round(v));
+  const m=[0,.3,1,1.5,1,.3,0],t=['沒打中…','差一點','不錯！','完美！','不錯！','差一點','沒打中…'],col=['#dcdcdc','#e9a09d','#e9dc9f','#a1ebc4','#e9dc9f','#e9a09d','#dcdcdc'];
+  ZONES=m.map((k,i)=>[a[i],a[i+1],k,t[i]]);
+  $('#meter').innerHTML=ZONES.map((z,i)=>`<i style="width:${z[1]-z[0]}px;background:${col[i]}"></i>`).join('')}
 function startBattle(){
   const B=BATTLES[SEL.key],hk=B.helpers[SEL.i];
-  BT={key:SEL.key,hk,h:HELP[hk],hp:100,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
+  const RR=RARE[HELP[hk].rare]||RARE.SR;BT={key:SEL.key,hk,h:HELP[hk],hp:RR.hp,max:RR.hp,def:RR.def,foes:B.foes.map(f=>({...f,max:f.hp,stun:false})),tgt:0,turn:0,busy:false,t0:performance.now(),x:0};
   $('#pkIcL').innerHTML=pic(hk);$('#pkNameL').textContent=BT.h.n;$('#pkNameR').textContent=B.foeName;$('#pkIcR').innerHTML=pic(B.foeIc);
   $('#hero').innerHTML=pic(hk);$('#pkMsg').textContent='點畫面讓圓圈停下！點怪獸可以換目標';
-  renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);
+  buildZones(0);renderBattle();show('battle');cancelAnimationFrame(raf);raf=requestAnimationFrame(ringLoop);
 }
 function renderBattle(){
   $('#foes').innerHTML=BT.foes.map((f,i)=>`<div class="foe ${f.hp<=0?'dead':''} ${i===BT.tgt&&BT.h.mode!=='all'?'tgt':''}" data-f="${i}" style="left:${f.x}px;top:${f.y-20}px"><div class="hb rd s" style="width:88px;margin:0 auto 4px"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div><div class="fi">${pic(f.p)}</div>${f.stun?'<span class="stun">💫</span>':''}</div>`).join('');
-  if(BT._hp!==undefined&&BT._hp!==BT.hp){bump($('#hpL').parentNode)}BT._hp=BT.hp;$('#hpL').style.width=$('#hpL2').style.width=BT.hp+'%';
+  if(BT._hp!==undefined&&BT._hp!==BT.hp){bump($('#hpL').parentNode)}BT._hp=BT.hp;$('#hpL').style.width=$('#hpL2').style.width=(BT.hp/BT.max*100)+'%';$('#hpNumL').textContent=`${Math.ceil(BT.hp)}/${BT.max}`;
   const tot=BT.foes.reduce((a,f)=>a+Math.max(0,f.hp),0),max=BT.foes.reduce((a,f)=>a+f.max,0);if(BT._tot!==undefined&&BT._tot!==tot)bump($('#hpR').parentNode);BT._tot=tot;$('#hpR').style.width=(tot/max*100)+'%';
 }
 function ringLoop(now){
@@ -1587,12 +1600,12 @@ async function attack(){
   if(em)$('#pkMsg').innerHTML+=`　${em}`;
   renderBattle();$$('.foe').forEach((el,i)=>{if(tg.includes(i))el.classList.add('hit')});
   await wait(700);
-  if(BT.foes.every(f=>f.hp<=0)){cancelAnimationFrame(raf);await wait(300);return crisisWon(Math.max(.3,BT.hp/100))}
+  if(BT.foes.every(f=>f.hp<=0)){cancelAnimationFrame(raf);await wait(300);return crisisWon(Math.max(.3,BT.hp/BT.max))}
   if(BT.foes[BT.tgt].hp<=0){nextAlive();renderBattle()}
   for(const f of BT.foes){if(f.hp<=0)continue;if(f.stun){f.stun=false;floatTxt('暈眩中',f.x+10,f.y-10,'#7a5fd0');continue}
-    const fe=$(`[data-f="${BT.foes.indexOf(f)}"] .fi`);if(fe)fe.animate([{transform:'none'},{transform:'translateX(16px) scale(1.12,.86)',offset:.3,easing:'ease-out'},{transform:'translate(-110px,-46px) scale(.9,1.12)',offset:.58,easing:'ease-in'},{transform:'translate(-150px,0) scale(1.14,.86)',offset:.72},{transform:'translateX(-30px) scale(.97,1.03)',offset:.88},{transform:'none'}],{duration:520});await wait(330);BT.hp=Math.max(0,BT.hp-f.atk);hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');floatTxt('-'+f.atk,260,150);beep(150,.12,'sawtooth');buzz(40);$('#pkMsg').textContent=`${f.n}攻擊！`;renderBattle();await wait(420)}
+    const fe=$(`[data-f="${BT.foes.indexOf(f)}"] .fi`);if(fe)fe.animate([{transform:'none'},{transform:'translateX(16px) scale(1.12,.86)',offset:.3,easing:'ease-out'},{transform:'translate(-110px,-46px) scale(.9,1.12)',offset:.58,easing:'ease-in'},{transform:'translate(-150px,0) scale(1.14,.86)',offset:.72},{transform:'translateX(-30px) scale(.97,1.03)',offset:.88},{transform:'none'}],{duration:520});await wait(330);{const dm=Math.round(f.atk*BT.def);BT.hp=Math.max(0,BT.hp-dm);floatTxt('-'+dm,210,150,BT.def>1?'#e04848':BT.def<1?'#3a8a3a':null)}hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt');floatTxt('-'+f.atk,260,150);beep(150,.12,'sawtooth');buzz(40);$('#pkMsg').textContent=`${f.n}攻擊！`;renderBattle();await wait(420)}
   if(BT.hp<=0){$('#pkMsg').textContent='撐不住了…再試一次！';beep(200,.4,'sawtooth',-120);await wait(1200);openSelect(BT.key);toast('換個幫手或抓準時機再挑戰！',2200);return}
-  BT.turn++;BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent='換你了！點畫面讓圓圈停下';
+  BT.turn++;buildZones(BT.turn);BT.busy=false;BT.t0=performance.now();$('#pkMsg').textContent=BT.turn>=2?'時機條變窄了！看準綠色再點':'換你了！點畫面讓圓圈停下';
 }
 
 /* ===== 消消樂（冬、夏） ===== */
@@ -2066,7 +2079,7 @@ async function bake(){
 }
 function showRes(food,isNew,firstClear){
   $('#resTitleL').textContent=food?`變出${food.n}了～`:'變出……黑炭了！';
-  $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.svg';
+  $('#resFood').src=LA+(food?'food_'+food.k:'food_burnt')+'.png';
   $('#resNote').innerHTML=food?(isNew?`新食譜！已收進麥食圖鑑（${labSave().made.length}/${FOOD_N}）`:'這道已經在圖鑑裡了')+'　點一下畫面繼續':'這幾樣材料做不出食物，打開麥食圖鑑看看提示吧　點一下畫面繼續';
   $('#resDot').classList.toggle('on',labSave().made.some(k=>!labSave().seen.includes(k)));
   show('labRes');const fe=$('#resFood'),fxB=$('#resFxB'),fxF=$('#resFxF'),fl=$('#resFlash');fe.classList.remove('pop','magic');fl.classList.remove('go');fxB.innerHTML='';fxF.innerHTML='';void fe.offsetWidth;
@@ -2098,13 +2111,13 @@ function renderDex(){const L=labSave(),list=FOODS.filter(f=>f.t===LB.dexTab),f=l
   $$('.dtab').forEach(t=>t.classList.toggle('on',t.dataset.tab===LB.dexTab));
   $('#dexPage').textContent=`${TYPEN[f.t]}麵粉 ${LB.dexIdx+1}/${list.length}`;
   $('#dexRow').innerHTML=f.ing.map((k,i)=>`<div class="ib2">${made||i===0?ingImg(k):'？'}</div>`).join('');
-  $('#dexLock').innerHTML=made?`<img src="${LA}food_${f.k}.svg" alt="${f.n}">`:`<img src="${AS}ui/icon_lock.svg" alt="未解鎖" style="width:30px;height:30px">`;
+  $('#dexLock').innerHTML=made?`<img src="${LA}food_${f.k}.png" alt="${f.n}">`:`<img src="${AS}ui/icon_lock.svg" alt="未解鎖" style="width:30px;height:30px">`;
   $('#dexLock').insertAdjacentHTML('beforeend',`<i class="newDot ${isNew?'on':''}" style="left:-10px;top:-10px"></i>`);
   $('#dexHint').innerHTML=made?`<b>${f.n}</b>：${f.fact}`:tierOpen?`<b>提示</b>：${f.hint}`:`<b>還沒解鎖</b>：圖鑑收集到 ${TIERS[f.tier].need} 種，會解鎖做這道需要的新食材。`;
   const hc=$('#hcard');hc.dataset.tier=f.tier;hc.classList.toggle('locked',!made);
   $('#holoNo').textContent=`No.${String(FOODS.indexOf(f)+1).padStart(2,'0')}/${FOOD_N}`;
   $('#holoRare').textContent=['銀卡','彩虹卡','金卡'][f.tier];
-  $('#holoFood').src=made?LA+'food_'+f.k+'.svg':AS+'ui/icon_lock.svg';$('#holoFood').style.opacity=made?1:.5;
+  $('#holoFood').src=made?LA+'food_'+f.k+'.png':AS+'ui/icon_lock.svg';$('#holoFood').style.opacity=made?1:.5;
   $('#holoName').textContent=made?f.n:'？？？';
   $('#holoIng').innerHTML=f.ing.map(k=>`<div>${made?ingImg(k):''}</div>`).join('');
   $('#holoType').textContent=`${TYPEN[f.t]}麵粉・第 ${f.tier+1} 階段`;
