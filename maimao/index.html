@@ -773,6 +773,73 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pbPage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(90deg,#fffdf6 80%,#efe6d2)!important}
 .pbPage.R{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(270deg,#fffdf6 80%,#efe6d2)!important}
 @media (prefers-reduced-motion:reduce){.pl,.pl.up{transition:opacity .2s!important}}
+/* ===== 立體書：真書的弧度與光影 =====
+   書頁在中縫處向下彎進書脊（兩段折面），左上方主光：中縫陰影、書頁隆起處亮帶、外緣微暗；
+   前緣露出一疊書頁厚度，封面墊在下面並在桌上投出暖色陰影 */
+.pbPage.L{width:456px}
+.pbPage.R{left:544px;width:456px}
+.pbGutter{display:none}
+.pbGround{-webkit-mask:linear-gradient(90deg,#000 444px,transparent 444px 532px,#000 532px);mask:linear-gradient(90deg,#000 444px,transparent 444px 532px,#000 532px)}
+/* ===== 立體書 v2：參考圖的「展開的厚書」 =====
+   整本書縮小一點看得到書緣；書頁外緣微微翹起、中縫下凹；
+   下面一疊書頁像扇子往外往下攤開，最底是封面；暖色光從書頁中間透出來 */
+.pbView{transform:scale(.86);transform-origin:50% 100%}
+.pbGlow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(255,236,190,.75),rgba(255,226,170,.25) 55%,transparent 75%),
+             radial-gradient(ellipse 80% 70% at 50% 40%,transparent 55%,rgba(110,70,40,.16))}
+.pbEdge{display:none}
+.pbBook::before{display:none!important}
+.pbPage.L{left:62px;width:394px}
+.pbPage.R{width:394px}
+.pbGround{-webkit-mask:linear-gradient(90deg,transparent 50px,#000 50px 444px,transparent 444px 532px,#000 532px 926px,transparent 926px);
+          mask:linear-gradient(90deg,transparent 50px,#000 50px 444px,transparent 444px 532px,#000 532px 926px,transparent 926px)}
+.pbLip{position:absolute;top:0;width:63px;height:378px;--gb:linear-gradient(180deg,transparent 150px,color-mix(in srgb,var(--pbgr,#d9b27a) 85%,#fffdf6) 150px 366px,transparent 366px)}
+.pbLip.L{left:0;border-radius:14px 0 0 14px;transform-origin:100% 50%;transform:rotateY(16deg);
+  background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.08)),var(--gb),#fffdf6;box-shadow:inset 2px 0 0 #f1e3c2}
+.pbLip.R{left:938px;border-radius:0 14px 14px 0;transform-origin:0 50%;transform:rotateY(-16deg);
+  background:linear-gradient(270deg,rgba(110,70,35,.16),rgba(110,70,35,.04)),var(--gb),#fffdf6;box-shadow:inset -2px 0 0 #e6d4ae}
+/* 往下攤開的書頁 */
+.pbFan{position:absolute;top:calc(var(--k)*1px);height:calc(378px - var(--k)*2px);width:calc(500px + var(--k)*13px);
+  background:linear-gradient(90deg,var(--fa),var(--fb));box-shadow:inset 0 0 0 1.5px rgba(150,110,60,.35),inset 0 -3px 0 rgba(200,160,90,.35)}
+.pbFan.L{right:500px;border-radius:16px 0 0 16px;transform-origin:100% 50%;transform:translateZ(calc(-13px - var(--k)*3px)) rotateY(calc(var(--k)*-3.2deg));
+  --fa:hsl(42 50% calc(93% - var(--k)*4%));--fb:hsl(38 38% calc(80% - var(--k)*5%))}
+.pbFan.R{left:500px;border-radius:0 16px 16px 0;transform-origin:0 50%;transform:translateZ(calc(-13px - var(--k)*3px)) rotateY(calc(var(--k)*3.2deg));
+  --fa:hsl(38 36% calc(76% - var(--k)*5%));--fb:hsl(42 45% calc(88% - var(--k)*4%))}
+.pbCov{position:absolute;top:-8px;height:394px;width:572px;background:var(--pbcover,#c0603a);
+  box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 8px rgba(255,220,160,.35)}
+.pbCov.L{right:500px;border-radius:20px 0 0 20px;transform-origin:100% 50%;transform:translateZ(-30px) rotateY(-17deg);filter:brightness(1.05)}
+.pbCov.R{left:500px;border-radius:0 20px 20px 0;transform-origin:0 50%;transform:translateZ(-30px) rotateY(17deg);filter:brightness(.88)}
+/* 對話白板：換成使用者的白板圖（assets/popup/board.png，542×388） */
+.wb{background:url(assets/popup/board.png) 0 0/100% 100% no-repeat}
+.wbLeg{display:none}
+.wbFrame{left:48px;right:auto;width:449px;top:27px;height:215px;background:none;border-radius:0}
+.wbSurf{inset:0;background:none}
+.wbTray{top:243px;height:58px;background:none;border-radius:0}
+.wbTray .pbArr{border-color:#fff6e3;color:#fff6e3}
+.wbTray #pbNextB.go{color:#2b2d42}
+.pbCurl,.pbCurl>i{position:absolute;top:0;height:378px;transform-style:preserve-3d;
+  --gb:linear-gradient(180deg,transparent 150px,color-mix(in srgb,var(--pbgr,#d9b27a) 85%,#fffdf6) 150px 366px,transparent 366px)}
+.pbCurl{width:29px}
+.pbCurl>i{width:19px}
+.pbCurl.L{left:456px;transform-origin:0 50%;transform:rotateY(9deg);
+  background:linear-gradient(90deg,rgba(110,70,35,.08),rgba(110,70,35,.17)),var(--gb),#fffdf6}
+.pbCurl.L>i{left:28.6px;transform-origin:0 50%;transform:rotateY(22deg);
+  background:linear-gradient(90deg,rgba(110,70,35,.17),rgba(90,55,25,.36) 70%,rgba(60,35,15,.55)),var(--gb),#fffdf6}
+.pbCurl.R{left:515px;transform-origin:100% 50%;transform:rotateY(-9deg);
+  background:linear-gradient(270deg,rgba(110,70,35,.12),rgba(110,70,35,.2)),var(--gb),#fffdf6}
+.pbCurl.R>i{right:28.6px;transform-origin:100% 50%;transform:rotateY(-22deg);
+  background:linear-gradient(270deg,rgba(110,70,35,.2),rgba(90,55,25,.34) 70%,rgba(60,35,15,.5)),var(--gb),#fffdf6}
+.pbShade{position:absolute;inset:0;border-radius:14px;pointer-events:none;transform:translateZ(.7px);
+  background:
+   linear-gradient(180deg,rgba(255,250,235,.10),transparent 35%,rgba(120,80,40,.06)),
+   linear-gradient(90deg,rgba(110,70,35,.14) 0,rgba(110,70,35,.04) 5%,transparent 14%,transparent 30%,rgba(255,255,255,.22) 40%,rgba(255,255,255,.10) 43.5%,rgba(110,70,35,.08) 45.6%,transparent 45.6% 54.4%,rgba(110,70,35,.12) 54.4%,rgba(110,70,35,.03) 58%,rgba(255,255,255,.08) 63%,transparent 76%,rgba(110,70,35,.08) 95%,rgba(110,70,35,.16) 100%)}
+.pbEdge{position:absolute;top:378px;height:14px;transform-origin:50% 0;transform:rotateX(-90deg);
+  background:linear-gradient(180deg,rgba(80,50,25,0),rgba(80,50,25,.18)),repeating-linear-gradient(180deg,#f7efdd 0 1.6px,#d8c8a6 1.6px 2.4px)}
+.pbEdge.L{left:6px;width:450px;border-radius:0 0 0 10px}
+.pbEdge.R{left:544px;width:450px;border-radius:0 0 10px 0}
+.pbBook::before{inset:-10px -12px -20px!important;transform:translateZ(-15px)!important;
+  box-shadow:0 0 0 3px var(--ink),0 0 0 9px rgba(120,70,35,.10),0 24px 30px 4px rgba(110,62,28,.30)!important}
+
 
 #fDim{position:absolute;top:0;width:956px;height:440px;background:rgba(35,25,20,.55);opacity:0;pointer-events:none;z-index:40;transition:opacity .35s}
 #fDim.on{opacity:1;pointer-events:auto}
@@ -827,9 +894,9 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 
 <!-- 季節標題 -->
 <section class="scr" id="season">
-  <div class="pbDesk"></div>
+  <div class="pbDesk"></div><div class="pbGlow"></div>
   <div class="pbView" id="pbView"><div class="pbBook" id="pbBook">
-    <div class="pbPage L"></div><div class="pbPage R"></div><div class="pbGround" id="pbGround"></div><div class="pbGutter"></div>
+    <div class="pbPage L"></div><div class="pbPage R"></div><div class="pbGround" id="pbGround"></div><div class="pbGutter"></div><div class="pbCurl L"><i></i></div><div class="pbCurl R"><i></i></div><div class="pbShade"></div><div class="pbEdge L"></div><div class="pbEdge R"></div><div class="pbLip L"></div><div class="pbLip R"></div><div class="pbFan L" style="--k:1"></div><div class="pbFan R" style="--k:1"></div><div class="pbFan L" style="--k:2"></div><div class="pbFan R" style="--k:2"></div><div class="pbFan L" style="--k:3"></div><div class="pbFan R" style="--k:3"></div><div class="pbFan L" style="--k:4"></div><div class="pbFan R" style="--k:4"></div><div class="pbCov L"></div><div class="pbCov R"></div>
     <div id="pbLayers"></div>
     <div class="pbCover" id="pbCover"><div class="pcF" id="pbCoverF"></div><div class="pcB"></div></div>
     <div class="pbLeaf" id="pbLeaf"><div class="lfF"></div><div class="lfB"></div></div>
@@ -1378,13 +1445,13 @@ function popBook(theme,onEnd){
   $('#pbLayers').innerHTML='';
   const im=(f,a='')=>`<img src="${POP}${f}" alt="${a}" draggable="false">`;
   // 第 1 跨頁：季節場景（樹、地面、田、前排作物、小麥）
-  PB.sc=[pbLayer('scTrees',0,238,1000,330,im(`scene_${T.scene||theme}_trees.svg`)),
+  PB.sc=[pbLayer('scTrees',9.6,238,981,388.3,im(`scene_${T.scene||theme}_trees.svg`)),
          pbLayer('scGround',0,250,1000,84,im(`scene_${T.scene||theme}_ground.svg`)),
          pbLayer('scField',428,300,404,140,im(`scene_${T.scene||theme}_field.svg`)),
          pbLayer('scMai',196,330,150,228,im('../characters/mai_farm.png','小麥')),
          pbLayer('scCrop',470,360,312,70,im(`scene_${T.scene||theme}_crop.svg`))];
   // 第 2 跨頁：白板對話（白板、兩側角色、對話框）
-  PB.board=pbLayer('wbl',232,250,542,330,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
+  PB.board=pbLayer('wbl',232,250,542,388,`<div class="wb"><div class="wbLeg l"></div><div class="wbLeg r"></div><div class="wbFrame"><div class="wbSurf"><div class="wbCont" id="wbCont"></div></div></div>
      <div class="wbTray"><button class="pbArr" data-act="pbPrev" aria-label="上一頁">←</button><div id="pbDots"></div><button class="pbArr" data-act="pbNext" id="pbNextB" aria-label="下一頁">→</button></div></div>`);
   PB.yong=pbLayer('yong',30,470,270,262,im('talk_yong.png','阿勇伯'));
   PB.mai=pbLayer('mai',700,470,270,262,im('talk_mai.png','小麥'));
@@ -1394,14 +1461,14 @@ function popBook(theme,onEnd){
     return `<button class="pbDot" data-pbdot="${i}" aria-label="第${i+1}頁 ${lb}" title="${lb}"></button>`}).join('');
   const cov=$('#pbCover');cov.style.display='block';cov.getAnimations().forEach(a=>a.cancel());
   const leaf=$('#pbLeaf');leaf.style.display='none';leaf.getAnimations().forEach(a=>a.cancel());
-  $('.pbPage.L').style.opacity=0;const bk=$('#pbBook');bk.getAnimations().forEach(a=>a.cancel());bk.style.transform='';
+  document.querySelectorAll('.pbPage.L,.pbCurl.L,.pbLip.L').forEach(e=>e.style.opacity=0);$('#pbView').style.cssText='';const bk=$('#pbBook');bk.getAnimations().forEach(a=>a.cancel());bk.style.transform='';
   $('#season .pbSkip').style.transition='';$('#season .pbSkip').style.opacity=1;$('#season .pbHint').style.cssText='';$('#season .pbHint').classList.remove('on');
   show('season');
   bk.animate([{transform:'translateY(60px) rotateX(58deg) scale(.86)',opacity:0},{transform:'translateY(-8px) rotateX(58deg) scale(1.02)',opacity:1,offset:.7},{transform:'rotateX(58deg)'}],{duration:RM?1:520,easing:'ease-out'});
   setTimeout(()=>{   // 封面翻開
     paperFlap(.95,true);
     cov.animate([{transform:'translateZ(3px) rotateY(0deg)'},{transform:'translateZ(60px) rotateY(-90deg)',offset:.5},{transform:'translateZ(3px) rotateY(-180deg)'}],{duration:RM?1:760,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{cov.style.display='none'};
-    setTimeout(()=>{$('.pbPage.L').style.opacity=1},RM?0:380);
+    setTimeout(()=>{document.querySelectorAll('.pbPage.L,.pbCurl.L,.pbLip.L').forEach(e=>e.style.opacity=1)},RM?0:380);
     setTimeout(()=>pbUp(PB.sc,75,()=>{   // 場景彈起 → 提示翻頁（3.5 秒後自動翻）
       if(!PB)return;PB.busy=false;$('#season .pbHint').classList.add('on');
       PB.auto=setTimeout(()=>{if(PB&&PB.stage==='scene')pbFlip()},RM?600:3500)}),RM?0:700);
@@ -1451,7 +1518,7 @@ function pbEnd(){
   const all=[PB.bub,PB.mai,PB.yong,PB.board,...[...PB.sc].reverse()];
   pbDown(all,60);[0,1,2].forEach(k=>setTimeout(()=>beep(600-k*120,.05,'triangle'),k*90));
   setTimeout(()=>{   // 書本躺平、放大 → 回到平面
-    const bk=$('#pbBook');const FLAT='translateY(28px) rotateX(0deg) scale(1.2)';
+    const bk=$('#pbBook');const FLAT='translateY(28px) rotateX(0deg) scale(1.2)';const pv=$('#pbView');pv.style.transition='transform .7s cubic-bezier(.5,0,.3,1)';pv.style.transform='none';
     bk.animate([{transform:'rotateX(58deg)'},{transform:'translateY(28px) rotateX(0deg) scale(1.08)',offset:.7},{transform:FLAT}],{duration:RM?1:700,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{bk.style.transform=FLAT};
     $$('#season .pbSkip,#season .pbHint').forEach(e=>{e.style.transition='opacity .25s';e.style.opacity=0});
     setTimeout(()=>{bk.style.transform=FLAT;const f=PB.onEnd;PB=null;f&&f()},RM?0:740);
