@@ -867,6 +867,14 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pbCurl.L>i>b{clip-path:polygon(0 0,100% 0,100% 5.7px,0 15.5px)}
 .pbCurl.R>b{clip-path:polygon(0 0,100% 0,100% 20.0px,0 15.5px)}
 .pbCurl.R>i>b{clip-path:polygon(0 0,100% 0,100% 15.5px,0 5.7px)}
+/* v5：使用者說皺褶很怪 → 書頁改回一整片平的，拿掉中縫陰影和折面；保留書頁厚度和硬殼封面 */
+.pbLip,.pbCurl,.pbShade{display:none!important}
+.pbPage.L{left:0!important;width:500px!important}
+.pbPage.R{left:500px!important;width:500px!important}
+.pbGround{-webkit-mask:none!important;mask:none!important}
+.pbGutter{display:block!important;left:499px;width:2px;background:rgba(180,160,120,.45)}
+.pbEdge.L{left:4px!important;width:496px!important;border-radius:0 0 0 10px!important}
+.pbEdge.R{left:500px!important;width:496px!important;border-radius:0 0 10px 0!important}
 .pbCurl,.pbCurl>i{position:absolute;top:0;height:378px;transform-style:preserve-3d;
   --gb:linear-gradient(180deg,transparent 150px,color-mix(in srgb,var(--pbgr,#d9b27a) 85%,#fffdf6) 150px 366px,transparent 366px)}
 .pbCurl{width:29px}
