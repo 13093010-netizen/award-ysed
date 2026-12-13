@@ -709,6 +709,39 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #resBook{position:absolute;left:812px;top:252px;width:110px;height:170px;background:none;border:none}
 #resBook img{width:110px;height:138px;object-fit:contain;border:4px solid #fff;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(90,40,20,.25)}
 #resBook span{display:block;margin-top:6px;font-size:20px;color:#5c3d2e;text-align:center}
+
+/* ===== 第一關 Frame_32 ===== */
+.btn.blue{background:linear-gradient(#8fdcf8,#4cb8ec)!important;border:3px solid #fff!important;color:#fff!important;text-shadow:0 1px 2px rgba(20,80,140,.45)!important;-webkit-text-stroke:0!important;box-shadow:inset 0 -4px 0 rgba(30,120,190,.45),0 4px 8px rgba(30,90,140,.28)!important}
+.btn.blue::before{background:radial-gradient(circle at 8% 50%,rgba(255,255,255,.85) 0 7%,transparent 8%),linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0))!important;left:4%!important;right:4%!important;top:8%!important;height:40%!important}
+#seasonCard{position:absolute;inset:0;z-index:60;display:none;place-items:center;background:#eedc6e;cursor:pointer}
+#seasonCard.on{display:grid;animation:scIn .35s ease-out}
+#seasonCard.out{animation:scOut .4s ease-in forwards}
+#seasonCard b{font-size:96px;font-weight:500;color:#1f1a14;letter-spacing:6px}
+#seasonCard img{position:absolute;left:560px;top:250px;width:100px;transform:rotate(-12deg);animation:tTr 1.4s ease-in-out infinite}
+#seasonCard[data-s=winter]{background:#b3ebf5}#seasonCard[data-s=spring]{background:#fde8ee}#seasonCard[data-s=latespring]{background:#dff0c4}
+@keyframes scIn{from{opacity:0}}@keyframes scOut{to{opacity:0}}
+@keyframes tTr{50%{transform:rotate(-12deg) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#seasonCard.on,#seasonCard.out,#seasonCard img{animation:none}}
+#warn{--wb:#f4b3a6;--ws:#f8c8bd;--wd:#e8553e;background-color:var(--wb)!important;background-image:radial-gradient(ellipse 17px 36px at 50% 50%,var(--ws) 96%,transparent 100%),radial-gradient(ellipse 17px 36px at 50% 50%,var(--ws) 96%,transparent 100%)!important;background-size:84px 104px!important;background-position:0 0,42px 52px!important}
+#warn[data-s=winter]{--wb:#72c1ea;--ws:#8ccff0;--wd:#3f6fd1}
+#warn[data-s=spring]{--wb:#a6d26a;--ws:#badf85;--wd:#e8553e}
+#warn[data-s=rain],#warn[data-s=summer]{--wb:#8fb7d6;--ws:#a3c6e0;--wd:#3f6fd1}
+#wCard{position:absolute;left:228px;top:52px;width:500px;height:262px;background:#fbe9dd;border-radius:22px;box-shadow:0 4px 10px rgba(80,40,30,.18)}
+#wCard::before{content:'';position:absolute;inset:10px;border:4px dashed var(--wd);border-radius:16px;pointer-events:none}
+#wCard::after{content:'';position:absolute;right:-30px;bottom:26px;border:16px solid transparent;border-left:40px solid #fbe9dd;transform:rotate(18deg)}
+.wTag{position:absolute;left:-22px;top:8px;transform:rotate(-24deg);background:#8ec8ec;color:#8a1f1f;font-size:16px;font-weight:900;padding:4px 18px;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.15);letter-spacing:3px}
+#warn .wT{position:absolute!important;left:0!important;right:0!important;top:62px!important;text-align:center;font-size:44px!important;color:#5c3d2e!important;transform:none!important}
+#warn .wS{position:absolute!important;left:20px!important;right:20px!important;top:150px!important;text-align:center;color:#5c3d2e!important;transform:none!important}
+#select{background-color:#e0b07c!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23e9c294'%3E%3Ccircle cx='22' cy='22' r='7'/%3E%3Ccircle cx='22' cy='10' r='6'/%3E%3Ccircle cx='33' cy='22' r='6'/%3E%3Ccircle cx='22' cy='34' r='6'/%3E%3Ccircle cx='11' cy='22' r='6'/%3E%3Ccircle cx='67' cy='67' r='6'/%3E%3Ccircle cx='67' cy='56' r='5'/%3E%3Ccircle cx='77' cy='67' r='5'/%3E%3Ccircle cx='67' cy='78' r='5'/%3E%3Ccircle cx='57' cy='67' r='5'/%3E%3C/g%3E%3C/svg%3E")!important}
+#select .chev svg{display:none}
+#select .chev::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'%3E%3Cpath d='M33 4 L6 26 L33 48 Q37 50 37 45 V7 Q37 2 33 4Z' fill='%23f9b65a' stroke='%237a4a1e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#select .chev[data-act=nextC]::before{transform:scaleX(-1)}
+#cSay{background:#fff!important;border:3px solid #fff!important;border-radius:12px!important;box-shadow:0 2px 6px rgba(80,40,20,.2)!important}
+#battle,#clear{background:#a6c977!important}
+#clear .clrT{position:absolute!important;left:228px!important;top:52px!important;width:440px!important;height:170px!important;display:grid!important;place-items:center;background:#fff!important;border:5px solid #eee8de;border-radius:22px;box-shadow:0 4px 10px rgba(40,70,20,.2);font-size:36px!important;line-height:1.35;color:#3a3330!important;text-align:center;transform:none!important}
+#clear .clrT::after{content:'';position:absolute;right:-34px;bottom:18px;border:16px solid transparent;border-left:40px solid #fff;transform:rotate(18deg)}
+#match{background:#a9e2f3!important}
+#match .board{background:#ead5b3!important;border:4px solid #fff!important;box-shadow:0 0 0 3px #8a6a4a,0 6px 12px rgba(40,70,90,.25)!important}
 </style>
 </head>
 <body>
@@ -781,15 +814,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 </section>
 
 <!-- 危機警告 -->
+<div id="seasonCard" aria-live="polite"><b id="scName"></b><img src="assets/map/truck_art.png" alt="" draggable="false"></div>
 <section class="scr" id="warn">
-  <img class="tapeI" src="assets/warn/tape_warning.svg" alt="" style="left:-60px;top:250px;width:640px;transform:rotate(24deg)">
-  <img class="tapeI" src="assets/warn/tape_danger.svg" alt="" style="left:360px;top:250px;width:700px;transform:rotate(-24deg)">
-  <img class="tapeI" src="assets/warn/tape_danger.svg" alt="" style="left:220px;top:400px;width:300px;height:44px;transform:rotate(-12deg)">
-  <div class="a" style="left:690px;top:190px;width:230px;height:270px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
-  <div class="bubble" id="wBub">麥鬧啊</div>
-  <img class="siren" src="assets/warn/siren.svg" alt="">
-  <div class="wT" id="wT"></div><div class="wS" id="wS"></div>
-  <button class="btn cta" style="left:332px;top:341px;width:258px;height:60px;font-size:20px" id="wGo">GO</button>
+  <div id="wCard"><span class="wTag">麥鬧啊</span><div class="wT" id="wT"></div><div class="wS" id="wS"></div></div>
+  <button class="btn blue" style="left:353px;top:350px;width:250px;height:56px;font-size:21px" id="wGo">GO</button>
   <button class="ib" style="left:76px;top:38px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button class="ib" style="left:838px;top:38px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
 </section>
@@ -843,7 +871,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="ib" style="left:53px;top:62px" data-act="pause" aria-label="返回上頁"><img class="ico" src="assets/ui/icon_back.svg" alt="" draggable="false">返回上頁</button>
   <button class="ib" style="left:836px;top:44px" data-act="pause" aria-label="暫停遊戲"><img class="ico" src="assets/ui/icon_pause.svg" alt="" draggable="false">暫停遊戲</button>
   <div class="clrT">太好了危機解除<br>謝謝你們～</div>
-  <button class="btn cta" style="left:400px;top:264px;width:182px;height:60px;font-size:20px" id="clrGo">迎接冬天</button>
+  <button class="btn blue" style="left:388px;top:276px;width:190px;height:54px;font-size:20px" id="clrGo">迎接冬天</button>
   <div class="clrRow" id="clrRow"></div>
   <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
 </section>
@@ -1392,14 +1420,14 @@ $('#pbLayers').addEventListener('click',e=>{const d=e.target.closest('[data-pbdo
 /* ===== 第一關 ===== */
 const TOOLS={hoe:{f:'tool_hoe',n:'鋤頭'},seed:{f:'tool_seed',n:'麥種'},water:{f:'tool_water',n:'澆水'},hand:{f:'tool_glove',n:'拔草'},fert:{f:'tool_fertilizer',n:'有機肥'},sickle:{f:'tool_sickle',n:'收割'}};
 const SEASONS=[
- {n:'秋',nm:'秋天',k:'autumn',bg:'#f5ebcf',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
+ {n:'秋',nm:'秋天',k:'autumn',bg:'#f3e9b8',start:0,limit:40,tools:['hoe','seed','water'],sub:'播種的季節',
   pre:[{tool:'hoe',from:0,to:1,txt:'用<b>鋤頭</b>翻土'},{tool:'seed',from:1,to:2,txt:'撒下<b>麥種</b>'},{tool:'water',from:2,to:3,txt:'<b>澆水</b>讓種子發芽'}],
   fact:'台灣的小麥大多在 11 月左右播種，大約 120～130 天就能收成。翻土讓土壤鬆軟透氣，種子才容易發芽、扎根。',crisis:{kind:'battle',key:'autumn'}},
- {n:'冬',nm:'冬天',k:'winter',bg:'#d4f5f0',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗的季節',
+ {n:'冬',nm:'冬天',k:'winter',bg:'#b8ecf5',start:4,limit:25,tools:['hand','water','hoe'],weeds:4,sub:'分蘗的季節',
   pre:[{tool:'hand',weed:1,txt:'快把<b>雜草</b>拔掉'}],fact:'分蘗期麥苗基部會長出分枝，分蘗越多麥穗越多；雜草會跟小麥搶水、搶養分和陽光，要記得除草。',crisis:{kind:'match',key:'winter'}},
  {n:'早春',nm:'早春',k:'spring',bg:'#fde4ea',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節抽穗的季節',
   pre:[{tool:'fert',from:5,to:6,txt:'給麥子<b>有機肥</b>'}],fact:'拔節期莖一節節長高，最需要養分，所以要施有機肥；天氣溫暖潮濕，也最容易有蚜蟲和白粉病。',crisis:{kind:'battle',key:'spring'}},
- {n:'晚春',nm:'晚春',k:'latespring',bg:'#eef5d6',start:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
+ {n:'晚春',nm:'晚春',k:'latespring',bg:'#e4f1cf',start:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
   pre:[],post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！台灣天氣比較暖，小麥大約 3 月就收割，剛好趕在春雨季和下一期稻作之前。',crisis:{kind:'match',key:'rain'}}
 ];
 const NEXT=['迎接冬天','迎接早春','迎接晚春','前往工廠'];
@@ -1412,8 +1440,11 @@ function startLevel(){
 }
 function seasonIntro(){
   const S=SEASONS[G.season];save.season=G.season;store();savePoint(`第一關：${S.nm}`);
-  popBook(S.k,()=>{if(G)beginSeason()});
+  showSeasonCard(S,()=>popBook(S.k,()=>{if(G)beginSeason()}));
 }
+// 季節標題卡：大字季節名＋小貨車，1.5 秒或點一下後進立體書
+function showSeasonCard(S,next){const c=$('#seasonCard');c.dataset.s=S.k;$('#scName').textContent=S.nm;c.classList.remove('out');c.classList.add('on');beep(660,.1,'triangle');setTimeout(()=>beep(880,.12,'triangle'),140);
+  let done=false;const go=()=>{if(done)return;done=true;clearTimeout(t);c.onclick=null;c.classList.add('out');setTimeout(()=>{c.classList.remove('on','out')},420);next()};const t=setTimeout(go,1500);c.onclick=go}
 function beginSeason(){
   const S=SEASONS[G.season];
   $('#game').style.background=S.bg;
@@ -1473,7 +1504,7 @@ const WARN={autumn:['鬧鳥災了','我的小麥要被鳥吃光了','趕走惡�
 function triggerCrisis(){
   const c=SEASONS[G.season].crisis,w=WARN[c.key];
   $('#field').className=c.key==='winter'?'frost':c.key==='summer'?'dry':c.key==='rain'?'rain':'';
-  $('#wT').textContent=w[0];$('#wS').textContent=w[1];$('#wS').style.fontSize=w[1].length>12?'26px':'32px';$('#wGo').textContent=w[2];
+  $('#wT').textContent=w[0];$('#wS').textContent=w[1];$('#wS').style.fontSize=w[1].length>12?'19px':'23px';$('#warn').dataset.s=c.key;$('#wGo').textContent=w[2];
   show('warn');beep(880,.15,'sawtooth');setTimeout(()=>beep(660,.15,'sawtooth'),180);buzz([60,60,60]);
   $('#wGo').onclick=()=>{beep(620,.08);c.kind==='battle'?openSelect(c.key):openMatch(c.key)};
 }
@@ -2140,7 +2171,7 @@ const ACT={
 };
 
 (function(){const w=$('#tPart');if(!w)return;let h='';for(let i=0;i<26;i++){const husk=i%6===0,d=(10+Math.random()*12).toFixed(1);h+=`<span class="pt${husk?' husk':''}" style="--d:${d}s;--dl:-${(Math.random()*d).toFixed(1)}s;--y:${(40+Math.random()*380).toFixed(0)}px;--z:${(3+Math.random()*6).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)}"><i></i></span>`}w.innerHTML=h})();
-window.__lab={showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
+window.__lab={get G(){return G},showRes,runQuiz,giveStamp,quizList,get QZ(){return QZ},get FOODS(){return FOODS},popBook,savePoint,get slots(){return slots},get LB(){return LB},renderLab,startLab,ACT,ING_ORDER,get save(){return save}}; // 測試用
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a){beep(560,.05);buzz(12);a()}});
 // 左右滑動切換角色
 let sx=null;$('#select').addEventListener('pointerdown',e=>{if(e.target.closest('.info,button'))return;sx=e.clientX});
