@@ -678,7 +678,10 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #bookBtn img{left:0!important;top:0!important;width:92px!important;height:116px!important;object-fit:contain;border:4px solid #fff;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(90,40,20,.25)}
 #bookBtn span{left:-14px!important;right:-14px;top:126px!important;text-align:center;font-size:20px!important;font-weight:500!important;color:#5c3d2e!important}
 #rBubble{left:768px!important;top:132px!important;width:170px!important;height:166px!important;background:#8f505a!important;border:4px solid #fbe9df!important;border-radius:26px!important;grid-template:repeat(2,54px)/repeat(2,54px)!important;gap:10px 12px!important}
-#rBubble::after{border-right-color:#fbe9df!important}
+/* 對話框尾巴：照 Frame_34 放在框外左下、指向烤箱，米色描邊＋酒紅色內裡 */
+#rBubble::before,#rBubble::after{content:'';position:absolute;transform:none!important;border-style:solid!important;width:0;height:0;pointer-events:none}
+#rBubble::before{left:-29px!important;bottom:30px!important;border-width:15px 29px 15px 0!important;border-color:transparent #fbe9df transparent transparent!important}
+#rBubble::after{left:-20px!important;bottom:34px!important;border-width:11px 22px 11px 0!important;border-color:transparent #8f505a transparent transparent!important}
 #rBubble .rs{background:#fbe5cf!important;border:none!important;border-radius:6px!important}
 #rBubble .rs img{width:46px;height:46px;object-fit:contain}
 .ltray{left:0!important;top:340px!important;width:956px!important;height:120px!important;border-radius:26px 26px 0 0!important;background:#f08a76!important;box-shadow:0 -10px 0 #7a2f3a}
@@ -1856,39 +1859,39 @@ const LBLK=[[8,353,74,70],[112,353,74,70],[217,353,74,70],[664,367,74,58],[769,3
 function stationHTML(){
  const s=[];
  // 1 下麥・篩選
- s[0]=`${im('station1_bg.svg',0,0,956,440)}${im('hopper.svg',0,75,302,280,'','hopper')}${[72,228,383,548,705,878].map(x=>rolI(x,383)).join('')}
-  <div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('post.svg',748,220,45,220)}${im('magnifier.svg',602,214,110,134,'','mag','transition:filter .3s')}</div>
+ s[0]=`${im('st1_art.jpg',0,0,956,440)}<div id="hopper"></div>
+  <div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('magnifier.svg',602,214,110,134,'','mag','transition:filter .3s')}</div>
   ${pkb('下麥',176,14)}${pkb('篩選',548,162)}
   <div class="wc" id="wSwitch" style="left:275px;top:25px;width:160px;height:160px"><img id="swImg" src="${FA}switch_off.svg" alt="" draggable="false" style="width:160px;height:160px;pointer-events:none"></div>
   <div class="wl" style="left:318px;top:194px">啟動機器</div>
   <div class="wl" style="left:798px;top:16px">把石頭挑走</div>
   <div class="wc" id="wStone" style="left:772px;top:48px;width:156px;height:156px;overflow:hidden"><img src="${FA}stone_pile.svg" alt="" draggable="false" style="position:absolute;inset:0;width:156px;height:156px;pointer-events:none"></div>`;
  // 2 潤麥
- s[1]=`${im('station2_bg.svg',0,0,956,440)}${[[72,383],[160,342],[240,243],[318,152]].map(([x,y])=>rolI(x,y)).join('')}${blkI([[758,362,72,60],[862,362,72,60]])}
+ s[1]=`${im('st2_art.jpg',0,0,956,440)}
   <svg width="956" height="440" style="position:absolute;left:0;top:0;z-index:4;pointer-events:none"><rect id="water" x="418" y="345" width="260" height="15" fill="#c6f1fb" opacity=".75"/></svg>
   <div id="drops" style="position:absolute;left:540px;top:205px;width:30px;height:150px;z-index:4;pointer-events:none"></div>
   ${pkb('潤麥',388,38)}
   <div class="wl" style="left:752px;top:28px">轉動水龍頭開關</div>
   <div class="wc" id="wValve" style="left:575px;top:15px;width:160px;height:160px"><svg width="160" height="160" style="position:absolute;inset:0;pointer-events:none"><circle cx="80" cy="80" r="66" fill="none" stroke="#f1dede" stroke-width="6"/><circle id="vProg" cx="80" cy="80" r="66" fill="none" stroke="#7fd3a8" stroke-width="6" stroke-dasharray="0 999" transform="rotate(-90 80 80)"/><path d="M134 54 q12 22 2 46" stroke="#000" stroke-width="1.5" fill="none"/><path d="M136 100 l-6 -6 M136 100 l3 -8" stroke="#000" stroke-width="1.5"/></svg><img id="valveG" src="${FA}valve.svg" alt="" draggable="false" style="position:absolute;inset:0;width:160px;height:160px;transform-origin:80px 80px;pointer-events:none"></div>`;
  // 3 研磨
- s[2]=`${im('station3_bg.svg',0,0,956,440)}${blkI([[40,45,74,72],[145,45,74,72],[647,353,74,70],[752,353,74,70],[857,353,74,70]])}
-  <div id="grinder" style="position:absolute;left:0;top:0;width:956px;height:440px;pointer-events:none">${im('grinder.svg',207,39,395,401)}${im('needle.svg',399,208,12,70,'','needle','transform-origin:6px 60px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)')}</div>
+ s[2]=`${im('st3_art.jpg',0,0,956,440)}
+  <div id="grinder" style="position:absolute;left:0;top:0;width:956px;height:440px;pointer-events:none">${im('needle.svg',399,208,12,70,'','needle','transform-origin:6px 60px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)')}</div>
   ${pkb('研磨',218,86)}
   <div class="wl" style="left:745px;top:70px">在紅色範圍點選</div>
   <div class="wc" id="wGrind" style="left:580px;top:30px;width:160px;height:160px"><svg width="160" height="160"><text x="46" y="62" font-size="22" text-anchor="middle">↑</text><text x="46" y="122" font-size="22" text-anchor="middle">↓</text><rect x="66" y="25" width="30" height="110" fill="${GR}"/><rect id="gZone" x="66" y="62" width="30" height="34" fill="#f08585"/><path id="gPtr" d="M42 0 L56 -8 L56 8Z" fill="#999"/></svg></div>`;
  // 4 麥篩
- s[3]=`${im('station4_bg.svg',0,0,956,440)}${blkI(LBLK)}<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('sieve_plate.svg',415,213,247,30,'','sieve')}</div>
+ s[3]=`${im('st4_art.jpg',0,0,956,440)}<div style="position:absolute;inset:0;z-index:4;pointer-events:none">${im('sieve_art.png',311.5,202.5,297.5,24,'','sieve')}</div>
   ${pkb('麥篩',332,133)}
   <div class="wl" style="left:600px;top:32px">推動紅色搖桿讓篩麥器左右搖晃</div>
   <div class="wc" id="wStick" style="left:682px;top:65px;width:150px;height:150px"><img src="${FA}joystick_base.svg" alt="" draggable="false" style="position:absolute;left:38px;top:38px;width:74px;height:74px;pointer-events:none"><img id="knobG" src="${FA}joystick_knob.svg" alt="" draggable="false" style="position:absolute;left:57px;top:44px;width:36px;height:50px;pointer-events:none"><svg width="150" height="150" style="position:absolute;inset:0;pointer-events:none"><rect x="25" y="126" width="100" height="8" rx="4" fill="#eee"/><rect id="sProg" x="25" y="126" width="0" height="8" rx="4" fill="#7fd3a8"/></svg></div>`;
  // 5 調配
- s[4]=`${im('station5_bg.svg',0,0,956,440)}${blkI(LBLK)}
+ s[4]=`${im('st5_art.jpg',0,0,956,440)}
   ${pkb('調配',332,133)}
   <div class="wl" style="left:648px;top:30px">移動滑桿選擇調配低中高麵粉</div>
   <div class="orderCard" id="order" style="left:40px;top:150px;width:240px"></div>
   <div class="wc" id="wMix" style="left:682px;top:65px;width:150px;height:150px"><svg width="150" height="150"><text x="42" y="58" font-size="17" text-anchor="middle">低</text><text x="75" y="58" font-size="17" text-anchor="middle">中</text><text x="108" y="58" font-size="17" text-anchor="middle">高</text><rect x="27" y="68" width="32" height="16" rx="8" fill="#ffd6d6"/><rect x="59" y="68" width="32" height="16" fill="#fff59d"/><rect x="91" y="68" width="32" height="16" rx="8" fill="#c8f7d3"/><circle id="mixKnob" cx="38" cy="76" r="11" fill="#fff" stroke="#888" stroke-width="1.5"/></svg></div>`;
  // 6 分裝
- s[5]=`${im('station6_bg.svg',0,0,956,440)}${blkI([[720,0,78,78],[830,0,78,78],[206,128,98,78],[208,244,98,78],[20,347,78,78],[131,347,78,78]])}<svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><rect id="stream" x="468" y="186" width="20" height="0" fill="#f7f1e1"/></svg>
+ s[5]=`${im('st6_art.jpg',0,0,956,440)}<svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><rect id="stream" x="468" y="186" width="20" height="0" fill="#f7f1e1"/></svg>
   ${im('flour_bag_empty.svg',378,238,206,180)}
   <div id="bagMask" style="position:absolute;left:378px;top:238px;width:206px;height:180px;-webkit-mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat;mask:url(${FA}flour_bag_empty.svg) 0 0/100% 100% no-repeat"><div id="bagFill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:#e9dfc4"></div></div>
   <svg width="956" height="440" style="position:absolute;left:0;top:0;pointer-events:none"><path d="M330 288 H630" stroke="#9fd1c8" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/></svg>
