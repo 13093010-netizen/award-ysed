@@ -1943,7 +1943,7 @@ function miss(msg){F.mist++;toast(msg,1800);beep(180,.12);buzz([20,40,20])}
 
 async function startFactory(){
   const tok={};F={tok,mist:0,paused:false,cam:0,camT:0,lx:0,ly:0};
-  $('#world').innerHTML=stationHTML();$('#world').className='';setLump(0,33,{op:1,bg:'#fbd38f',w:140,h:40});steps(0);show('factory');requestAnimationFrame(fLoop);
+  $('#world').innerHTML=stationHTML();$('#world').className='';setLump(0,33,{op:0,bg:'#fbd38f',w:140,h:40});steps(0);show('factory');requestAnimationFrame(fLoop);
   try{
     await s1(tok);await s2(tok);await s3(tok);await s4(tok);await s5(tok);await s6(tok);
     factoryDone();
@@ -1987,7 +1987,7 @@ async function s2(tok){
   await valve(tok);hand();$('#wValve').classList.add('done');
   tip('麥子吸飽水了！潤麥會讓外皮（麩皮）變韌、裡面變鬆，比較好磨');setLump(SW+560,330,{bg:'#f2c47a'});await fwait(1800,tok);
   await moveLump([[SW+760,330]],200,tok);setLump(F.lx,F.ly,{op:0});
-  await moveLump([[2*SW+40,62]],420,tok);setLump(2*SW+40,62,{op:1,bg:'#f2c47a'});await moveLump([[2*SW+290,62]],170,tok);setLump(F.lx,F.ly,{op:0});
+  await moveLump([[2*SW+290,62]],420,tok);
 }
 function valve(tok){return new Promise(res=>{
   const w=$('#wValve'),g=$('#valveG'),pr=$('#vProg'),water=$('#water'),C=2*Math.PI*66;w.classList.add('live');
@@ -2005,7 +2005,7 @@ async function s3(tok){
   tip('研磨：箭頭會上下跑，在<b>紅色範圍</b>時點圓圈！（要成功 3 次）');hand(690,130);
   await grind(tok);hand();$('#wGrind').classList.add('done');$('#grinder').classList.remove('shk');
   tip('麥子被滾輪磨成粉了！');await fwait(600,tok);
-  setLump(2*SW+640,326,{op:1,bg:'#f7e7c4',w:140,h:30});await moveLump([[3*SW-30,326]],200,tok);setLump(F.lx,F.ly,{op:0});
+  setLump(2*SW+640,326,{op:0,bg:'#f7e7c4',w:140,h:30});await moveLump([[3*SW-30,326]],200,tok);
   await moveLump([[3*SW+472,150]],420,tok);setLump(3*SW+472,150,{op:1});await moveLump([[3*SW+472,276]],300,tok,false);clank();
 }
 function grind(tok){return new Promise(res=>{
