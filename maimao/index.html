@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;border:2px solid #000;border-radius:14px;padding:6px 16px;font-weight:500;font-size:15px;z-index:80;white-space:nowrap;pointer-events:none;animation:tin .25s}
 @keyframes tin{from{transform:translate(-50%,-10px);opacity:0}}
 .ov{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;z-index:60}
+#setOv{z-index:62}#quitOv{z-index:63}/* 從暫停選單打開設定／離開確認時要蓋在暫停選單上面 */
 .ov.on{display:block;animation:fade .2s}
 
 /* 標題 */
