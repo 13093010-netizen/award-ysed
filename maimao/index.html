@@ -1455,8 +1455,8 @@ const SEASONS=[
   pre:[{tool:'hand',weed:1,txt:'快把<b>雜草</b>拔掉'}],fact:'分蘗期麥苗基部會長出分枝，分蘗越多麥穗越多；雜草會跟小麥搶水、搶養分和陽光，要記得除草。',crisis:{kind:'match',key:'winter'}},
  {n:'早春',nm:'早春',k:'spring',bg:'#fde4ea',start:5,limit:30,tools:['fert','water','hand'],sub:'拔節抽穗的季節',
   pre:[{tool:'fert',from:5,to:6,txt:'給麥子<b>有機肥</b>'}],fact:'拔節期莖一節節長高，最需要養分，所以要施有機肥；天氣溫暖潮濕，也最容易有蚜蟲和白粉病。',crisis:{kind:'battle',key:'spring'}},
- {n:'晚春',nm:'晚春',k:'latespring',bg:'#e4f1cf',start:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
-  pre:[],post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！台灣天氣比較暖，小麥大約 3 月就收割，剛好趕在春雨季和下一期稻作之前。',crisis:{kind:'match',key:'rain'}}
+ {n:'晚春',nm:'晚春',k:'latespring',bg:'#e4f1cf',start:6,postStart:7,limit:30,tools:['sickle','water','hand'],sub:'開花收成的季節',
+  pre:[{tool:'water',from:6,to:7,txt:'麥子在開花灌漿，幫它<b>澆水</b>讓麥粒飽滿'}],rainCue:'麥粒變金黃了……咦？天空怎麼暗下來，開始下雨了！',post:[{tool:'sickle',from:7,to:8,txt:'麥穗金黃了，<b>收割</b>吧'}],fact:'麥穗變成金黃色、麥粒變硬，就代表可以收割了！台灣天氣比較暖，小麥大約 3 月就收割，剛好趕在春雨季和下一期稻作之前。',crisis:{kind:'match',key:'rain'}}
 ];
 const NEXT=['迎接冬天','迎接早春','迎接晚春','前往工廠'];
 let G=null;
@@ -1481,7 +1481,7 @@ function beginSeason(){
   $('#field').className='';
   $('#tools').innerHTML=S.tools.map((k,i)=>`<button class="tool" style="left:${317+i*110}px" data-tool="${k}"><img src="${AS}tools/${TOOLS[k].f}.svg" alt="" style="width:40px;height:40px" draggable="false"><span>${TOOLS[k].n}</span></button>`).join('');
   G.t=G.limit=S.limit;drawDial();renderField();show('game');
-  if(S.pre.length)startTasks(S.pre,triggerCrisis);else{setBub('麥子快熟了……咦？怎麼開始下雨了！');setTimeout(triggerCrisis,1300)}
+  if(S.pre.length)startTasks(S.pre,S.rainCue?()=>{setBub(S.rainCue);$('#field').className='rain';beep(300,.25,'triangle');setTimeout(triggerCrisis,2200)}:triggerCrisis);else{setBub('麥子快熟了……咦？怎麼開始下雨了！');setTimeout(triggerCrisis,1300)}
 }
 function drawDial(){
   const S=SEASONS[G.season];const C={autumn:['#e0915a','#f5c94a','#f5c94a'],winter:['#9fd6e6','#e8f8fb','#ffffff'],spring:['#f39bb0','#ffd3dd','#ff7f9f'],latespring:['#9cc96b','#e9f1c4','#5aa9e6']}[S.k];
@@ -1543,7 +1543,7 @@ function crisisWon(r){
   else{row.className='clrRow tiles';row.innerHTML=MATCHES[key].types.map(t=>`<img src="${IMG[t.img]}" alt="">`).join('')}
   $('#clrGo').textContent=NEXT[G.season];show('clear');[659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*120));
   $('#clrGo').onclick=()=>{beep(620,.08);
-    if(S.post){G.plots.forEach(p=>p.s=S.start);$('#field').className='';show('game');renderField();startTasks(S.post,finishSeason)}else finishSeason()};
+    if(S.post){G.plots.forEach(p=>p.s=S.postStart??S.start);$('#field').className='';show('game');renderField();startTasks(S.post,finishSeason)}else finishSeason()};
 }
 function finishSeason(){if(G.season<3){G.season++;seasonIntro()}else levelClear()}
 function levelClear(){
