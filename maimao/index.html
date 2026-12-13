@@ -671,6 +671,40 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .chev[data-act=nextC],.dpager button[data-act=dexNext]{transform:scaleX(-1)}
 #resStars b,.mstar b{display:inline-block;font-size:0!important;width:40px;height:40px;background:url(assets/ui/kit/star.png) center/contain no-repeat;filter:grayscale(1) opacity(.45);vertical-align:middle}
 .mstar b{width:18px;height:18px}#resStars b.on,.mstar b.on{filter:none}
+
+/* ===== 第一關危機畫面：照 Figma 設計 ===== */
+#warn{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27173%27%20height%3D%27171%27%3E%3Cg%20fill%3D%27%23f8c2b5%27%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%2756%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27140%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27-30%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2754%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27141%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3C/g%3E%3C/svg%3E"),#f3a796}
+#stage[data-s="1"] #warn{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27173%27%20height%3D%27171%27%3E%3Cg%20fill%3D%27%23a9dcf3%27%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%2756%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27140%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27-30%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2754%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27141%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3C/g%3E%3C/svg%3E"),#7fc8ec}
+#stage[data-s="2"] #warn{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27173%27%20height%3D%27171%27%3E%3Cg%20fill%3D%27%23c2e29d%27%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%2756%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27140%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27-30%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2754%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27141%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3C/g%3E%3C/svg%3E"),#a0cf6f}
+#stage[data-s="3"] #warn{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27173%27%20height%3D%27171%27%3E%3Cg%20fill%3D%27%23c3e1ec%27%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%2756%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27140%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27-30%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2754%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%27124%27%20cy%3D%27141%27%20rx%3D%2730%27%20ry%3D%2750%27/%3E%3C/g%3E%3C/svg%3E"),#97c9db}
+#warn .tapeI,#warn .siren,#warn > .a{display:none!important}
+#stage[data-s="1"] #warn::before{outline-color:#4d7fd1}
+#warn::before{content:'';position:absolute;left:192px;top:28px;width:466px;height:285px;border-radius:26px;background:#fdeee6;outline:3.5px dashed #e2643a;outline-offset:-14px;box-shadow:0 3px 0 rgba(160,90,70,.15)}
+#warn::after{content:'';position:absolute;left:628px;top:262px;width:90px;height:68px;background:#fdeee6;clip-path:polygon(0 0,55% 0,100% 100%,0 55%)}
+#wBub{left:156px;top:24px;width:120px;height:46px;transform:rotate(-26deg);font-size:18px;font-weight:700;border-radius:10px 4px 4px 10px!important;background:#8bb7df!important;border:0!important;color:#fff;box-shadow:4px 4px 0 #ee9b93;z-index:2}#wBub::after{display:none}
+.wT{left:192px;right:auto;width:466px;top:92px;font-size:46px;color:#5d3d2e;text-shadow:none;z-index:1}.wS{left:192px;right:auto;width:466px;top:190px;font-size:27px;color:#5d3d2e;text-shadow:none;z-index:1}
+#wGo,#clrGo{left:275px!important;top:345px!important;width:303px!important;height:68px!important;border-image:none!important;border:3px solid #fff!important;border-radius:34px!important;background:linear-gradient(#b4e8fa,#6ccdf0 55%,#4fbfe9)!important;box-shadow:0 4px 0 #3ba3d3,0 6px 10px rgba(0,0,0,.15)!important;color:#fff!important;font-size:24px!important;text-shadow:0 1px 2px rgba(30,110,160,.6)}
+#wGo::before,#clrGo::before{content:'';position:absolute;left:18px;top:8px;width:20px;height:12px;border-radius:50%;background:#fff;opacity:.9}
+#select{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2736%27%20height%3D%2736%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%274%27%20fill%3D%27%23cf9a66%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2727%27%20r%3D%274%27%20fill%3D%27%23cf9a66%27/%3E%3C/svg%3E"),#dda877}
+.info{left:436px!important;top:46px!important;width:382px!important;height:298px!important;padding:78px 30px 0!important;background:linear-gradient(135deg,#fff7e8,#fdecc9)!important;border:8px solid #fff!important;border-image:none!important;border-radius:26px!important;box-shadow:0 4px 10px rgba(120,70,30,.25)!important;outline:none!important}
+.info h2{position:absolute;left:0;top:24px;padding:4px 40px 4px 16px;background:#f7aa5d;border-radius:0 24px 24px 0;font-size:28px;color:#5d3d2e}
+.info p{color:#3a2a22}
+.attrs{top:178px!important;font-size:12px}.attrs>div{color:#8a5a2a}
+#select .al{display:inline-block;padding:2px 10px;border-radius:12px;background:#f8c999;color:#7a4a22;font-size:12px}
+.attrs .pent b{color:#5d3d2e!important}.attrs .diff{color:#5d3d2e!important;font-size:28px!important}
+#select [data-act=pick]{left:522px!important;top:362px!important;width:234px!important;height:58px!important;border-image:none!important;border:3px solid #fff!important;border-radius:29px!important;background:linear-gradient(#c2ec98,#8fd065 60%,#7cc355)!important;box-shadow:0 4px 0 #5ea43c!important;color:#fff!important;font-size:24px!important;text-shadow:0 1px 2px rgba(60,110,30,.6)}
+#cSay{background:#e4e4e4!important;border:0!important;border-radius:12px;color:#333}#cSay::after{border-top-color:#e4e4e4!important}
+#battle{background:#a7cf76}
+#battle .trap{background:#dcdcdc!important}
+#clear{background:#a7cf76}
+#clear > .a{left:730px!important;top:150px!important;width:220px!important;height:560px!important}#clear > .a img{object-position:top!important}
+#clear::before{content:'';position:absolute;left:205px;top:62px;width:455px;height:210px;border-radius:26px;background:#fff;border:7px solid #f3e2cf;box-shadow:0 3px 0 rgba(120,90,60,.15)}
+#clear::after{content:'';position:absolute;left:640px;top:225px;width:70px;height:55px;background:#f3e2cf;clip-path:polygon(0 0,50% 0,100% 90%,0 60%)}
+.clrT{left:205px;right:auto;width:455px;top:110px;font-size:34px;color:#5d3d2e;z-index:1}
+#clrGo{left:390px!important;width:240px!important}
+#match{background:#8ed6f0}
+#mHp{left:117px;top:58px;width:282px;height:26px;border:0!important;border-radius:13px;background:#fff}#mHp i{background:#e05a2c;border-radius:13px}
+.board{background:#e9d3a9!important;border:3px solid #5d3d2e!important;border-radius:22px!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -765,9 +799,9 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <button class="chev" style="left:82px" data-act="prevC" aria-label="上一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M20 2 L3 19 L20 36"/></svg></button>
   <button class="chev" style="left:326px" data-act="nextC" aria-label="下一個"><svg viewBox="0 0 22 38" fill="none" stroke="#000" stroke-width="2.4"><path d="M2 2 L19 19 L2 36"/></svg></button>
   <div class="info"><h2 id="cName"></h2><p id="cDesc"></p>
-    <div class="attrs"><div>角色屬性<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#87d3cc"/></svg><span style="position:relative;font-size:22px" id="cTypeIc"></span></div><small id="cType"></small></div>
-    <div>稀有程度<div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#eef79c"/></svg><b id="cRare"></b></div><small id="cRareT"></small></div>
-    <div>操作程度<div class="diff" id="cDiff"></div></div></div>
+    <div class="attrs"><div><span class="al">角色屬性</span><div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#87d3cc"/></svg><span style="position:relative;font-size:22px" id="cTypeIc"></span></div><small id="cType"></small></div>
+    <div><span class="al">稀有程度</span><div class="pent"><svg viewBox="0 0 56 54"><path d="M28 2 L54 21 L44 52 H12 L2 21Z" fill="#eef79c"/></svg><b id="cRare"></b></div><small id="cRareT"></small></div>
+    <div><span class="al">操作程度</span><div class="diff" id="cDiff"></div></div></div>
   </div>
   <button class="btn cta" style="left:546px;top:371px;width:169px;height:60px;font-size:22px" data-act="pick">就是你了</button>
 </section>
@@ -807,7 +841,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
   <div class="clrT">太好了危機解除<br>謝謝你們～</div>
   <button class="btn cta" style="left:400px;top:264px;width:182px;height:60px;font-size:20px" id="clrGo">迎接冬天</button>
   <div class="clrRow" id="clrRow"></div>
-  <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mascot.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
+  <div class="a" style="left:692px;top:246px;width:190px;height:220px"><img class="mascot" src="assets/characters/mai_farm.png" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;object-position:bottom"></div>
 </section>
 
 <!-- 第二關：工廠 -->
@@ -1043,7 +1077,7 @@ renderSet();
 let cur='title';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let NOFX=false;
-function show(id){const ch=id!==cur;let old=null;
+function show(id){const ch=id!==cur;let old=null;try{stage.dataset.s=G?G.season:''}catch(e){stage.dataset.s=''}
   if(ch&&!RM&&!NOFX){const o=$('#stage > .scr.on');if(o){old=o.cloneNode(true);old.classList.remove('scr','on');old.querySelectorAll('.pop,.jelly,.cta').forEach(e=>e.classList.remove('pop','jelly','cta'))}}
   cur=id;$$('#stage > .scr').forEach(s=>s.classList.toggle('on',s.id===id));
   if(ch&&id==='title'&&logoPlayed){playLogo(true)}
