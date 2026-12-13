@@ -765,6 +765,13 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pbPage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(90deg,#fffdf6 80%,#efe6d2)!important}
 .pbPage.R{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(270deg,#fffdf6 80%,#efe6d2)!important}
 @media (prefers-reduced-motion:reduce){.pl,.pl.up{transition:opacity .2s!important}}
+
+#fDim{position:absolute;top:0;width:956px;height:440px;background:rgba(35,25,20,.55);opacity:0;pointer-events:none;z-index:40;transition:opacity .35s}
+#fDim.on{opacity:1;pointer-events:auto}
+.wc{transition:box-shadow .3s,transform .45s cubic-bezier(.3,1.25,.5,1)!important}
+.wc.spot{z-index:41!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.orderCard.spotKeep{z-index:41;position:absolute}
+@media (prefers-reduced-motion:reduce){.wc{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1786,6 +1793,14 @@ async function startFactory(){
     factoryDone();
   }catch(e){if(!(e instanceof Abort))console.error(e)}
 }
+// 工廠圓圈互動：輪到它時移到畫面中央、放大，背景調暗；做完再回原位繼續
+function wcSpot(el,on){if(!F)return;let dim=$('#fDim');if(!dim){dim=document.createElement('div');dim.id='fDim';$('#world').appendChild(dim)}
+  const st=el.closest('.st'),sc=1.75;
+  if(on){const cx=(F.camT||0)+478,cy=214,ox=st.offsetLeft+el.offsetLeft+el.offsetWidth/2,oy=el.offsetTop+el.offsetHeight/2;
+    dim.style.left=(F.camT||0)+'px';dim.classList.add('on');el.classList.add('spot');el.style.transform=`translate(${cx-ox}px,${cy-oy}px) scale(${sc})`;
+    st.querySelectorAll('.orderCard').forEach(o=>o.classList.add('spotKeep'));$('#hand')&&($('#hand').style.visibility='hidden')}
+  else{el.style.transform='';el.classList.remove('spot');dim.classList.remove('on');st.querySelectorAll('.orderCard').forEach(o=>o.classList.remove('spotKeep'));$('#hand')&&($('#hand').style.visibility='')}}
+new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!el.classList||!el.classList.contains('wc'))continue;const was=(m.oldValue||'').split(' ').includes('live'),is=el.classList.contains('live');if(is&&!was)setTimeout(()=>wcSpot(el,true),RM?0:350);else if(!is&&was)setTimeout(()=>wcSpot(el,false),RM?0:380)}}).observe(document.getElementById('world'),{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function tapOnce(sel,tok){return new Promise((res,rej)=>{const el=$(sel);el.classList.add('live');el.onclick=()=>{if(F.paused)return;el.onclick=null;el.classList.remove('live');res()}})}
 async function s1(tok){
   steps(0);focus(0);tip('點圓圈裡的開關，啟動機器！');hand(372,108);
