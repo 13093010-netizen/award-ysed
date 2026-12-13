@@ -787,7 +787,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .pbGlow{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(255,236,190,.75),rgba(255,226,170,.25) 55%,transparent 75%),
              radial-gradient(ellipse 80% 70% at 50% 40%,transparent 55%,rgba(110,70,40,.16))}
-.pbEdge{display:none}
+
 .pbBook::before{display:none!important}
 .pbPage.L{left:62px;width:394px}
 .pbPage.R{width:394px}
@@ -817,6 +817,56 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 .wbTray{top:243px;height:58px;background:none;border-radius:0}
 .wbTray .pbArr{border-color:#fff6e3;color:#fff6e3}
 .wbTray #pbNextB.go{color:#2b2d42}
+/* v3：像參考圖的厚書——書頁外緣翹起，底下是一整疊書頁的厚度，再墊一塊硬殼封面 */
+.pbFan,.pbCov{display:none}
+.pbEdge.L{left:62px!important;width:394px!important;border-radius:0!important}
+.pbEdge.R{left:544px!important;width:394px!important;border-radius:0!important}
+.pbEdge{height:16px!important}
+.pbLip{transform-style:preserve-3d}
+.pbLip>b{position:absolute;left:0;top:378px;width:63px;height:34px;transform-origin:50% 0;transform:rotateX(-90deg);
+  background:linear-gradient(180deg,rgba(80,50,25,0),rgba(80,50,25,.2)),repeating-linear-gradient(180deg,#f7efdd 0 1.6px,#d8c8a6 1.6px 2.4px)}
+.pbLip.L>b{clip-path:polygon(0 0,100% 0,100% 16px,0 100%);border-bottom-left-radius:10px}
+.pbLip.R>b{clip-path:polygon(0 0,100% 0,100% 100%,0 16px);border-bottom-right-radius:10px}
+.pbCase{position:absolute;left:-16px;right:-16px;top:-12px;bottom:-22px;border-radius:22px;transform:translateZ(-17px);transform-style:preserve-3d;
+  background:radial-gradient(ellipse 60% 80% at 50% 40%,color-mix(in srgb,var(--pbcover,#c0603a) 88%,#fff),var(--pbcover,#c0603a));
+  box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 9px rgba(255,230,180,.28),0 26px 34px 6px rgba(110,62,28,.32)}
+.pbCase>i{position:absolute;left:10px;right:10px;top:100%;height:8px;margin-top:-1px;transform-origin:50% 0;transform:rotateX(-90deg);
+  background:color-mix(in srgb,var(--pbcover,#c0603a) 70%,#3a2418);border-radius:0 0 8px 8px}
+/* v4：書頁外緣用三段折面做出平滑的翹起弧度，書頁厚度加厚 */
+.pbLip,.pbLip i{position:absolute;top:0;width:21px;height:378px;transform-style:preserve-3d;--gb:linear-gradient(180deg,transparent 150px,color-mix(in srgb,var(--pbgr,#d9b27a) 85%,#fffdf6) 150px 366px,transparent 366px)}
+.pbLip{border-radius:0!important;box-shadow:none!important}
+.pbLip.L{left:41px;transform-origin:100% 50%;transform:rotateY(8deg)}
+.pbLip.R{left:938px;transform-origin:0 50%;transform:rotateY(-8deg)}
+.pbLip.L i{right:100%;transform-origin:100% 50%}
+.pbLip.R i{left:100%;transform-origin:0 50%}
+.pbLip.L>i{right:100%;transform-origin:100% 50%;transform:rotateY(10deg)}
+.pbLip.L>i>i{transform:rotateY(12deg);border-radius:14px 0 0 14px}
+.pbLip.R>i{left:100%;transform-origin:0 50%;transform:rotateY(-10deg)}
+.pbLip.R>i>i{transform:rotateY(-12deg);border-radius:0 14px 14px 0}
+.pbLip.L{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.04)),var(--gb),#fffdf6!important}
+.pbLip.L>i{background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.1)),var(--gb),#fffdf6}
+.pbLip.L>i>i{background:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.2)),var(--gb),#fffdf6;box-shadow:inset 2px 0 0 #efe0bd}
+.pbLip.R{background:linear-gradient(270deg,rgba(110,70,35,.07),rgba(110,70,35,.03)),var(--gb),#fffdf6!important}
+.pbLip.R>i{background:linear-gradient(270deg,rgba(110,70,35,.13),rgba(110,70,35,.07)),var(--gb),#fffdf6}
+.pbLip.R>i>i{background:linear-gradient(270deg,rgba(110,70,35,.2),rgba(110,70,35,.13)),var(--gb),#fffdf6;box-shadow:inset -2px 0 0 #e3d0a8}
+.pbLip b{position:absolute;left:0;top:378px;width:100%;height:41px;transform-origin:50% 0;transform:rotateX(-90deg);clip-path:none!important;border-radius:0!important;background:linear-gradient(180deg,rgba(80,50,25,0),rgba(80,50,25,.2)),repeating-linear-gradient(180deg,#f7efdd 0 1.6px,#d8c8a6 1.6px 2.4px)}
+.pbLip.L>b{-webkit-clip-path:polygon(0 0,100% 0,100% 20.0px,0 22.9px)!important;clip-path:polygon(0 0,100% 0,100% 20.0px,0 22.9px)!important}
+.pbLip.R>b{-webkit-clip-path:polygon(0 0,100% 0,100% 22.9px,0 20.0px)!important;clip-path:polygon(0 0,100% 0,100% 22.9px,0 20.0px)!important}
+.pbLip.L>i>b{-webkit-clip-path:polygon(0 0,100% 0,100% 22.9px,0 29.4px)!important;clip-path:polygon(0 0,100% 0,100% 22.9px,0 29.4px)!important}
+.pbLip.R>i>b{-webkit-clip-path:polygon(0 0,100% 0,100% 29.4px,0 22.9px)!important;clip-path:polygon(0 0,100% 0,100% 29.4px,0 22.9px)!important}
+.pbLip.L>i>i>b{-webkit-clip-path:polygon(0 0,100% 0,100% 29.4px,0 39.9px)!important;clip-path:polygon(0 0,100% 0,100% 29.4px,0 39.9px)!important}
+.pbLip.R>i>i>b{-webkit-clip-path:polygon(0 0,100% 0,100% 39.9px,0 29.4px)!important;clip-path:polygon(0 0,100% 0,100% 39.9px,0 29.4px)!important}
+.pbEdge{height:20px!important}
+.pbCase{transform:translateZ(-21px)!important;bottom:-24px!important}
+.pbCase>i{height:10px!important}
+/* 書頁厚度：牆面左右多伸 3px 互相重疊，折面接縫不會露縫；中縫兩側也補上厚度 */
+.pbLip b,.pbCurl b{left:-3px!important;width:calc(100% + 6px)!important}
+.pbCurl b{position:absolute;top:378px;height:20px;transform-origin:50% 0;transform:rotateX(-90deg);
+  background:linear-gradient(180deg,rgba(80,50,25,0),rgba(80,50,25,.22)),repeating-linear-gradient(180deg,#f7efdd 0 1.6px,#d8c8a6 1.6px 2.4px)}
+.pbCurl.L>b{clip-path:polygon(0 0,100% 0,100% 15.5px,0 20.0px)}
+.pbCurl.L>i>b{clip-path:polygon(0 0,100% 0,100% 5.7px,0 15.5px)}
+.pbCurl.R>b{clip-path:polygon(0 0,100% 0,100% 20.0px,0 15.5px)}
+.pbCurl.R>i>b{clip-path:polygon(0 0,100% 0,100% 15.5px,0 5.7px)}
 .pbCurl,.pbCurl>i{position:absolute;top:0;height:378px;transform-style:preserve-3d;
   --gb:linear-gradient(180deg,transparent 150px,color-mix(in srgb,var(--pbgr,#d9b27a) 85%,#fffdf6) 150px 366px,transparent 366px)}
 .pbCurl{width:29px}
@@ -896,7 +946,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <section class="scr" id="season">
   <div class="pbDesk"></div><div class="pbGlow"></div>
   <div class="pbView" id="pbView"><div class="pbBook" id="pbBook">
-    <div class="pbPage L"></div><div class="pbPage R"></div><div class="pbGround" id="pbGround"></div><div class="pbGutter"></div><div class="pbCurl L"><i></i></div><div class="pbCurl R"><i></i></div><div class="pbShade"></div><div class="pbEdge L"></div><div class="pbEdge R"></div><div class="pbLip L"></div><div class="pbLip R"></div><div class="pbFan L" style="--k:1"></div><div class="pbFan R" style="--k:1"></div><div class="pbFan L" style="--k:2"></div><div class="pbFan R" style="--k:2"></div><div class="pbFan L" style="--k:3"></div><div class="pbFan R" style="--k:3"></div><div class="pbFan L" style="--k:4"></div><div class="pbFan R" style="--k:4"></div><div class="pbCov L"></div><div class="pbCov R"></div>
+    <div class="pbCase"><i></i></div><div class="pbPage L"></div><div class="pbPage R"></div><div class="pbGround" id="pbGround"></div><div class="pbGutter"></div><div class="pbCurl L"><b></b><i><b></b></i></div><div class="pbCurl R"><b></b><i><b></b></i></div><div class="pbShade"></div><div class="pbEdge L"></div><div class="pbEdge R"></div><div class="pbLip L"><b></b><i><b></b><i><b></b></i></i></div><div class="pbLip R"><b></b><i><b></b><i><b></b></i></i></div>
     <div id="pbLayers"></div>
     <div class="pbCover" id="pbCover"><div class="pcF" id="pbCoverF"></div><div class="pcB"></div></div>
     <div class="pbLeaf" id="pbLeaf"><div class="lfF"></div><div class="lfB"></div></div>
