@@ -747,6 +747,24 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 #cStat{font-size:13px;font-weight:700;color:#b5655a;margin:-2px 0 4px}
 #meter i{transition:width .45s cubic-bezier(.3,1.3,.5,1)}
 #meter{background:#dcdcdc!important;border-radius:6px;overflow:hidden}#meter #mzw{position:absolute;inset:0}#meter #mzw i{position:absolute;top:0;height:100%;border-radius:4px;transition:none}
+
+/* ===== 立體書 papercraft 化（papercraft skill：web-2d CSS 路徑）=====
+   PAPER SPEC（精簡）
+   BRIEF   兒童食農立體書，季節場景＋阿勇伯白板對話；本身就是一本書，書邊可見
+   STOCK   米白卡紙（書頁）＋印刷卡片（場景、人物），細纖維
+   LIGHT   暖色主光自左上約 50°，陰影落向右下，陰影色暖琥珀 #a0602c，不用灰黑
+   EDGE    卡片切邊：深棕細線 + 右下多 1px 的卡紙厚度；摺線不畫邊
+   MOTION  絞鏈旋轉：彈起 1s（過衝 12%、顫動 2-3 次）、落下 0.8s（先微翹、落地輕拍），同一片內每張間隔 75-80ms
+   SOUND   紙張翻動噪音，一個動作一聲、間隔 ≥0.55s（paper-sound.js）
+   BANNED  縮放彈出、淡入、灰色陰影、白色貼紙邊、光澤 */
+:root{--paper-up:linear(0, 0.024, 0.087, 0.18, 0.297, 0.431, 0.574, 0.72, 0.861, 0.993, 1.091, 1.124, 1.095, 1.032, 0.971, 0.936, 0.936, 0.964, 1.003, 1.033, 1.043, 1.032, 1.009, 0.986, 0.974, 0.975, 0.987, 1.002, 1.013, 1.016, 1.011, 1.003, 0.995, 0.992, 0.993, 0.996, 1, 1.002, 1.003, 1.002, 1);
+ --paper-down:linear(0, -0.02, -0.017, 0.003, 0.031, 0.065, 0.105, 0.15, 0.199, 0.251, 0.306, 0.362, 0.419, 0.477, 0.536, 0.594, 0.652, 0.708, 0.764, 0.818, 0.871, 0.922, 0.971, 0.997, 0.989, 0.986, 0.987, 0.991, 0.998, 1, 1, 1, 1)}
+.pl{transition:transform .8s var(--paper-down),opacity .08s .7s!important}
+.pl.up{transition:transform 1s var(--paper-up),opacity .06s!important}
+.pl img{filter:drop-shadow(0 0 .55px rgba(74,44,34,.95)) drop-shadow(1px 1.3px 0 rgba(74,44,34,.7)) drop-shadow(7px 9px 7px rgba(160,96,44,.26))!important}
+.pbPage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(90deg,#fffdf6 80%,#efe6d2)!important}
+.pbPage.R{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(270deg,#fffdf6 80%,#efe6d2)!important}
+@media (prefers-reduced-motion:reduce){.pl,.pl.up{transition:opacity .2s!important}}
 </style>
 </head>
 <body>
@@ -1010,6 +1028,7 @@ body,button{font-family:'Chiron GoRound TC','Noto Sans TC','PingFang TC',sans-se
 <div id="rotate"><div><div class="ph">📱</div><p>把手機轉成橫向來玩喔！</p><button class="btn" id="rotOk" style="position:static;display:inline-grid;width:140px;height:48px;font-size:18px;color:#000">直接玩</button></div></div>
 
 <script src="quiz.js"></script>
+<script src="paper-sound.js"></script>
 <script>
 {
 const AS='assets/';
@@ -1329,8 +1348,12 @@ const BOARD_K={
  stage_12_ripening:['麥粒灌漿、變硬','怕連續下雨：會發芽發霉','金黃了就收割']};
 let PB=null;
 function pbLayer(cls,x,hy,w,h,html){const d=document.createElement('div');d.className='pl '+cls;d.style.cssText=`left:${x}px;top:${hy-h}px;width:${w}px;height:${h}px`;d.innerHTML=html;$('#pbLayers').appendChild(d);return d}
-const pbUp=(els,gap,cb)=>{els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.classList.add('up')});els.forEach((el,k)=>setTimeout(()=>beep(300+k*90,.04,'square'),k*gap));setTimeout(()=>{els.forEach(el=>el.style.transitionDelay='');cb&&cb()},els.length*gap+420)};
-const pbDown=(els,gap,cb)=>{els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.classList.remove('up')});setTimeout(()=>{els.forEach(el=>el.style.transitionDelay='');cb&&cb()},els.length*gap+300)};
+// 立體書：papercraft skill 的紙卡動態（絞鏈彈起、過衝與顫動、落下輕拍）與紙張翻動音效
+const PSFX=window.PaperSound?new PaperSound({volume:.9}):null;
+addEventListener('pointerdown',()=>{try{PSFX&&PSFX.unlock()}catch(e){}},{capture:true});
+function paperFlap(size,up){try{if(PSFX&&!opt.mute&&opt.sfx>0){PSFX.chain&&(PSFX.chain.master.gain.value=0.855*2*.9*Math.min(1,opt.sfx/.6));PSFX.flap({size,up})}}catch(e){}}
+const pbUp=(els,gap,cb)=>{paperFlap(.55,true);els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.classList.add('up')});setTimeout(()=>{els.forEach(el=>el.style.transitionDelay='');cb&&cb()},els.length*gap+520)};
+const pbDown=(els,gap,cb)=>{paperFlap(.55,false);els.forEach((el,k)=>{el.style.transitionDelay=(k*gap)+'ms';el.classList.remove('up')});setTimeout(()=>{els.forEach(el=>el.style.transitionDelay='');cb&&cb()},els.length*gap+720)};
 function popBook(theme,onEnd){
   if(PB)clearInterval(PB.typ);
   const T=PB_THEME[theme],pages=TALK[theme];
@@ -1361,17 +1384,17 @@ function popBook(theme,onEnd){
   show('season');
   bk.animate([{transform:'translateY(60px) rotateX(58deg) scale(.86)',opacity:0},{transform:'translateY(-8px) rotateX(58deg) scale(1.02)',opacity:1,offset:.7},{transform:'rotateX(58deg)'}],{duration:RM?1:520,easing:'ease-out'});
   setTimeout(()=>{   // 封面翻開
-    beep(420,.06,'triangle');setTimeout(()=>beep(620,.08,'triangle'),180);
+    paperFlap(.95,true);
     cov.animate([{transform:'translateZ(3px) rotateY(0deg)'},{transform:'translateZ(60px) rotateY(-90deg)',offset:.5},{transform:'translateZ(3px) rotateY(-180deg)'}],{duration:RM?1:760,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{cov.style.display='none'};
     setTimeout(()=>{$('.pbPage.L').style.opacity=1},RM?0:380);
-    setTimeout(()=>pbUp(PB.sc,130,()=>{   // 場景彈起 → 提示翻頁（3.5 秒後自動翻）
+    setTimeout(()=>pbUp(PB.sc,75,()=>{   // 場景彈起 → 提示翻頁（3.5 秒後自動翻）
       if(!PB)return;PB.busy=false;$('#season .pbHint').classList.add('on');
       PB.auto=setTimeout(()=>{if(PB&&PB.stage==='scene')pbFlip()},RM?600:3500)}),RM?0:700);
   },RM?0:560);
 }
 function pbFlip(){   // 場景倒下 → 用回地圖同款的翻頁捲角翻到下一頁 → 白板對話彈起
   if(!PB||PB.stage!=='scene'||PB.busy)return;PB.busy=true;PB.stage='flip';clearTimeout(PB.auto);$('#season .pbHint').classList.remove('on');
-  const talkUp=()=>pbUp([PB.board,PB.yong,PB.mai],90,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)});
+  const talkUp=()=>pbUp([PB.board,PB.yong,PB.mai],80,()=>{if(!PB)return;PB.stage='talk';PB.busy=false;pbGo(0)});
   pbDown([...PB.sc].reverse(),45,()=>{
     if(!PB)return;
     pageTurn(()=>{$('#season').classList.add('talk');PB.sc.forEach(e=>e.style.display='none')});
